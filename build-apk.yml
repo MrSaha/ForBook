@@ -1,0 +1,102 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create Android project from index.html and questions.json
+        run: |
+          mkdir -p app/src/main/assets app/src/main/java/com/itqa/book
+          cp index.html questions.json app/src/main/assets/
+          mkdir -p app/src/main/res && cp -r res/. app/src/main/res/
+          cat > itqa.jks.b64 <<'EOF'
+          MIIKIAIBAzCCCcoGCSqGSIb3DQEHAaCCCbsEggm3MIIJszCCBaoGCSqGSIb3DQEHAaCCBZsEggWXMIIFkzCCBY8GCyqGSIb3DQEMCgECoIIFQDCCBTwwZgYJKoZIhvcNAQUNMFkwOAYJKoZIhvcNAQUMMCsEFMwEPrMTh2p+6HPZdJBIzS8+zq1aAgInEAIBIDAMBggqhkiG9w0CCQUAMB0GCWCGSAFlAwQBKgQQ651Uua/eMhHkAxWleQ0YMgSCBNA73NUGOkLhryP9x3NqpSKjOLi+AtBaI2Z36s/nDKU0IMR3QcWznoqpvBxbFxvJ+GeGrb/7TBedIjoDJwewgKI0T7/JMB9c59OjELWr9YO+Rbewaub/PSd5PuQM1gfEXDGMG57xl0WNG4I/T0EbFh/NoBdkRerejqyBs5bYbfiU0il+rWiSgQi2WKygZtBqSNf9GLN0mrW+SKE/t/9v4WFoUpIrzZJIL94eggpiaq/pJzJNAKcT/0ZNcWBhkG9V8umDUu0HOFKSlgr9mUZCw5DUZE10CendVODp2pSl6dhhFAZmL5l8yZL2jTq5mX4xrp4gwtoZn9dQAjzDFcLnrpXfDUmOdJ7qRinwZ3NXUORJFDyI6z8Jq4YaXkpZS0Vh/DQmRGQBL8XvNdOvHpesAaYHiXxmLL5idcZdx0jAjfRd1EF5GLUHYG5EvSMEy+05Z9KzW/uTVe9Yuqj3IA0TMlZyKtA2noc9qTd9tRir9JjWp1kJuRdUvWmMtTRFHI1A3h4IN2oOC9LqDnL5QsCjCDiuwhsCt9imUMlQ0pTOJfGIbtlkMCXansYO0MskJmXYcPtdsnD5sdBWwfs0gAhfP4MteoSrAcSGEbLa1DPcWPPMQL3Yl3PIHZdPMYANIRtfguRC5g9w7qbOjyeewklHGV0uojztUrTHtktDWjgE1VJmumFU+wmKZ1/riz0AC3EnboCjsqAnUlFlkjVYOxwpyR8KwglarodyqMhgzAiY8tPPLdO6xyAHrWjlIHGIdG77FStg97y/hi0+hatyEFYqrObo2YFFzMPSYgelrhenDagG/mAzporWdpB3Tt753WCEsccXsTjIjmHZJw6tmy6NHYOvKVVLjmQXOAZJ3e/FOVUfS2e35v0q2EJYpQdG4ZpUmFcK+fGNeSzzaXgNgt/+2VYNuz+JM/7+KAQMH82XHS80h6Cup/E5OHQ3vf1ZUXsZlGSPrafNBfMY+yQAR1v2M1BRRPaOsvz/qLAEm/jgunrq1RwQRwLg5WosADEgzcnFKWmipGesEOdWyfbavcnvrowDIuBPMPfZThGuLYfxTzlEYfZvg3NpEF+pGhzjQbyUaQO2c0nXhxNWvqbuQXB/BbxQra/wt7qQZY52s525MpS2oB5JaDpucDo8tuUBRGL6Jr8Ui0fwEzSZbKsVMomssEUTenlOdlojE9diGIbhb2ZoEL6U9waajzbxtYotOkqeN1WSnZly4pXrhrfeYtCtWF0ZRWv2ey42QwMoxQ6SsqWDUCHuxkZc4SyxfKt02B/HDwtVr8BN08Ihnzk2D/iEJ1ktpXDYVAF3VkUdyu7bNjMj/I89qC/QjWlYEXF6P8mygXpm3VgPFYqGNNlazx1ikzpZu2qoE7yS2eTGTZQGYnCRAjqUKbnvMLVc6wlA0zniVulyE94WLSz+J2IuAtDsjS9yZGn++eAnliw5sgfxtevhbSw/+uPrihtoT2IMKMLTYkr7eeQskXQWvk2qMiH6AKVnnxPaM6JGyboIirxLoGLKn/MUCEGlYbsv/bTsbSvRxP92DPKEoBvEQ5JQb4tnnFtr1rft8aRiiiT1VBUZrQIN6TmgAwLi/U7ETEZfPNu5bAMxfdLtO/lUJM9n/2+tf3FhdiusxD5zqVJCIyEZ/8aFTTE8MBcGCSqGSIb3DQEJFDEKHggAaQB0AHEAYTAhBgkqhkiG9w0BCRUxFAQSVGltZSAxNzk2MTI3NzIxMDA4MIIEAQYJKoZIhvcNAQcGoIID8jCCA+4CAQAwggPnBgkqhkiG9w0BBwEwZgYJKoZIhvcNAQUNMFkwOAYJKoZIhvcNAQUMMCsEFKz7aEOmcZcUb4o5Go3wU5NV8E+XAgInEAIBIDAMBggqhkiG9w0CCQUAMB0GCWCGSAFlAwQBKgQQfGqKRxOxUc09MiE67izp+YCCA3AtKaoLw11V8smu/D/T/1I7dyLsqWb10aHj2xQPn4eQIZv0ziZS69EbD3vUn6w3DchU9TpkUb7UF6YELS9xlPUIWJE9jQ5VzqtxgyH9HNIf8xfHTyJrM10x7sbSMk02x1rFbtogD6vgzm4Cf0gM13h9HbRR2Gv3O7IK4DxECrpyqLjxSRyWXGAjBTu+asntDhBt6ofBDddwvqpMB5MgBY1nZdr3ZnkLKFhiSzv3ahODvodr5AF6KmRcEu7HUaIergPUUprhiBCGk6+/HycBkhk4Bz/lslv5qrJrrYnLSV5Gn1JA7Nw+TlaOq1xaQb30oAEQ9+olzhOCgXc3iaEBN+wf0CyefH91/s1dCnZ/vvXCkKLuYOMM2CSA0TL4OYhqsJxPrIZLOxntFWqJY+6Z7+UlJPojmqhH/FlHvwQ7iB8NM6mUOduU3jnkEuDsKDeOodtIdFpDnzqSHalayTDGSZ/4eOVVklOZgEJTyynTJtDnS2gpnt/ruG2KvntffdpuCy1SXjAcPrKgRSxNU5IFkuGjHZCujv/9TAg1p8E8jEyGfxGBPWGbUIFn+0VpQSpgxb6JqIVfAIbkH1FsUYvvK/UoH1yGOSHjgBViQAUyGkxmyb2fTEnkaSjw2uaQvofp09WftGZlVQoRdeg05vWFQjydxOOhkDs/F8/nApT57jyB5HZW0CeXMinna/0HyILC3n+Y1O7GCrnzXT+yP/+tF7hWvtnMK3G3S1cgzmHvSj/tuT0t+Oix2lihTYkrMIJHL7OynF9ziGvdMQhGI9wghKx/j/x+ZQZsG6SiABGVl3iNTnLF2g5MRWFuf2gP8ZW7oD7ptaznBegY9uiN7U7e3DS+cqu9u0UIISMCsmstVwQJaTf8KLjl6igZDbMb2nez3e8N0bUWKC8DS2QQwl73+jwLmFd/W7PSGihBHFlTD7Q6hnJV1lCiyG9YF5rC788Kpe5YOYFd0d26Jysv+GZ6JTaZgdl3LQ004Hf5Da7tCQ+JZsz54ET3uOewgfNJvCW0Dxr4AYK2z35ReZtzUh2b/JqJdw2oFCE+h+jMc+j5Tw6ii0933jYNf7DFT3gbGZZ08M8t49hSujm9jCDWLTdRGiJ1LNJn3l6OsomZSA7WB+4uRZIS5GUKZe7Nhv2AKF83004W/G+4UFPfD4HTKFU50F/sME0wMTANBglghkgBZQMEAgEFAAQgppmFyJ9tstQG9XUl1UKlM8V/FkKUxiHKsiNzOXKfZPkEFHaJgEq5ANXgsTsuTr1lTjOKVB9cAgInEA==
+          EOF
+          base64 -d itqa.jks.b64 > itqa.jks
+          cat > settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "ITQABook"
+          include ':app'
+          EOF
+          cat > build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.5.2' apply false }
+          EOF
+          cat > gradle.properties <<'EOF'
+          android.useAndroidX=true
+          org.gradle.jvmargs=-Xmx2g
+          EOF
+          cat > app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' }
+          android {
+              namespace 'com.itqa.book'
+              compileSdk 34
+              defaultConfig {
+                  applicationId 'com.itqa.book'
+                  minSdk 24
+                  targetSdk 34
+                  versionCode Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+                  versionName '1.0'
+                  buildConfigField "String", "BASE_URLS", "\"${System.getenv('ITQA_URLS') ?: ''}\""
+              }
+              buildFeatures { buildConfig true }
+              signingConfigs {
+                  itqa {
+                      storeFile file("$rootDir/itqa.jks")
+                      storePassword 'itqa123456'
+                      keyAlias 'itqa'
+                      keyPassword 'itqa123456'
+                  }
+              }
+              buildTypes {
+                  debug { signingConfig signingConfigs.itqa }
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_1_8
+                  targetCompatibility JavaVersion.VERSION_1_8
+              }
+          }
+          dependencies { implementation 'androidx.webkit:webkit:1.11.0' }
+          EOF
+          cat > app/src/main/AndroidManifest.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET"/>
+              <application
+                  android:label="Turing IT Job Solution"
+                  android:icon="@mipmap/ic_launcher"
+                  android:allowBackup="true"
+                  android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+                  <activity android:name=".MainActivity" android:exported="true"
+                      android:configChanges="orientation|screenSize|keyboardHidden">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN"/>
+                          <category android:name="android.intent.category.LAUNCHER"/>
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+          cp MainActivity.java app/src/main/java/com/itqa/book/MainActivity.java
+      - name: Set live data URLs (app fetches fresh data from this repo)
+        run: |
+          OWNER=$(echo "$GITHUB_REPOSITORY_OWNER" | tr 'A-Z' 'a-z')
+          REPO="${GITHUB_REPOSITORY#*/}"
+          echo "ITQA_URLS=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_REF_NAME/,https://$OWNER.github.io/$REPO/" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Accept Android SDK licenses (SDK is preinstalled on the runner)
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: itqa-book-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
