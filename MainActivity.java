@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -33,6 +34,23 @@ public class MainActivity extends Activity {
     private static final long MIN_GAP_MS = 20L * 1000; // 20 seconds
 
     private static final String[] FILES = {"questions.json", "index.html"};
+
+    private static final String TAG = "BookUpdate";
+
+    // raw.githubusercontent.com first (same source the website uses, always fresh).
+    // CDNs such as jsDelivr cache branch files for hours, so they are tried last.
+    private static java.util.List<String> orderedBases() {
+        java.util.List<String> first = new java.util.ArrayList<>();
+        java.util.List<String> last = new java.util.ArrayList<>();
+        for (String b : BuildConfig.BASE_URLS.split(",")) {
+            b = b.trim();
+            if (b.isEmpty()) continue;
+            if (b.contains("jsdelivr") || b.contains("githack") || b.contains("statically")) last.add(b);
+            else first.add(b);
+        }
+        first.addAll(last);
+        return first;
+    }
 
     private WebView web;
     private SharedPreferences prefs;
@@ -115,9 +133,7 @@ public class MainActivity extends Activity {
     private boolean refresh(String name) {
         boolean have = hasCache(name);
         String etag = have ? prefs.getString("etag_" + name, null) : null;
-        for (String base : BuildConfig.BASE_URLS.split(",")) {
-            base = base.trim();
-            if (base.isEmpty()) continue;
+        for (String base : orderedBases()) {
             HttpURLConnection c = null;
             try {
                 c = (HttpURLConnection) new URL(base + name + "?t=" + System.currentTimeMillis()).openConnection();
@@ -126,15 +142,22 @@ public class MainActivity extends Activity {
                 // Conditional request: if the file is unchanged GitHub answers 304
                 // and nothing is downloaded.
                 if (etag != null) c.setRequestProperty("If-None-Match", etag);
+                c.setRequestProperty("Cache-Control", "no-cache");
                 int code = c.getResponseCode();
                 long now = System.currentTimeMillis();
                 if (code == 304 && have) {
                     prefs.edit().putLong("at_" + name, now).apply();
                     return false;
                 }
-                if (code != 200) continue;
+                if (code != 200) {
+                    Log.w(TAG, "HTTP " + code + " for " + base + name);
+                    continue;
+                }
                 byte[] d = readAll(c.getInputStream());
-                if (!valid(name, d)) continue;
+                if (!valid(name, d)) {
+                    Log.w(TAG, "Invalid content from " + base + name);
+                    continue;
+                }
                 // Write to a temp file first so a failure never corrupts the old cache.
                 File tmp = new File(getFilesDir(), name + ".tmp");
                 FileOutputStream f = new FileOutputStream(tmp);
@@ -154,6 +177,7 @@ public class MainActivity extends Activity {
                 return true;
             } catch (Exception e) {
                 // offline or error: keep whatever we already have
+                Log.w(TAG, "Update failed for " + base + name + ": " + e);
             } finally {
                 if (c != null) c.disconnect();
             }
