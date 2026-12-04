@@ -1280,7 +1280,7 @@ function H(s){let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return 
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const strip=h=>String(h).replace(/<[^>]+>/g,' ');
 function clean(html){const d=new DOMParser().parseFromString(html,'text/html');d.querySelectorAll('script,iframe,object,embed,link,meta,style').forEach(e=>e.remove());d.querySelectorAll('*').forEach(e=>{for(const a of [...e.attributes]){if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))e.removeAttribute(a.name)}});return d.body.innerHTML}
-function saveDB(){try{localStorage.setItem('itqa_db',JSON.stringify({adminHash:CFG.adminHash,questions:DB}));local=true}catch(e){alert('সেভ করা যায়নি (ব্রাউজার স্টোরেজ বন্ধ)।')}}
+function saveDB(){try{localStorage.setItem('itqa_db',JSON.stringify({adminHash:CFG.adminHash,questions:DB,base:REMOTE_FP}));local=true}catch(e){alert('সেভ করা যায়নি (ব্রাউজার স্টোরেজ বন্ধ)।')}}
 function saveMarks(){try{S.time=S.time||{};S.read=S.read||{};S.star=S.star||{};S.rev=S.rev||{};S.dis=S.dis||{};localStorage.setItem('itqa',JSON.stringify({read:S.read,star:S.star,rev:S.rev,dis:S.dis,v2:S.v2,time:S.time}))}catch(e){}}
 const MAX_READ_SEC=600;
 const REM_KEY='itqa_reminisce';
@@ -1306,10 +1306,16 @@ function avgReadTime(){const vals=Object.values(S.time||{}).filter(v=>v>0);if(!v
 setInterval(function(){ensureRemDay();Object.keys(openTimers).forEach(function(id){var elapsed=(Date.now()-openTimers[id])/1000;var total=(S.time[id]||0)+elapsed;if(total>=MAX_READ_SEC){S.time[id]=MAX_READ_SEC;addRemLog(id,openTimers[id],Date.now(),elapsed);delete openTimers[id];if(S.dis)delete S.dis[id];saveMarks();try{render()}catch(e){}}});try{renderRem()}catch(e){}},1000);
 
 
+var REMOTE_FP=null;
 async function load(){
  let data=JSON.parse($('seed').textContent);
- try{const r=await fetch('questions.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&Array.isArray(j.questions))data=j;if(j&&Array.isArray(j.mcqs)){window.EXT_MCQ=j.mcqs;const ids=new Set(MCQ_DB.map(x=>x.id));j.mcqs.forEach(x=>{if(!ids.has(x.id))MCQ_DB.push(x)})}}}catch(e){}
- try{const l=localStorage.getItem('itqa_db');if(l){const j=JSON.parse(l);if(j&&Array.isArray(j.questions)){data=j;local=true}}}catch(e){}
+ try{let r=null;
+  try{if(/\.github\.io$/.test(location.hostname)){const repo=location.pathname.split('/')[1];if(repo){const rr=await fetch('https://raw.githubusercontent.com/'+location.hostname.split('.')[0]+'/'+repo+'/main/questions.json?t='+Date.now(),{cache:'no-store'});if(rr.ok)r=rr}}}catch(e){}
+  if(!r)r=await fetch('questions.json',{cache:'no-store'});
+  if(r.ok){const t=await r.text();const j=JSON.parse(t);REMOTE_FP=t.length+':'+H(t);if(j&&Array.isArray(j.questions))data=j;if(j&&Array.isArray(j.mcqs)){window.EXT_MCQ=j.mcqs;const ids=new Set(MCQ_DB.map(x=>x.id));j.mcqs.forEach(x=>{if(!ids.has(x.id))MCQ_DB.push(x)})}}}catch(e){}
+ try{const l=localStorage.getItem('itqa_db');if(l){const j=JSON.parse(l);if(j&&Array.isArray(j.questions)){
+  if(REMOTE_FP&&j.base!==REMOTE_FP){try{localStorage.setItem('itqa_db_backup',l);localStorage.removeItem('itqa_db')}catch(e){}}
+  else{data=j;local=true}}}}catch(e){}
  try{const m=localStorage.getItem('itqa');if(m)S=JSON.parse(m)}catch(e){}
  S.read=S.read||{};S.star=S.star||{};S.rev=S.rev||{};S.dis=S.dis||{};S.time=(S.time&&typeof S.time==='object'&&!Array.isArray(S.time))?S.time:{};
  if(!S.v2){ // one-time: old versions saved auto-flagged slow questions permanently in S.rev; drop those (questions with recorded time), keep manual ones

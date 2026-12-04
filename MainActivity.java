@@ -26,9 +26,11 @@ import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
 
-    // How long a downloaded copy counts as fresh. Inside this window the app
-    // makes NO network request at all. Change to taste (12 hours by default).
-    private static final long TTL_MS = 12L * 60 * 60 * 1000;
+    // The app asks GitHub "has it changed?" on every launch and every time it comes
+    // back to the foreground (at most once per MIN_GAP_MS per file). The question is
+    // asked with an ETag, so when nothing changed GitHub answers 304 (a few hundred
+    // bytes, no download). The 2.6 MB file is downloaded only when it really changed.
+    private static final long MIN_GAP_MS = 20L * 1000; // 20 seconds
 
     private static final String[] FILES = {"questions.json", "index.html"};
 
@@ -83,16 +85,24 @@ public class MainActivity extends Activity {
                 : (head.contains("<!doctype html") || head.contains("<html"));
     }
 
-    // Start a background refresh only if the cached copy is missing or older than TTL_MS.
+    // Start a background check unless one just ran (or is running) for this file.
     private void refreshIfStale(final String name) {
         long age = System.currentTimeMillis() - prefs.getLong("at_" + name, 0L);
-        if (hasCache(name) && age >= 0 && age < TTL_MS) return;
+        if (hasCache(name) && age >= 0 && age < MIN_GAP_MS) return;
         if (!busy.add(name)) return;
         io.execute(new Runnable() {
             @Override
             public void run() {
                 try {
-                    refresh(name);
+                    if (refresh(name)) {
+                        // New data was just stored: show it now instead of next launch.
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                if (!isFinishing() && !isDestroyed() && web != null) web.reload();
+                            }
+                        });
+                    }
                 } catch (Exception ignored) {
                 } finally {
                     busy.remove(name);
@@ -101,7 +111,8 @@ public class MainActivity extends Activity {
         });
     }
 
-    private void refresh(String name) {
+    // Returns true only when a new copy was downloaded and stored.
+    private boolean refresh(String name) {
         boolean have = hasCache(name);
         String etag = have ? prefs.getString("etag_" + name, null) : null;
         for (String base : BuildConfig.BASE_URLS.split(",")) {
@@ -109,7 +120,7 @@ public class MainActivity extends Activity {
             if (base.isEmpty()) continue;
             HttpURLConnection c = null;
             try {
-                c = (HttpURLConnection) new URL(base + name).openConnection();
+                c = (HttpURLConnection) new URL(base + name + "?t=" + System.currentTimeMillis()).openConnection();
                 c.setConnectTimeout(8000);
                 c.setReadTimeout(25000);
                 // Conditional request: if the file is unchanged GitHub answers 304
@@ -119,7 +130,7 @@ public class MainActivity extends Activity {
                 long now = System.currentTimeMillis();
                 if (code == 304 && have) {
                     prefs.edit().putLong("at_" + name, now).apply();
-                    return;
+                    return false;
                 }
                 if (code != 200) continue;
                 byte[] d = readAll(c.getInputStream());
@@ -140,13 +151,14 @@ public class MainActivity extends Activity {
                         .putString("etag_" + name, c.getHeaderField("ETag"))
                         .putLong("at_" + name, now)
                         .apply();
-                return;
+                return true;
             } catch (Exception e) {
                 // offline or error: keep whatever we already have
             } finally {
                 if (c != null) c.disconnect();
             }
         }
+        return false;
     }
 
     @Override
@@ -185,6 +197,13 @@ public class MainActivity extends Activity {
             }
         });
         web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (prefs == null) return;
+        for (String n : FILES) refreshIfStale(n);
     }
 
     @Override
