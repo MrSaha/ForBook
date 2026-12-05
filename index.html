@@ -3066,7 +3066,7 @@ function finish(auto){
  var total=A.n,pass=total*L.pass/100,passed=score>=pass-1e-9;
  var R={id:'r'+A.id.slice(1),ts:A.start,end:end,exp:now+REPORT_DAYS*DAY,lv:A.lv,n:A.n,chs:A.chs,sec:A.sec,allot:A.n*A.sec,used:Math.round((end-A.start)/1000),auto:!!auto&&end>=A.deadline,
   score:score,total:total,passMark:pass,passed:passed,pen:L.pen,right:right,wrong:wrong,answered:right+wrong,skipped:A.n-right-wrong,per:per,tr:A.tr||0,tok:false,
-  items:A.items.map(function(x){return{q:x.q,opts:x.opts,ans:x.ans,pick:x.pick,exp:x.exp,d:x.d,ch:x.ch,revs:x.revs}})};
+  items:A.items.map(function(x){return{q:x.q,opts:x.opts,ans:x.ans,pick:x.pick,exp:x.exp,d:x.d,ch:x.ch,tags:x.tags||[],revs:x.revs}})};
  if(passed){var ts=jget(KT,[]).filter(function(t){return t.exp>now});ts.push({id:'t'+now.toString(36)+Math.floor(Math.random()*1e3),t:now,exp:now+TOKEN_DAYS*DAY,rev:0,exams:[]});jset(KT,ts);R.tok=true}
  var rs=getReports();rs.push(R);
  while(rs.length&&!jset(KR,rs))rs.sort(function(a,b){return b.ts-a.ts}).pop();
@@ -3086,7 +3086,10 @@ function resHTML(R){
  (R.tr?'<div class="sa-hint">🛡 এই পরীক্ষায় '+nb(R.tr)+'বার লাইফ টোকেন ব্যবহার হয়েছে।</div>':'')+
  (R.tok&&!V.fromHist?'<div class="sa-tok">🎉 অভিনন্দন! পাস করার জন্য আপনি ১টি <b>লাইফ টোকেন</b> পেয়েছেন। এটি '+nb(TOKEN_DAYS)+' দিন পর্যন্ত বৈধ এবং "লাইফ টোকেন" সেকশনে যোগ হয়েছে।</div>':'')+'</div>'+
  '<div class="sa-card"><h3>মার্ক ডিস্ট্রিবিউশন</h3><div class="sa-tw"><table class="sa-tbl"><thead><tr><th>স্তর</th><th>মোট</th><th>সঠিক</th><th>ভুল</th><th>বাদ</th><th>+ মার্ক</th><th>− কাটা</th><th>নেট</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td>মোট</td><td>'+nb(R.n)+'</td><td>'+nb(R.right)+'</td><td>'+nb(R.wrong)+'</td><td>'+nb(R.skipped)+'</td><td>+'+fn(R.right)+'</td><td>−'+fn(R.wrong*R.pen)+'</td><td>'+fn(R.score)+'</td></tr></tfoot></table></div></div>'+
- '<div class="sa-card"><h3>রেজাল্ট শিট ডাউনলোড / শেয়ার</h3><div class="sa-row"><button class="sa-b sm" data-sa="dlimg">🖼 ছবি (PNG)</button><button class="sa-b sm" data-sa="dlpdf">📄 PDF</button><button class="sa-b o sm" data-sa="shimg">📤 ছবি শেয়ার</button><button class="sa-b o sm" data-sa="shpdf">📤 PDF শেয়ার</button></div><div class="sa-msg" id="saExMsg"></div></div>'+
+ '<div class="sa-card"><h3>রেজাল্ট ডাউনলোড / শেয়ার</h3>'+
+  '<div class="sa-hint" style="margin-top:0">📋 <b>শুধু রেজাল্ট সামারি</b> — মোট প্রশ্ন, সঠিক/ভুল/বাদ, অধ্যায় ও টপিক অনুযায়ী ফলাফল (প্রশ্ন ও ব্যাখ্যা ছাড়া)</div><div class="sa-row">'+exBtns('sum')+'</div>'+
+  '<div class="sa-hint">📖 <b>ডিটেইল আনসার শিট</b> — রেজাল্টসহ সব প্রশ্ন, সঠিক উত্তর ও ব্যাখ্যা</div><div class="sa-row">'+exBtns('det')+'</div>'+
+  '<div class="sa-msg" id="saExMsg"></div></div>'+
  '<div class="sa-card"><h3>সঠিক উত্তর ও ব্যাখ্যা</h3><div class="sa-flt" id="saFlt"></div><div id="saRv"></div></div>'+
  '<div class="sa-row"><button class="sa-b" data-sa="newexam">📝 নতুন পরীক্ষা</button>'+(V.fromHist?'<button class="sa-b o" data-sa="tab" data-t="rep">◀ রিপোর্ট তালিকা</button>':'')+'</div>';
  return h}
@@ -3117,26 +3120,26 @@ function viewRep(){
  $('saBody').innerHTML=h}
 
 /* ---------- export (canvas) ---------- */
-var FF='"Noto Sans Bengali","Hind Siliguri","Segoe UI",system-ui,sans-serif',SW=900;
+var FF='"Noto Sans Bengali","Hind Siliguri","Nirmala UI","Kohinoor Bangla","Bangla Sangam MN",Roboto,"Segoe UI",system-ui,sans-serif',SW=900;
 function segs(s){return window.Intl&&Intl.Segmenter?Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s)).map(function(x){return x.segment}):Array.from(s)}
 function wrap(ctx,text,maxW){var out=[];String(text).split('\n').forEach(function(par){var line='';par.split(/(\s+)/).forEach(function(w){if(!w)return;if(ctx.measureText(line+w).width<=maxW){line+=w;return}
  if(line.trim()){out.push(line.trimEnd());line=''}w=w.trimStart();if(!w)return;if(ctx.measureText(w).width<=maxW){line=w;return}
  var cur='';segs(w).forEach(function(g){if(cur&&ctx.measureText(cur+g).width>maxW){out.push(cur);cur=g}else cur+=g});line=cur});out.push(line.trimEnd())});return out}
-function drawSheet(ctx,R){
+function drawSheet(ctx,R,full){
  var y=0,brk=[],M=36,CW=SW-2*M,L=LV[R.lv];
  var font=function(w,s){ctx.font=w+' '+s+'px '+FF};
  var txt=function(t,x,yy,col,al){ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.fillText(t,x,yy)};
  var para=function(t,x,w,sz,wt,col,lh){font(wt,sz);var ls=wrap(ctx,t,w);ls.forEach(function(l){y+=lh;txt(l,x,y-(lh-sz)/2-2,col)});};
  /* header */
  var g=ctx.createLinearGradient(0,0,SW,120);g.addColorStop(0,'#1f6aa5');g.addColorStop(1,'#3b8fd6');ctx.fillStyle=g;ctx.fillRect(0,0,SW,120);
- font('700',28);txt('Self Assessment — রেজাল্ট শিট',M,52,'#fff');font('500',16);txt('Turing IT Job Solution',M,82,'#e6f1fb');
+ font('700',28);txt(full?'Self Assessment — ডিটেইল আনসার শিট':'Self Assessment — রেজাল্ট সামারি',M,52,'#fff');font('500',16);txt('Turing IT Job Solution',M,82,'#e6f1fb');
  txt(new Date(R.ts).toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'})+' · '+L.name+' স্তর · '+nb(R.n)+'টি প্রশ্ন',M,106,'#e6f1fb');
  y=150;brk.push(0);
  /* score */
  font('800',54);txt(fn(R.score)+' / '+nb(R.total),M,y+40,R.passed?'#16a34a':'#ef4444');
  ctx.fillStyle=R.passed?'#16a34a':'#ef4444';var bt=R.passed?'উত্তীর্ণ (PASS)':'অনুত্তীর্ণ (FAIL)';font('700',20);var bw=ctx.measureText(bt).width+36;
  ctx.beginPath();if(ctx.roundRect)ctx.roundRect(SW-M-bw,y+8,bw,40,20);else ctx.rect(SW-M-bw,y+8,bw,40);ctx.fill();txt(bt,SW-M-bw/2,y+35,'#fff','center');
- y+=62;font('500',15);txt('পাস মার্ক: '+fn(R.passMark)+' ('+nb(L.pass)+'%) · ভুলে কাটা: '+fn(R.pen)+' · সঠিক: +১',M,y+10,'#475569');y+=34;
+ y+=62;font('500',15);txt('মোট প্রশ্ন: '+nb(R.n)+' · পাস মার্ক: '+fn(R.passMark)+' ('+nb(L.pass)+'%) · ভুলে কাটা: '+fn(R.pen)+' · সঠিক: +১',M,y+10,'#475569');y+=34;
  /* stats */
  var st=[['সময় লেগেছে',ft(R.used)+(R.auto?' (সময় শেষ)':'')],['মোট সময়',ft(R.allot)],['সঠিক',nb(R.right)],['ভুল',nb(R.wrong)],['উত্তর দেওয়া',nb(R.answered)],['উত্তর দেওয়া হয়নি',nb(R.skipped)]],bw2=(CW-2*12)/3;
  st.forEach(function(s,i){var x=M+(i%3)*(bw2+12),yy=y+Math.floor(i/3)*74;ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1;ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(x,yy,bw2,62);ctx.strokeRect(x,yy,bw2,62);font('700',22);txt(s[1],x+bw2/2,yy+30,'#0f172a','center');font('500',13);txt(s[0],x+bw2/2,yy+51,'#64748b','center')});
@@ -3153,7 +3156,28 @@ function drawSheet(ctx,R){
  rowsT.forEach(function(r,ri){font(ri===rowsT.length-1?'700':'500',14);r.forEach(function(c,i){txt(c,hw[i]==='left'?cx0[i]+8:cx0[i]+tw[i]/2,y+21,'#1e293b',hw[i])});ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(M,y+30);ctx.lineTo(M+CW,y+30);ctx.stroke();y+=30});
  y+=22;
  font('500',13);var chL=wrap(ctx,'অধ্যায়: '+R.chs.join(', '),CW);chL.slice(0,3).forEach(function(l){txt(l,M,y+4,'#64748b');y+=18});
- y+=18;brk.push(y-8);
+ y+=18;
+ /* chapter-wise and topic-wise result (in both the summary and the detailed sheet) */
+ var cmap={};try{chapters().forEach(function(c){cmap[c.ch]=c.name})}catch(e){}
+ var fit=function(s,w){if(ctx.measureText(s).width<=w)return s;var g=segs(s);while(g.length&&ctx.measureText(g.join('')+'…').width>w)g.pop();return g.join('')+'…'};
+ var group=function(title,keys,label,sortFn,note){
+  var m={},ord=[];R.items.forEach(function(x){keys(x).forEach(function(k){var o=m[k];if(!o){o=m[k]={k:k,n:0,r:0,w:0,s:0};ord.push(o)}o.n++;if(x.pick==null)o.s++;else if(x.pick===x.ans)o.r++;else o.w++})});
+  if(!ord.length)return;ord.sort(sortFn);
+  brk.push(y-10);font('700',18);txt(title,M,y,'#0f172a');y+=12;
+  if(note){font('500',12.5);txt(note,M,y+12,'#64748b');y+=20}
+  var hd=['নাম','মোট','সঠিক','ভুল','বাদ','সফলতা'],c0=[M,M+422,M+496,M+570,M+644,M+718],w0=[422,74,74,74,74,110];
+  ctx.fillStyle='rgba(31,106,165,.12)';ctx.fillRect(M,y,CW,30);font('700',14);hd.forEach(function(c,i){txt(c,i?c0[i]+w0[i]/2:c0[i]+8,y+20,'#0f172a',i?'center':'left')});y+=30;
+  ord.forEach(function(o){brk.push(y-2);var pc=Math.round(o.r/o.n*100),col=pc>=70?'#16a34a':pc>=40?'#d97706':'#ef4444';
+   font('500',14);txt(fit(label(o.k),w0[0]-16),c0[0]+8,y+21,'#1e293b');
+   [o.n,o.r,o.w,o.s].forEach(function(v,i){txt(nb(v),c0[i+1]+w0[i+1]/2,y+21,i===1?'#16a34a':i===2?'#ef4444':'#1e293b','center')});
+   font('700',14);txt(nb(pc)+'%',c0[5]+w0[5]/2,y+21,col,'center');
+   ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(M,y+30);ctx.lineTo(M+CW,y+30);ctx.stroke();y+=30});
+  y+=26};
+ group('অধ্যায় অনুযায়ী ফলাফল',function(x){return[x.ch]},function(k){return nb(k)+'. '+(cmap[k]||'')},function(a,b){return a.k-b.k});
+ var anyTag=R.items.some(function(x){return x.tags&&x.tags.length});
+ if(anyTag)group('টপিক অনুযায়ী ফলাফল',function(x){return x.tags||[]},function(k){return k},function(a,b){return b.n-a.n||(a.k<b.k?-1:1)},'শুধু টপিক ট্যাগ দেওয়া প্রশ্নগুলো এখানে গণনা হয়েছে।');
+ if(!full){font('500',13);txt('এটি শুধু রেজাল্ট সামারি — প্রশ্ন, উত্তর ও ব্যাখ্যা এতে নেই।',SW/2,y+4,'#64748b','center');y+=26}
+ if(full){brk.push(y-8);
  font('700',20);txt('সঠিক উত্তর ও ব্যাখ্যা',M,y+6,'#0f172a');y+=26;
  /* questions */
  R.items.forEach(function(x,i){
@@ -3166,21 +3190,29 @@ function drawSheet(ctx,R){
    lines.forEach(function(l,li){txt(l,M+24,y+17+li*21,isA?'#166534':isP?'#b91c1c':'#334155')});y+=hgt+3});
   font('500',13.5);txt('সঠিক উত্তর: '+LET[x.ans]+'   |   আপনার উত্তর: '+(x.pick==null?'—':LET[x.pick]),M+14,y+16,'#475569');y+=24;
   if(x.exp){para('ব্যাখ্যা: '+x.exp,M+14,CW-14,14,'500','#334155',22);y+=2}
-  y+=10;ctx.fillStyle=col;ctx.fillRect(M,y0,4,y-y0-6);ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(M,y-4);ctx.lineTo(M+CW,y-4);ctx.stroke();y+=8});
+  y+=10;ctx.fillStyle=col;ctx.fillRect(M,y0,4,y-y0-6);ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(M,y-4);ctx.lineTo(M+CW,y-4);ctx.stroke();y+=8})}
  font('500',13);txt('Turing IT Job Solution · Self Assessment',SW/2,y+16,'#94a3b8','center');y+=40;
  return{H:Math.ceil(y),brk:brk}}
 function watermark(ctx,W,H){ctx.save();ctx.globalAlpha=.09;ctx.fillStyle='#1f6aa5';ctx.font='700 40px '+FF;ctx.textAlign='center';ctx.translate(W/2,H/2);ctx.rotate(-Math.PI/6);var d=Math.hypot(W,H);for(var yy=-d/2;yy<d/2;yy+=150)for(var xx=-d/2;xx<d/2;xx+=470)ctx.fillText('Turing IT Job Solution',xx+((Math.round(yy/150)%2)?235:0),yy);ctx.restore()}
-function paint(cv,R,scale,top,H){var c=cv.getContext('2d');c.setTransform(scale,0,0,scale,0,0);c.fillStyle='#fff';c.fillRect(0,0,SW,H);watermark(c,SW,H);c.save();c.beginPath();c.rect(0,0,SW,H);c.clip();c.translate(0,-top);c.textBaseline='alphabetic';drawSheet(c,R);c.restore()}
-function fontsReady(){return(document.fonts&&document.fonts.load?Promise.all([document.fonts.load('500 16px "Noto Sans Bengali"','অআক'),document.fonts.load('700 16px "Noto Sans Bengali"','অআক')]).catch(function(){}):Promise.resolve())}
-function measure(R){var cv=document.createElement('canvas');cv.width=10;cv.height=10;return drawSheet(cv.getContext('2d'),R)}
-function toBlob(cv,type,q){return new Promise(function(res,rej){cv.toBlob(function(b){b?res(b):rej(new Error('blob'))},type,q)})}
-function makePng(R){return fontsReady().then(function(){var m=measure(R),sc=Math.min(2,Math.sqrt(14e6/(SW*m.H)),16000/m.H);sc=Math.max(.6,sc);var cv=document.createElement('canvas');cv.width=Math.round(SW*sc);cv.height=Math.round(m.H*sc);paint(cv,R,sc,0,m.H);return toBlob(cv,'image/png')})}
-function makePdf(R){return fontsReady().then(function(){
- var m=measure(R),PH=Math.round(SW*841.89/595.28),starts=[0],s=0;
- while(true){var lim=s+PH;if(lim>=m.H)break;var b=m.brk.filter(function(v){return v>s+PH*.4&&v<=lim}).pop();s=b||lim;starts.push(s)}
- var pages=[],chain=Promise.resolve();
- starts.forEach(function(top){chain=chain.then(function(){var cv=document.createElement('canvas');cv.width=SW*2;cv.height=PH*2;paint(cv,R,2,top,PH);return toBlob(cv,'image/jpeg',.88).then(function(b){return b.arrayBuffer()}).then(function(ab){pages.push({u8:new Uint8Array(ab),w:cv.width,h:cv.height})})})});
- return chain.then(function(){return pdfBlob(pages)})})}
+function paint(cv,R,scale,top,H,full){var c=cv.getContext('2d');c.setTransform(scale,0,0,scale,0,0);c.fillStyle='#fff';c.fillRect(0,0,SW,H);watermark(c,SW,H);c.save();c.beginPath();c.rect(0,0,SW,H);c.clip();c.translate(0,-top);c.textBaseline='alphabetic';drawSheet(c,R,full);c.restore()}
+function fontsReady(){var p=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('500 16px "Noto Sans Bengali"','অআক'),document.fonts.load('700 16px "Noto Sans Bengali"','অআক')]).catch(function(){}):Promise.resolve();return Promise.race([p,new Promise(function(r){setTimeout(r,2500)})])}
+function measure(R,full){var cv=document.createElement('canvas');cv.width=10;cv.height=10;return drawSheet(cv.getContext('2d'),R,full)}
+/* Blob -> bytes without Blob.arrayBuffer (missing in older Android WebView) */
+function bytes(b){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(new Uint8Array(fr.result))};fr.onerror=function(){rej(fr.error||new Error('read'))};fr.readAsArrayBuffer(b)})}
+/* canvas -> Blob with a toDataURL fallback (toBlob returns null / is missing on some Android WebViews) */
+function toBlob(cv,type,q){return new Promise(function(res,rej){
+ function viaUrl(){try{var u=cv.toDataURL(type,q),bin=atob(u.split(',')[1]),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);res(new Blob([a],{type:type}))}catch(e){rej(e)}}
+ if(!cv.toBlob)return viaUrl();
+ try{cv.toBlob(function(b){b?res(b):viaUrl()},type,q)}catch(e){viaUrl()}})}
+function pageStarts(m,PH){var starts=[0],s=0;while(true){var lim=s+PH;if(lim>=m.H)break;var b=m.brk.filter(function(v){return v>s+PH*.4&&v<=lim}).pop();s=b||lim;starts.push(s)}return starts}
+function pageBlobs(R,m,type,q,full){var PH=Math.round(SW*841.89/595.28),starts=pageStarts(m,PH),out=[],chain=Promise.resolve();
+ starts.forEach(function(top){chain=chain.then(function(){var cv=document.createElement('canvas');cv.width=SW*2;cv.height=PH*2;paint(cv,R,2,top,PH,full);return toBlob(cv,type,q).then(function(b){var w=cv.width,h=cv.height;cv.width=cv.height=0;return bytes(b).then(function(u8){out.push({blob:b,u8:u8,w:w,h:h})})})})});
+ return chain.then(function(){return out})}
+/* PNG: one image when it is small enough for Android canvas limits, otherwise several A4-shaped page images */
+function makePng(R,full){return fontsReady().then(function(){var m=measure(R,full),sc=Math.min(2,Math.sqrt(6e6/(SW*m.H)),6000/m.H);
+ if(sc>=1){var cv=document.createElement('canvas');cv.width=Math.round(SW*sc);cv.height=Math.round(m.H*sc);paint(cv,R,sc,0,m.H,full);return toBlob(cv,'image/png').then(function(b){cv.width=cv.height=0;return[b]})}
+ return pageBlobs(R,m,'image/png',undefined,full).then(function(p){return p.map(function(x){return x.blob})})})}
+function makePdf(R,full){return fontsReady().then(function(){var m=measure(R,full);return pageBlobs(R,m,'image/jpeg',.85,full).then(function(p){return pdfBlob(p.map(function(x){return{u8:x.u8,w:x.w,h:x.h}}))})})}
 function pdfBlob(pg){
  var enc=new TextEncoder(),parts=[],len=0,off=[],n=pg.length,add=function(x){var b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
  add('%PDF-1.4\n');off[1]=len;add('1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n');
@@ -3191,16 +3223,49 @@ function pdfBlob(pg){
   off[ii]=len;add(ii+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+p.w+'/Height '+p.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+p.u8.length+'>>\nstream\n');add(p.u8);add('\nendstream\nendobj\n')});
  var tot=3+n*3,xr=len,x='xref\n0 '+tot+'\n0000000000 65535 f \n';for(var i=1;i<tot;i++)x+=String(off[i]).padStart(10,'0')+' 00000 n \n';
  add(x+'trailer\n<</Size '+tot+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
-function deliver(blob,name,share){
- var f;try{f=new File([blob],name,{type:blob.type})}catch(e){}
- var dl=function(){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},5000)};
- if(share){if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&navigator.share){navigator.share({files:[f],title:'Turing IT Job Solution — Self Assessment'}).catch(function(e){if(!e||e.name!=='AbortError')dl()});return}
-  toast('এই ডিভাইসে সরাসরি শেয়ার সমর্থিত নয়, ফাইলটি ডাউনলোড হয়েছে।')}
+/* ---------- delivery (share / save / view) ---------- */
+function say(t,bad){var m=$('saExMsg');if(m){m.className='sa-msg'+(bad?' bad':'');m.textContent=t}}
+function isNative(){return !!(window.AndroidShare&&typeof window.AndroidShare.shareFile==='function')}
+function isWV(){var u=navigator.userAgent;return /\bwv\b/.test(u)||(/Android/.test(u)&&/Version\/\d/.test(u)&&/Chrome\//.test(u))}
+function canShareFile(type,ext){if(isNative())return true;try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'])],'a.'+ext,{type:type})]}))}catch(e){return false}}
+var WVHINT='এই অ্যাপে সেভ না হলে “ছবি দেখুন” চেপে ছবিটি চেপে ধরে সেভ/শেয়ার করুন।';
+function deliver(blob,name,type,share){
+ var wv=isWV(),f;try{f=new File([blob],name,{type:type})}catch(e){}
+ function dl(){try{var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;if(wv){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},8000)}catch(e){}
+  say(wv?'সেভ করার চেষ্টা করা হয়েছে। '+WVHINT:'ডাউনলোড শুরু হয়েছে ✓')}
+ if(isNative()){var fr=new FileReader();fr.onload=function(){try{window.AndroidShare.shareFile(String(fr.result).split(',')[1],name,type,'Turing IT Job Solution');say('শেয়ার/সেভ উইন্ডো খোলা হয়েছে ✓')}catch(e){dl()}};fr.onerror=dl;fr.readAsDataURL(blob);return}
+ if(share&&f&&canShareFile(type,name.split('.').pop())){navigator.share({files:[f],title:'Turing IT Job Solution — Self Assessment'}).then(function(){say('')}).catch(function(e){if(!e||e.name!=='AbortError'){say('শেয়ার করা যায়নি, ফাইল সেভ করা হচ্ছে…');dl()}});return}
+ if(share)say('এই ডিভাইসে সরাসরি শেয়ার সমর্থিত নয়; ফাইল সেভ করা হচ্ছে।');
  dl()}
-function exportSheet(kind,share){
- var R=V.rep;if(!R)return;var m=$('saExMsg');if(m){m.className='sa-msg';m.textContent='⏳ রেজাল্ট শিট তৈরি হচ্ছে…'}
- var stamp=new Date(R.ts).toISOString().slice(0,10);
- (kind==='pdf'?makePdf(R):makePng(R)).then(function(b){if(m)m.textContent='';deliver(b,'self-assessment-'+stamp+(kind==='pdf'?'.pdf':'.png'),share)}).catch(function(){if(m){m.className='sa-msg bad';m.textContent='শিট তৈরি করা যায়নি। আবার চেষ্টা করুন।'}})}
+function deliverMany(blobs,base,share){var n=blobs.length,wv=isWV();
+ function save(b,nm){try{var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},8000)}catch(e){}}
+ function dlAll(){var i=0;(function nx(){if(i>=n){say('ডাউনলোড শুরু হয়েছে ✓ ('+nb(n)+'টি ছবি)'+(wv?' '+WVHINT:''));return}save(blobs[i],base+'-p'+(i+1)+'.png');i++;setTimeout(nx,700)})()}
+ if(isNative()&&typeof rpZip==='function'){Promise.all(blobs.map(bytes)).then(function(bs){deliver(rpZip(bs.map(function(b,i){return{name:base+'-p'+(i+1)+'.png',data:b}})),base+'.zip','application/zip',true)},dlAll);return}
+ if(share){try{var files=blobs.map(function(b,i){return new File([b],base+'-p'+(i+1)+'.png',{type:'image/png'})});if(navigator.share&&navigator.canShare&&navigator.canShare({files:files})){navigator.share({files:files,title:'Turing IT Job Solution — Self Assessment'}).catch(function(e){if(!e||e.name!=='AbortError')dlAll()});return}}catch(e){}}
+ dlAll()}
+function viewImgs(blobs){var urls=blobs.map(function(b){return URL.createObjectURL(b)}),v=document.createElement('div');v.className='shview';
+ v.innerHTML='<div class="vh"><span>ছবি চেপে ধরে সেভ বা শেয়ার করুন।</span><button type="button" class="o">✕</button></div><div class="vb"></div>';
+ var vb=v.querySelector('.vb');urls.forEach(function(u){var im=new Image();im.alt='';im.src=u;im.style.cssText='width:100%;display:block;border-bottom:6px solid #cbd5e1';vb.appendChild(im)});
+ v.querySelector('button').onclick=function(){v.remove();urls.forEach(function(u){URL.revokeObjectURL(u)})};document.body.appendChild(v)}
+/* The sheet is built once and cached, so a Share tap can run inside a fresh user gesture (Android Chrome blocks share() after a long async wait) */
+function exBtns(w){var B=function(k,m,l,o){return'<button class="sa-b'+(o?' o':'')+' sm" data-sa="ex" data-w="'+w+'" data-k="'+k+'" data-m="'+m+'">'+l+'</button>'};
+ return B('png','save','🖼 ছবি')+B('pdf','save','📄 PDF')+B('png','share','📤 ছবি শেয়ার',1)+B('pdf','share','📤 PDF শেয়ার',1)+B('png','view','👁 ছবি দেখুন',1)}
+var XC={id:null},XBUSY=false;
+function exportSheet(kind,mode,which){
+ var R=V.rep;if(!R||XBUSY)return;var rid=R.id||String(R.ts);if(XC.id!==rid)XC={id:rid};
+ var full=which==='det',ck=(full?'det_':'sum_')+kind,base='self-assessment-'+new Date(R.ts).toISOString().slice(0,10)+(full?'-detailed':'-summary'),isPdf=kind==='pdf',share=mode==='share';
+ function go(){var d=XC[ck];
+  if(isPdf)deliver(d,base+'.pdf','application/pdf',share);
+  else if(mode==='view')viewImgs(d);
+  else if(d.length===1)deliver(d[0],base+'.png','image/png',share);
+  else deliverMany(d,base,share)}
+ if(XC[ck]){go();return}
+ XBUSY=true;say('⏳ '+(full?'ডিটেইল আনসার শিট':'রেজাল্ট সামারি')+' তৈরি হচ্ছে…'+(full?' (একটু সময় লাগতে পারে)':''));
+ (isPdf?makePdf(R,full):makePng(R,full)).then(function(b){XBUSY=false;XC[ck]=b;
+  var type=isPdf?'application/pdf':'image/png';
+  if(share&&!isNative()&&canShareFile(type,isPdf?'pdf':'png')){say('✅ তৈরি হয়েছে। শেয়ার করতে এখন আবার একই বাটন চাপুন।');return}
+  say('');go()
+ }).catch(function(e){XBUSY=false;try{console.error(e)}catch(_){}say('শিট তৈরি করা যায়নি। আবার চেষ্টা করুন।'+(e&&e.message?' ('+e.message+')':''),true)})}
 
 /* ---------- events ---------- */
 root.addEventListener('click',function(e){
@@ -3224,8 +3289,7 @@ root.addEventListener('click',function(e){
  else if(a==='newexam'){V.view='new';render()}
  else if(a==='open'){var r=getReports().find(function(x){return x.id===b.dataset.id});if(r){V.rep=r;V.flt='all';V.fromHist=true;V.view='res';render()}}
  else if(a==='del'){var id=b.dataset.id;modal('এই রিপোর্টটি মুছে ফেলবেন?','মুছুন','বাতিল',function(){jset(KR,getReports().filter(function(x){return x.id!==id}));render()})}
- else if(a==='dlimg')exportSheet('png',false);else if(a==='dlpdf')exportSheet('pdf',false);
- else if(a==='shimg')exportSheet('png',true);else if(a==='shpdf')exportSheet('pdf',true)});
+ else if(a==='ex')exportSheet(b.dataset.k,b.dataset.m,b.dataset.w)});
 root.addEventListener('input',function(e){e.stopPropagation();if(e.target.id==='saN'){cfg.n=+e.target.value;saveCfg();refreshSetup()}});
 root.addEventListener('change',function(e){e.stopPropagation();var c=e.target.closest('[data-ch]');if(c){var n=+c.dataset.ch,i=cfg.chs.indexOf(n);if(c.checked&&i<0)cfg.chs.push(n);if(!c.checked&&i>=0)cfg.chs.splice(i,1);saveCfg();refreshSetup()}});
 
