@@ -277,7 +277,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    private class ShareBridge {
+    public class ShareBridge {
         @JavascriptInterface
         public void shareFile(final String b64, final String fileName, final String mime, final String title) {
             // Own thread: the shared single-thread executor may be busy downloading updates.
@@ -298,6 +298,7 @@ public class MainActivity extends Activity {
                         } finally {
                             fo.close();
                         }
+                        final String fname = safe;
                         final Uri uri = Uri.parse("content://" + SHARE_AUTH + "/" + Uri.encode(safe));
                         final String type = "application/pdf".equals(mime) ? "application/pdf" : "image/png";
                         final String label = (title == null || title.isEmpty()) ? "Turing IT Job Solution" : title;
@@ -309,11 +310,17 @@ public class MainActivity extends Activity {
                                     send.setType(type);
                                     send.putExtra(Intent.EXTRA_STREAM, uri);
                                     send.putExtra(Intent.EXTRA_SUBJECT, label);
-                                    send.setClipData(ClipData.newRawUri("", uri));
+                                    send.putExtra(Intent.EXTRA_TITLE, fname);
+                                    // ClipData carries the real MIME type (resolved through ShareProvider.getType)
+                                    // and is what the chooser copies the read-permission grant from.
+                                    send.setClipData(ClipData.newUri(getContentResolver(), fname, uri));
                                     send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                                    startActivity(Intent.createChooser(send, label));
+                                    Intent chooser = Intent.createChooser(send, label);
+                                    chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                                    startActivity(chooser);
                                 } catch (Exception e) {
-                                    Toast.makeText(MainActivity.this, "Share failed", Toast.LENGTH_SHORT).show();
+                                    Log.w(TAG, "chooser failed: " + e);
+                                    Toast.makeText(MainActivity.this, "Share failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
                                 }
                             }
                         });
