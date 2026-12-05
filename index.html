@@ -1270,6 +1270,7 @@ h1 #appName{min-width:0}
 <div class="help-head"><b id="dtdTitle">📅 Day to day progress</b><span class="pill" id="dtdPill">৭ দিন</span></div>
 <div class="meta" id="dtdSummary"></div>
 <div id="dtdBody" style="max-height:320px;overflow:auto;font-size:13px"></div>
+<button type="button" class="o" id="rpOpenBtn" style="width:100%;margin-top:10px">📄 প্রগ্রেস রিপোর্ট ডাউনলোড (PDF / ছবি)</button>
 </section>
 <div id="admin" class="ad-box" hidden><h3>অ্যাডমিন প্যানেল</h3>
 <details><summary><b>✍️ Written — নতুন প্রশ্ন ও উত্তর যোগ করুন</b></summary><div style="margin-top:8px">
@@ -2381,6 +2382,7 @@ var _al=applyLang;applyLang=function(){_al.apply(this,arguments);relabel();try{r
 /* ---- Reminisce -> Day to day ---- */
 function dtdLoad(){try{return JSON.parse(localStorage.getItem('itqa_dtd')||'{}')||{}}catch(e){return {}}}
 function archiveRem(r){try{if(!r||!r.date||!Array.isArray(r.entries))return;var ids=[];r.entries.forEach(function(e){if(e&&e.id&&ids.indexOf(e.id)<0)ids.push(e.id)});if(!ids.length)return;
+  try{var fl=JSON.parse(localStorage.getItem('itqa_dtd_full')||'{}')||{},oe=fl[r.date]||[],sn={};oe.forEach(function(q){sn[q.id+'|'+q.startAt]=1});r.entries.forEach(function(q){if(q&&q.id&&!sn[q.id+'|'+q.startAt])oe.push({id:q.id,startAt:q.startAt,endAt:q.endAt,seconds:q.seconds})});fl[r.date]=oe;var fk=Object.keys(fl).sort();while(fk.length>7)delete fl[fk.shift()];localStorage.setItem('itqa_dtd_full',JSON.stringify(fl))}catch(x){}
  var o=dtdLoad(),old=o[r.date]||[];ids.forEach(function(i){if(old.indexOf(i)<0)old.push(i)});o[r.date]=old;
  var ks=Object.keys(o).sort();while(ks.length>7)delete o[ks.shift()];localStorage.setItem('itqa_dtd',JSON.stringify(o))}catch(e){}}
 function codeOf(id){var p=String(id).split('-');return 'Ch'+p[0]+'Q'+p[1]}
@@ -2514,6 +2516,205 @@ function shareOpen(kind,id){var d=shData(kind,id);if(!d)return;var old=document.
   $('shimg').onclick=function(){shDeliver(r.blob,nm+'.png','image/png',d.title,note)};
   $('shpdf').onclick=function(){shDeliver(shPdf(r),nm+'.pdf','application/pdf',d.title,note)}
  }).catch(function(){var pv=$('shpv');if(pv)pv.innerHTML='<div class="pvm">'+(en?'Could not create the image on this browser. You can still copy the text below.':'এই ব্রাউজারে ছবি তৈরি করা যায়নি। নিচের “টেক্সট কপি” ব্যবহার করতে পারেন।')+'</div>'})}
+/* ===== Progress report (PDF / image) — Written questions only ===== */
+var RP_W=794,RP_H=1123,RP_HEAD=100,RP_FOOT=36,RP_AVAIL=1123-100-36-24-8;
+var rpState={days:1};
+var RP_CSS='.rppage{box-sizing:border-box;width:794px;height:1123px;position:relative;overflow:hidden;background:#fff;color:#0f172a;font-family:system-ui,-apple-system,"Segoe UI","Nirmala UI","Kohinoor Bangla","Bangla Sangam MN",Roboto,"Noto Sans Bengali",sans-serif;line-height:1.45}'+
+'.rppage *{box-sizing:border-box}'+
+'.rp-h{position:absolute;left:0;top:0;width:794px;height:100px;background:#1d4ed8;color:#fff;padding:10px 28px}'+
+'.rp-h .t{font-size:28px;font-weight:800;line-height:1.3;letter-spacing:.3px}'+
+'.rp-h .s{font-size:12.5px;line-height:1.45;margin-top:3px;color:#dbeafe}'+
+'.rp-c{position:absolute;left:0;top:100px;width:794px;height:987px;padding:12px 28px;overflow:hidden}'+
+'.rp-f{position:absolute;left:0;bottom:0;width:794px;height:36px;border-top:1px solid #cbd5e1;padding:9px 28px;font-size:12px;color:#475569;display:flex;justify-content:space-between;background:#fff}'+
+'.rp-wm{position:absolute;left:0;top:0;width:794px;height:1123px;overflow:hidden}'+
+'.rp-wm span{position:absolute;left:-80px;width:954px;text-align:center;font-size:58px;font-weight:800;white-space:nowrap;color:rgba(29,78,216,.10);transform:rotate(-30deg);letter-spacing:1px}'+
+'.rp-m{display:flow-root}'+
+'.rp-sum{padding:2px 0 4px}.rp-sum .hd{font-size:16px;font-weight:800;color:#1e3a8a;margin-bottom:8px}'+
+'.rp-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}.rp-b{border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:7px 12px}'+
+'.rp-b .k{font-size:12px;color:#475569}.rp-b .v{font-size:20px;font-weight:800;color:#1d4ed8;line-height:1.3}'+
+'.rp-lg{font-size:12px;color:#475569;line-height:1.6;padding:2px 0 4px}'+
+'.rp-chw{padding-top:10px}.rp-ch{display:flex;justify-content:space-between;background:#1e3a8a;color:#fff;border-radius:8px;padding:7px 12px;font-size:14.5px;font-weight:800;line-height:1.4}.rp-ch .s{font-size:12px;font-weight:600;padding-left:12px;white-space:nowrap}'+
+'.rp-qw{padding-top:8px}'+
+'.rp-qh{border:1px solid #cbd5e1;background:#f8fafc;border-radius:8px 8px 0 0;padding:8px 12px 6px}'+
+'.rp-q1{display:flex;justify-content:space-between;font-size:12.5px}.rp-code{font-weight:800;color:#1d4ed8;background:#dbeafe;border-radius:999px;padding:1px 10px}.rp-lv{color:#64748b;margin-left:8px}.rp-tt{color:#334155;font-weight:700}'+
+'.rp-qt{font-size:15px;font-weight:700;line-height:1.55;margin:5px 0 2px;overflow-wrap:anywhere}'+
+'.rp-chip{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 9px;border-radius:999px;margin:4px 6px 0 0;border:1px solid #cbd5e1;color:#64748b;background:#fff}'+
+'.rp-chip.s{border-color:#f59e0b;background:#fffbeb;color:#b45309}.rp-chip.r{border-color:#8b5cf6;background:#f5f3ff;color:#6d28d9}.rp-chip.w{border-color:#ef4444;background:#fef2f2;color:#b91c1c}.rp-chip.d{border-color:#16a34a;background:#f0fdf4;color:#15803d}'+
+'.rp-th,.rp-r{display:flex;border-left:1px solid #cbd5e1;border-right:1px solid #cbd5e1;padding:3px 12px;font-size:12.5px}'+
+'.rp-th{background:#e2e8f0;font-weight:800;font-size:11.5px;color:#334155}.rp-r{border-bottom:1px solid #eef2f7}.rp-r.last{border-bottom:1px solid #cbd5e1;border-radius:0 0 8px 8px}'+
+'.rp-r .c1,.rp-th .c1{width:40%}.rp-r .c2,.rp-th .c2,.rp-r .c3,.rp-th .c3,.rp-r .c4,.rp-th .c4{width:20%}.rp-r .c4{font-weight:700}.rp-r .nd{color:#64748b}'+
+'.rp-qc{margin-top:8px;border:1px solid #cbd5e1;border-bottom:none;background:#f8fafc;border-radius:8px 8px 0 0;padding:4px 12px;font-size:12px;font-weight:700;color:#1d4ed8}'+
+'.rp-note{padding:14px 0 0;font-size:12px;color:#475569;line-height:1.6}';
+
+function rpT(){var en=LANG==='en';return en?{
+ title:'Progress Report',writ:'Written questions',per:'Period',gen:'Generated',
+ dayN:function(n){return n+(n===1?' day':' days')},dayOpt:function(n){return n===1?'1 day (today)':n+' days (today + previous '+(n-1)+')'},
+ q:'Questions read',se:'Sessions',tm:'Total time',star:'Star',rev:'Revision',weak:'Weak',read:'Read',stars:'Starred',revs:'For revision',weaks:'Weak topics',yes:'Yes',no:'No',
+ date:'Date',st:'Start',ed:'End',dur:'Time',ch:'Chapter',cont:'cont.',page:'Page',nod:'— (no detailed time recorded)',live:'in progress',total:'Total',nq:'questions',ns:'sessions',
+ legend:'Star = stars given by the user (1–3) · Revision = selected for revision · Weak = took much longer than the average reading time.',
+ note:'Star, Revision and Weak show the status at the time this report was created. Only Written questions are included.',
+ modal:'Progress report',pick:'Report period',btnGen:'Create report',prog:'Creating page',none:'No Written question was read in this period.',
+ info:function(q,s,t){return q+' questions · '+s+' sessions · '+t},pages:function(n){return n+(n===1?' page':' pages')},
+ pdfS:'📤 Share PDF',pdfD:'⬇ Save PDF',imgS:'📤 Share image',imgD:'⬇ Save image',imgSm:'📤 Share images',imgDm:'⬇ Save images',view:'🖼 View images',
+ btn:'📄 Download progress report (PDF / image)',err:'Could not create the report on this browser.',dlOk:'Download started ✓',
+ wvHint:'If nothing was saved in this app, tap “View images” and press-and-hold a picture.'
+}:{
+ title:'প্রগ্রেস রিপোর্ট',writ:'লিখিত (Written) প্রশ্ন',per:'সময়কাল',gen:'তৈরির সময়',
+ dayN:function(n){return n+' দিন'},dayOpt:function(n){return n===1?'১ দিন (আজ)':n+' দিন (আজ + আগের '+(n-1)+' দিন)'},
+ q:'পড়া প্রশ্ন',se:'সেশন',tm:'মোট সময়',star:'স্টার',rev:'রিভিশন',weak:'দুর্বল',read:'পড়া',stars:'স্টার দেওয়া',revs:'রিভিশনের জন্য',weaks:'দুর্বল বিষয়',yes:'হ্যাঁ',no:'না',
+ date:'তারিখ',st:'শুরু',ed:'শেষ',dur:'সময়',ch:'অধ্যায়',cont:'চলমান',page:'পেইজ',nod:'— (বিস্তারিত সময়ের তথ্য নেই)',live:'চলছে',total:'মোট',nq:'প্রশ্ন',ns:'সেশন',
+ legend:'স্টার = ইউজারের দেওয়া স্টার (১–৩) · রিভিশন = রিভিশনের জন্য সিলেক্টেড · দুর্বল = গড় পড়ার সময়ের চেয়ে অনেক বেশি সময় লেগেছে।',
+ note:'স্টার, রিভিশন ও দুর্বল চিহ্ন রিপোর্ট তৈরির সময়ের বর্তমান অবস্থা দেখায়। শুধু Written প্রশ্ন রিপোর্টে ধরা হয়েছে।',
+ modal:'প্রগ্রেস রিপোর্ট',pick:'কত দিনের রিপোর্ট?',btnGen:'রিপোর্ট তৈরি করুন',prog:'পেইজ তৈরি হচ্ছে',none:'এই সময়ে কোনো Written প্রশ্ন পড়া হয়নি।',
+ info:function(q,s,t){return q+'টি প্রশ্ন · '+s+'টি সেশন · '+t},pages:function(n){return n+' পেইজ'},
+ pdfS:'📤 PDF শেয়ার',pdfD:'⬇ PDF সেভ',imgS:'📤 ছবি শেয়ার',imgD:'⬇ ছবি সেভ',imgSm:'📤 ছবিগুলো শেয়ার',imgDm:'⬇ ছবিগুলো সেভ',view:'🖼 ছবি বড় করে দেখুন',
+ btn:'📄 প্রগ্রেস রিপোর্ট ডাউনলোড (PDF / ছবি)',err:'এই ব্রাউজারে রিপোর্ট তৈরি করা যায়নি।',dlOk:'ডাউনলোড শুরু হয়েছে ✓',
+ wvHint:'এই অ্যাপে সেভ না হলে “ছবি বড় করে দেখুন” চেপে ছবি চেপে ধরে সেভ করুন।'}}
+function rpLoc(){return LANG==='en'?'en-US':'bn-BD'}
+function rpDur(sec){sec=Math.round(+sec||0);if(LANG!=='en')return fmtTime(sec);if(sec<60)return sec+'s';var m=Math.floor(sec/60),s=sec%60;return m+'m'+(s?' '+s+'s':'')}
+function rpDate(k){return new Date(k+'T00:00:00').toLocaleDateString(rpLoc(),{weekday:'short',day:'numeric',month:'short'})}
+function rpDateY(k){return new Date(k+'T00:00:00').toLocaleDateString(rpLoc(),{day:'numeric',month:'short',year:'numeric'})}
+
+function rpData(days){
+ var today=localDayKey(),keys=[],i,d,now=Date.now(),full={},dtd=dtdLoad(),map={},anyNo=false;
+ for(i=0;i<days;i++){d=new Date();d.setDate(d.getDate()-i);keys.push(localDayKey(d))}
+ try{full=JSON.parse(localStorage.getItem('itqa_dtd_full')||'{}')||{}}catch(e){}
+ function add(id,s){var q=DB.find(function(x){return x.id===id});if(!q)return;(map[id]=map[id]||{q:q,ss:[]}).ss.push(s)}
+ keys.forEach(function(k){var es=[],cov={};
+  if(k===today){(REM.entries||[]).forEach(function(e){es.push({id:e.id,startAt:e.startAt,endAt:e.endAt,seconds:+e.seconds||0})});
+   Object.keys(openTimers).forEach(function(id){es.push({id:id,startAt:openTimers[id],endAt:now,seconds:Math.max(0,(now-openTimers[id])/1000),active:true})})}
+  else es=(full[k]||[]).slice();
+  es.forEach(function(e){cov[e.id]=1;add(e.id,{date:k,startAt:+e.startAt||0,endAt:+e.endAt||0,seconds:+e.seconds||0,active:!!e.active})});
+  if(k!==today)(dtd[k]||[]).forEach(function(id){if(!cov[id]){anyNo=true;add(id,{date:k,nodetail:true,seconds:0,startAt:new Date(k+'T00:00:00').getTime()})}})});
+ var avg=avgReadTime(),chm={},stat={q:0,s:0,t:0,star:0,rev:0,weak:0};
+ Object.keys(map).sort(cmpId).forEach(function(id){var r=map[id],q=r.q;
+  r.ss.sort(function(a,b){return (a.startAt||0)-(b.startAt||0)});
+  r.tot=r.ss.reduce(function(a,s){return a+s.seconds},0);r.n=r.ss.filter(function(s){return !s.nodetail}).length||r.ss.length;
+  r.star=Math.min(3,+S.star[id]||0);r.rev=!!isRev(id,avg);r.weak=!!isAutoRev(id,avg);r.read=!!S.read[id];
+  stat.q++;stat.s+=r.ss.length;stat.t+=r.tot;if(r.star)stat.star++;if(r.rev)stat.rev++;if(r.weak)stat.weak++;
+  var c=chm[q.ch]=chm[q.ch]||{ch:q.ch,name:q.chapter||'',qs:[],tot:0};c.qs.push(r);c.tot+=r.tot});
+ var chs=Object.keys(chm).map(function(k){return chm[k]}).sort(function(a,b){return a.ch-b.ch});
+ return{days:days,keys:keys,chs:chs,stat:stat,anyNo:anyNo}}
+
+function rpUnits(D){var T=rpT(),u=[],st=D.stat;
+ function chip(on,cls,txt){return '<span class="rp-chip'+(on?' '+cls:'')+'">'+esc(txt)+'</span>'}
+ var range=rpDateY(D.keys[D.keys.length-1])+(D.days>1?' – '+rpDateY(D.keys[0]):'');
+ var sum='<div class="rp-sum"><div class="hd">'+esc(T.writ+' · '+range+' ('+T.dayN(D.days)+')')+'</div><div class="rp-g">'+
+  [[T.q,st.q],[T.se,st.s],[T.tm,rpDur(st.t)],[T.stars,st.star],[T.revs,st.rev],[T.weaks,st.weak]].map(function(b){return '<div class="rp-b"><div class="k">'+esc(b[0])+'</div><div class="v">'+esc(b[1])+'</div></div>'}).join('')+
+  '</div><div class="rp-lg">'+esc(T.legend)+'</div></div>';
+ u.push({html:sum});
+ D.chs.forEach(function(c){
+  function hdr(cont){return '<div class="rp-chw"><div class="rp-ch"><span>'+esc(T.ch+' '+c.ch+(c.name?': '+c.name:'')+(cont?' ('+T.cont+')':''))+'</span><span class="s">'+esc(c.qs.length+' '+T.nq+' · '+rpDur(c.tot))+'</span></div></div>'}
+  var chCont={html:hdr(true)};
+  u.push({html:hdr(false),glue:true});
+  c.qs.forEach(function(r){var q=r.q,code=codeOf(q.id),qCont={html:'<div class="rp-qc">'+esc(code+' ('+T.cont+')')+'</div>'};
+   function row(s,last){var cls='rp-r'+(last?' last':'');
+    if(s.nodetail)return '<div class="'+cls+'"><span class="c1">'+esc(rpDate(s.date))+'</span><span class="nd" style="width:60%">'+esc(T.nod)+'</span></div>';
+    return '<div class="'+cls+'"><span class="c1">'+esc(rpDate(s.date))+'</span><span class="c2">'+esc(localClock(s.startAt))+'</span><span class="c3">'+esc(s.active?T.live:localClock(s.endAt))+'</span><span class="c4">'+esc(rpDur(s.seconds))+'</span></div>'}
+   var n=r.ss.length,head='<div class="rp-qw"><div class="rp-qh"><div class="rp-q1"><span><span class="rp-code">'+esc(code)+'</span><span class="rp-lv">'+esc(LV()[q.d]||'')+'</span></span><span class="rp-tt">'+esc(T.total+': '+rpDur(r.tot)+' · '+r.n+' '+T.ns)+'</span></div>'+
+    '<div class="rp-qt">'+esc(q.q)+'</div><div>'+chip(r.star>0,'s',T.star+': '+(r.star?'★'.repeat(r.star)+'☆'.repeat(3-r.star):T.no))+chip(r.rev,'r',T.rev+': '+(r.rev?T.yes:T.no))+chip(r.weak,'w',T.weak+': '+(r.weak?T.yes:T.no))+chip(r.read,'d',T.read+': '+(r.read?T.yes:T.no))+'</div></div>'+
+    '<div class="rp-th"><span class="c1">'+esc(T.date)+'</span><span class="c2">'+esc(T.st)+'</span><span class="c3">'+esc(T.ed)+'</span><span class="c4">'+esc(T.dur)+'</span></div>'+row(r.ss[0],n===1)+'</div>';
+   u.push({html:head,cont:[chCont]});
+   for(var i=1;i<n;i++)u.push({html:row(r.ss[i],i===n-1),cont:[chCont,qCont]})})});
+ u.push({html:'<div class="rp-note">'+esc(T.note)+'</div>'});
+ return u}
+
+function rpPaginate(units){var T=rpT(),host=document.createElement('div');host.className='rppage';
+ host.style.cssText='position:fixed;left:-10000px;top:0;width:738px;height:auto;overflow:visible';
+ var all=[];units.forEach(function(x){all.push(x);(x.cont||[]).forEach(function(c){if(all.indexOf(c)<0)all.push(c)})});
+ host.innerHTML='<style>'+RP_CSS+'</style>'+all.map(function(x){return '<div class="rp-m">'+x.html+'</div>'}).join('');document.body.appendChild(host);
+ var els=host.querySelectorAll('.rp-m');all.forEach(function(x,i){x.h=Math.ceil(els[i].getBoundingClientRect().height)});host.remove();
+ var pages=[[]],used=0;
+ units.forEach(function(x,i){var need=x.h+(x.glue&&units[i+1]?units[i+1].h:0),cur=pages[pages.length-1];
+  if(used+need>RP_AVAIL&&used>0){cur=[];pages.push(cur);used=0;(x.cont||[]).forEach(function(c){cur.push(c);used+=c.h})}
+  cur.push(x);used+=x.h});
+ return pages}
+
+function rpPageHtml(items,idx,total,D){var T=rpT(),sub=T.title+' · '+T.writ+' · '+T.per+': '+rpDateY(D.keys[D.keys.length-1])+(D.days>1?' – '+rpDateY(D.keys[0]):'')+' ('+T.dayN(D.days)+') · '+T.gen+': '+shTime();
+ return '<div class="rppage" xmlns="http://www.w3.org/1999/xhtml"><style>'+RP_CSS+'</style><div class="rp-h"><div class="t">Turing IT Job Solution</div><div class="s">'+esc(sub)+'</div></div>'+
+  '<div class="rp-c">'+items.map(function(x){return x.html}).join('')+'</div>'+
+  '<div class="rp-wm"><span style="top:120px">Turing IT Job Solution</span><span style="top:480px">Turing IT Job Solution</span><span style="top:840px">Turing IT Job Solution</span></div>'+
+  '<div class="rp-f"><span>Turing IT Job Solution · '+esc(T.title)+'</span><span>'+esc(T.page+' '+(idx+1)+' / '+total)+'</span></div></div>'}
+
+function rpRenderPage(html){return new Promise(function(res,rej){
+ var host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0';host.innerHTML=html;document.body.appendChild(host);
+ var xml=new XMLSerializer().serializeToString(host.firstChild);host.remove();
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+RP_W+'" height="'+RP_H+'"><foreignObject x="0" y="0" width="'+RP_W+'" height="'+RP_H+'">'+xml+'</foreignObject></svg>',img=new Image();
+ img.onload=function(){try{var sc=2,cv=document.createElement('canvas');cv.width=RP_W*sc;cv.height=RP_H*sc;var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.scale(sc,sc);cx.drawImage(img,0,0,RP_W,RP_H);
+  var j=atob(cv.toDataURL('image/jpeg',0.9).split(',')[1]),u=new Uint8Array(j.length);for(var i=0;i<j.length;i++)u[i]=j.charCodeAt(i);
+  cv.toBlob(function(b){b?res({png:b,jpg:u,w:cv.width,h:cv.height}):rej(new Error('blob'))},'image/png')}catch(e){rej(e)}};
+ img.onerror=function(){rej(new Error('img'))};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+
+function rpPdf(pg){var enc=new TextEncoder(),parts=[],off=[],len=0,n=pg.length,PW=595.28,PH=841.89,kids=[],i;
+ function add(x){var b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length}
+ for(i=0;i<n;i++)kids.push((3+i*3)+' 0 R');
+ add('%PDF-1.4\n');off[1]=len;add('1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n');
+ off[2]=len;add('2 0 obj\n<</Type/Pages/Kids['+kids.join(' ')+']/Count '+n+'>>\nendobj\n');
+ pg.forEach(function(p,i){var pi=3+i*3,ci=pi+1,ii=pi+2,c='q '+PW+' 0 0 '+PH+' 0 0 cm /Im0 Do Q';
+  off[pi]=len;add(pi+' 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Resources<</XObject<</Im0 '+ii+' 0 R>>>>/Contents '+ci+' 0 R>>\nendobj\n');
+  off[ci]=len;add(ci+' 0 obj\n<</Length '+c.length+'>>\nstream\n'+c+'\nendstream\nendobj\n');
+  off[ii]=len;add(ii+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+p.w+'/Height '+p.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+p.jpg.length+'>>\nstream\n');add(p.jpg);add('\nendstream\nendobj\n')});
+ var total=3+n*3,xr=len,x='xref\n0 '+total+'\n0000000000 65535 f \n';for(var k=1;k<total;k++)x+=String(off[k]).padStart(10,'0')+' 00000 n \n';
+ add(x+'trailer\n<</Size '+total+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
+
+function rpBytes(blob){return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(new Uint8Array(fr.result))};fr.onerror=rej;fr.readAsArrayBuffer(blob)})}
+function rpZip(files){var T=[],c,n,k,enc=new TextEncoder(),loc=[],cen=[],off=0;
+ for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}
+ files.forEach(function(f){var nm=enc.encode(f.name),d=f.data,crc=0xFFFFFFFF,i;for(i=0;i<d.length;i++)crc=T[(crc^d[i])&255]^(crc>>>8);crc=(crc^0xFFFFFFFF)>>>0;
+  var h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+  var z=new DataView(new ArrayBuffer(46));z.setUint32(0,0x02014b50,true);z.setUint16(4,20,true);z.setUint16(6,20,true);z.setUint16(8,0x0800,true);z.setUint16(14,0x21,true);z.setUint32(16,crc,true);z.setUint32(20,d.length,true);z.setUint32(24,d.length,true);z.setUint16(28,nm.length,true);z.setUint32(42,off,true);
+  loc.push(new Uint8Array(h.buffer),nm,d);cen.push(new Uint8Array(z.buffer),nm);off+=30+nm.length+d.length});
+ var cs=0;cen.forEach(function(b){cs+=b.length});var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob(loc.concat(cen,[new Uint8Array(e.buffer)]),{type:'application/zip'})}
+function rpSave(blob,name){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},8000)}
+function rpDeliverImgs(pages,base,note){var T=rpT(),n=pages.length;
+ if(n===1)return shDeliver(pages[0].png,base+'.png','image/png','Turing IT Job Solution',note);
+ var files=pages.map(function(p,i){return new File([p.png],base+'-p'+(i+1)+'.png',{type:'image/png'})});
+ function dlAll(){var i=0;(function nx(){if(i>=n){note(T.dlOk+(shWV()?' '+T.wvHint:''));return}rpSave(pages[i].png,base+'-p'+(i+1)+'.png');i++;setTimeout(nx,600)})()}
+ if(shNative()){Promise.all(pages.map(function(p){return rpBytes(p.png)})).then(function(bs){shDeliver(rpZip(bs.map(function(b,i){return{name:base+'-p'+(i+1)+'.png',data:b}})),base+'.zip','application/zip','Turing IT Job Solution',note)},dlAll);return}
+ try{if(navigator.share&&navigator.canShare&&navigator.canShare({files:files})){navigator.share({files:files,title:'Turing IT Job Solution'}).catch(function(e){if(!e||e.name!=='AbortError')dlAll()});return}}catch(e){}
+ dlAll()}
+function rpView(urls){var T=rpT(),v=document.createElement('div');v.className='shview';
+ v.innerHTML='<div class="vh"><span>'+esc(LANG==='en'?'Press and hold an image to save or share it.':'ছবি চেপে ধরে সেভ বা শেয়ার করুন।')+'</span><button type="button" class="o">✕</button></div><div class="vb"></div>';
+ var vb=v.querySelector('.vb');urls.forEach(function(u){var im=new Image();im.alt='';im.src=u;im.style.cssText='width:100%;display:block;border-bottom:6px solid #cbd5e1';vb.appendChild(im)});
+ v.querySelector('button').onclick=function(){v.remove()};document.body.appendChild(v)}
+
+function rpOpen(){var old=$('rpmod');if(old)old.remove();var T=rpT(),w=document.createElement('div'),urls=[],pages=null,busy=false,n,opts='';
+ for(n=1;n<=7;n++)opts+='<option value="'+n+'"'+(n===rpState.days?' selected':'')+'>'+esc(T.dayOpt(n))+'</option>';
+ w.className='shmod';w.id='rpmod';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+ var pdfOk=shCan('application/pdf','pdf'),imgOk=shCan('image/png','png');
+ w.innerHTML='<div class="box"><div class="hd"><span>'+esc(T.modal)+'</span><button type="button" class="o" id="rpx" aria-label="close">✕</button></div>'+
+  '<label for="rpdays" class="meta" style="margin:0 0 4px">'+esc(T.pick)+'</label><select id="rpdays">'+opts+'</select><div class="meta" id="rpinfo" style="margin:6px 0"></div>'+
+  '<div class="pv" id="rppv" hidden></div>'+
+  '<div class="bar"><button type="button" id="rpgen">'+esc(T.btnGen)+'</button></div>'+
+  '<div id="rpact" hidden><div class="bar"><button type="button" id="rppdf">'+esc(pdfOk?T.pdfS:T.pdfD)+'</button><button type="button" id="rpimg"></button></div><div class="bar"><button type="button" class="o" id="rpvw">'+esc(T.view)+'</button></div></div>'+
+  '<div class="st" id="rpst"></div></div>';
+ document.body.appendChild(w);
+ function note(t){var e=$('rpst');if(e)e.textContent=t}
+ function reset(){urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[];pages=null;$('rppv').hidden=true;$('rppv').innerHTML='';$('rpact').hidden=true;note('')}
+ function close(){reset();w.remove();document.removeEventListener('keydown',kd)}
+ function kd(e){if(e.key==='Escape'&&!document.querySelector('.shview'))close()}
+ function info(){var D=rpData(+$('rpdays').value);$('rpinfo').textContent=D.stat.q?T.info(D.stat.q,D.stat.s,rpDur(D.stat.t)):T.none;$('rpgen').disabled=!D.stat.q||busy}
+ w.onclick=function(e){if(e.target===w&&!busy)close()};document.addEventListener('keydown',kd);$('rpx').onclick=function(){if(!busy)close()};
+ $('rpdays').onchange=function(){rpState.days=+this.value;reset();info()};info();
+ $('rpgen').onclick=async function(){if(busy)return;busy=true;reset();$('rpgen').disabled=true;$('rpdays').disabled=true;
+  try{var D=rpData(+$('rpdays').value),groups=rpPaginate(rpUnits(D)),total=groups.length,out=[];
+   for(var i=0;i<total;i++){note(T.prog+' '+(i+1)+' / '+total+'…');await new Promise(function(r){setTimeout(r,30)});if(!document.body.contains(w))return;
+    out.push(await rpRenderPage(rpPageHtml(groups[i],i,total,D)))}
+   pages=out;urls=out.map(function(p){return URL.createObjectURL(p.png)});
+   var pv=$('rppv');pv.hidden=false;pv.innerHTML='';var im=new Image();im.alt='';im.src=urls[0];pv.appendChild(im);
+   var multi=total>1;$('rpimg').textContent=multi?(imgOk?T.imgSm:T.imgDm):(imgOk?T.imgS:T.imgD);
+   var base='turing-it-progress-'+localDayKey()+'-'+D.days+'d';
+   $('rppdf').onclick=function(){shDeliver(rpPdf(pages),base+'.pdf','application/pdf','Turing IT Job Solution',note)};
+   $('rpimg').onclick=function(){rpDeliverImgs(pages,base,note)};
+   $('rpvw').onclick=function(){rpView(urls)};
+   $('rpact').hidden=false;note(T.pages(total)+(shWV()&&!shNative()?' · '+T.wvHint:''))
+  }catch(e){note(T.err)}
+  busy=false;if($('rpgen')){$('rpgen').disabled=false;$('rpdays').disabled=false}}}
+function rpLabel(){var b=$('rpOpenBtn');if(b)b.textContent=rpT().btn}
+$('rpOpenBtn')&&($('rpOpenBtn').onclick=rpOpen);rpLabel();
+var _alRp=applyLang;applyLang=function(){_alRp.apply(this,arguments);rpLabel()};
+
 /* ---- MCQ explanation add / update (admin) ---- */
 function mxLab(x){return (x.exp?'✓ ':'○ ')+x.ch+'. '+(x.q.length>70?x.q.slice(0,70)+'…':x.q)}
 function mxChFill(){var s=$('mxch');if(!s)return;var c=s.value;s.innerHTML='<option value="0">সব অধ্যায়</option>'+mcqChaps().map(function(a){return '<option value="'+a[0]+'">'+a[0]+'. '+esc(a[1]||'')+'</option>'}).join('');if(c)s.value=c}
