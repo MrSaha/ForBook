@@ -652,6 +652,11 @@ button.tmreset:hover {
   transform: none;
 }
 
+.iconrow{display:flex;gap:8px;margin-top:10px}
+.iconrow .ibtn{flex:1;display:flex;align-items:center;justify-content:center;padding:9px 0;min-height:40px}
+.ibtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.lrs{font-size:9.5px;font-weight:500;color:var(--mut);opacity:.85;margin-left:2px;white-space:nowrap;letter-spacing:.02em;font-variant-numeric:tabular-nums;vertical-align:middle}
+
 
 .opt-group {
   margin: 12px 0 8px;
@@ -1230,9 +1235,7 @@ h1 #appName{min-width:0}
 </div>
 
 <div id="lg" hidden><div class="row"><input id="lgp" type="password" autocomplete="off" placeholder="অ্যাডমিন পাসকোড" style="margin:0"><button id="lgb" style="flex:none">লগইন</button></div><div class="meta" id="lgm" style="color:var(--bad)"></div></div>
-<input id="s" type="search" placeholder="কিওয়ার্ড লিখে সার্চ করুন (শুধু ট্যাগ খুঁজতে #ট্যাগ লিখুন)"><div id="chips" class="chips"></div><button id="rf" class="o" style="width:100%;margin-top:10px">↺ সব ফিল্টার রিসেট করুন</button>
-<button id="cleartimes" class="o" style="width:100%;margin-top:6px" title="সব প্রশ্নের পড়ার সময় মুছে localStorage খালি করুন">🗑 সব পড়ার সময় মুছুন</button>
-<button id="helpBtn" class="o" style="width:100%;margin-top:6px">❓ অ্যাপ গাইড / সাহায্য</button>
+<input id="s" type="search" placeholder="কিওয়ার্ড লিখে সার্চ করুন (শুধু ট্যাগ খুঁজতে #ট্যাগ লিখুন)"><div id="chips" class="chips"></div><div class="iconrow"><button id="rf" type="button" class="o ibtn" title="সব ফিল্টার রিসেট করুন" aria-label="সব ফিল্টার রিসেট করুন"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.013 3H2l8 9.46V19l4 2v-8.54l.9-1.055"/><path d="m22 3-5 5"/><path d="m17 3 5 5"/></svg></button><button id="cleartimes" type="button" class="o ibtn" title="সব পড়ার সময় মুছুন" aria-label="সব পড়ার সময় মুছুন"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4"/><path d="M12 14v-4"/><path d="M4 13a8 8 0 0 1 8-7 8 8 0 1 1-5.3 14L4 17.6"/><path d="M9 17H4v5"/></svg></button><button id="helpBtn" type="button" class="o ibtn" title="অ্যাপ গাইড / সাহায্য" aria-label="অ্যাপ গাইড / সাহায্য"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></div>
 <button id="mcqBtn" class="o" style="width:100%;margin-top:6px">📝 MCQ প্র্যাকটিস</button>
 <button id="bookBtn" class="o" style="width:100%;margin-top:6px;display:none">✍️ Written-এ ফিরুন</button>
 <section id="reminisce" class="help-panel" style="margin-top:10px">
@@ -1332,7 +1335,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const strip=h=>String(h).replace(/<[^>]+>/g,' ');
 function clean(html){const d=new DOMParser().parseFromString(html,'text/html');d.querySelectorAll('script,iframe,object,embed,link,meta,style').forEach(e=>e.remove());d.querySelectorAll('*').forEach(e=>{for(const a of [...e.attributes]){if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))e.removeAttribute(a.name)}});return d.body.innerHTML}
 function saveDB(){try{localStorage.setItem('itqa_db',JSON.stringify({adminHash:CFG.adminHash,questions:DB,base:REMOTE_FP}));local=true}catch(e){alert('সেভ করা যায়নি (ব্রাউজার স্টোরেজ বন্ধ)।')}}
-function saveMarks(){try{S.time=S.time||{};S.read=S.read||{};S.star=S.star||{};S.rev=S.rev||{};S.dis=S.dis||{};localStorage.setItem('itqa',JSON.stringify({read:S.read,star:S.star,rev:S.rev,dis:S.dis,v2:S.v2,time:S.time}))}catch(e){}}
+function saveMarks(){try{S.lastRead=S.lastRead||{};S.time=S.time||{};S.read=S.read||{};S.star=S.star||{};S.rev=S.rev||{};S.dis=S.dis||{};localStorage.setItem('itqa',JSON.stringify({read:S.read,star:S.star,rev:S.rev,dis:S.dis,v2:S.v2,time:S.time,lastRead:S.lastRead}))}catch(e){}}
 const MAX_READ_SEC=600;
 const REM_KEY='itqa_reminisce';
 let REM={date:'',entries:[]};
@@ -1344,9 +1347,12 @@ function saveRem(){try{localStorage.setItem(REM_KEY,JSON.stringify(REM))}catch(e
 let REM_ORDER='desc';try{REM_ORDER=localStorage.getItem('itqa_rem_order')==='asc'?'asc':'desc'}catch(e){}
 function renderRem(){const d=$('remDate'),s=$('remSummary'),l=$('remLogs'),sel=$('remOrder');if(!d||!s||!l)return;if(sel)sel.value=REM_ORDER;d.textContent=new Date().toLocaleDateString(LANG==='en'?'en-US':'bn-BD',{month:'short',day:'numeric'});const es=REM.entries||[],now=Date.now(),active=Object.keys(openTimers).map(id=>{const start=openTimers[id],seconds=Math.max(0,(now-start)/1000),q=DB.find(x=>x.id===id);return{id,question:q?strip(q.q).trim():id,start:localClock(start),end:LANG==='en'?'In progress':'চলছে',seconds,startAt:start,active:true}}),total=es.reduce((a,x)=>a+(+x.seconds||0),0)+active.reduce((a,x)=>a+x.seconds,0);s.textContent=(LANG==='en'?'Today: ':'আজ: ')+(es.length+active.length)+(LANG==='en'?' sessions · ':'টি সেশন · ')+fmtTime(total);const completed=es.map((x,i)=>({...x,_order:i,_time:+(x.endAt||x.startAt||0)})),items=completed.concat(active.map((x,i)=>({...x,_order:es.length+i,_time:x.startAt})));items.sort((a,b)=>{const diff=a._time&&b._time?a._time-b._time:a._order-b._order;return REM_ORDER==='asc'?diff:-diff});const rows=items.map(x=>'<div style="padding:8px 0;border-bottom:1px solid var(--border)"><b>'+esc(x.question||x.id)+'</b><div class="meta" style="margin:2px 0">'+esc(x.start)+' – '+esc(x.end)+' · '+fmtTime(x.seconds)+'</div></div>');l.innerHTML=rows.length?rows.join(''):'<div class="meta">'+(LANG==='en'?'No study logs yet. Open an answer to start tracking.':'এখনো কোনো পড়ার লগ নেই। উত্তর খুললে সময় গণনা শুরু হবে।')+'</div>'}
 function addRemLog(id,start,end,seconds){ensureRemDay();const q=DB.find(x=>x.id===id);if(seconds>0)REM.entries.push({id,question:q?strip(q.q).trim():id,start:localClock(start),end:localClock(end),startAt:start,endAt:end,seconds:Math.round(seconds)});saveRem();renderRem();}
+function fmtStamp(ms){const d=new Date(+ms);if(isNaN(d))return'';const M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];let h=d.getHours();const ap=h>=12?'PM':'AM';h=h%12||12;return d.getDate()+' '+M[d.getMonth()]+' '+h+'.'+String(d.getMinutes()).padStart(2,'0')+' '+ap}
+function lastReadOf(id){if(S.lastRead&&S.lastRead[id])return S.lastRead[id];try{const es=(typeof REM!=='undefined'&&REM&&REM.entries)||[];for(let i=es.length-1;i>=0;i--)if(es[i].id===id&&es[i].endAt)return es[i].endAt}catch(e){}return 0}
 function fmtTime(sec){sec=Math.round(+sec||0);if(sec<60)return sec+'সে';const m=Math.floor(sec/60),s=sec%60;return m+'মি'+(s?' '+s+'সে':'')}
 function stopTimer(id){openAnswers.delete(id);if(!openTimers[id])return;const start=openTimers[id],end=Date.now(),elapsed=(end-start)/1000;delete openTimers[id];addRemLog(id,start,end,elapsed);S.time=S.time||{};
  S.time[id]=Math.min(MAX_READ_SEC,(S.time[id]||0)+elapsed);
+ S.lastRead=S.lastRead||{};S.lastRead[id]=end;
  if(S.dis)delete S.dis[id];
  saveMarks()}
 function stopAllTimers(){Object.keys(openTimers).forEach(stopTimer);openAnswers.clear()}
@@ -1354,7 +1360,7 @@ function startTimer(id){if((S.time[id]||0)>=MAX_READ_SEC)return;if(!openTimers[i
 function isAutoRev(id,avg){const t=+(S.time&&S.time[id]||0);if(!t)return false;if(avg===undefined)avg=avgReadTime();return t>=MAX_READ_SEC||(avg>0&&t>avg*1.6)}
 function isRev(id,avg){return !!S.rev[id]||(isAutoRev(id,avg)&&!(S.dis&&S.dis[id]))}
 function avgReadTime(){const vals=Object.values(S.time||{}).filter(v=>v>0);if(!vals.length)return 0;return vals.reduce((a,b)=>a+b,0)/vals.length}
-setInterval(function(){ensureRemDay();Object.keys(openTimers).forEach(function(id){var elapsed=(Date.now()-openTimers[id])/1000;var total=(S.time[id]||0)+elapsed;if(total>=MAX_READ_SEC){S.time[id]=MAX_READ_SEC;addRemLog(id,openTimers[id],Date.now(),elapsed);delete openTimers[id];if(S.dis)delete S.dis[id];saveMarks();try{render()}catch(e){}}});try{renderRem()}catch(e){}},1000);
+setInterval(function(){ensureRemDay();Object.keys(openTimers).forEach(function(id){var elapsed=(Date.now()-openTimers[id])/1000;var total=(S.time[id]||0)+elapsed;if(total>=MAX_READ_SEC){S.time[id]=MAX_READ_SEC;(S.lastRead=S.lastRead||{})[id]=Date.now();addRemLog(id,openTimers[id],Date.now(),elapsed);delete openTimers[id];if(S.dis)delete S.dis[id];saveMarks();try{render()}catch(e){}}});try{renderRem()}catch(e){}},1000);
 
 
 var REMOTE_FP=null;
@@ -1368,7 +1374,7 @@ async function load(){
   if(REMOTE_FP&&j.base!==REMOTE_FP){try{localStorage.setItem('itqa_db_backup',l);localStorage.removeItem('itqa_db')}catch(e){}}
   else{data=j;local=true}}}}catch(e){}
  try{const m=localStorage.getItem('itqa');if(m)S=JSON.parse(m)}catch(e){}
- S.read=S.read||{};S.star=S.star||{};S.rev=S.rev||{};S.dis=S.dis||{};S.time=(S.time&&typeof S.time==='object'&&!Array.isArray(S.time))?S.time:{};
+ S.read=S.read||{};S.star=S.star||{};S.rev=S.rev||{};S.dis=S.dis||{};S.time=(S.time&&typeof S.time==='object'&&!Array.isArray(S.time))?S.time:{};S.lastRead=(S.lastRead&&typeof S.lastRead==='object'&&!Array.isArray(S.lastRead))?S.lastRead:{};
  if(!S.v2){ // one-time: old versions saved auto-flagged slow questions permanently in S.rev; drop those (questions with recorded time), keep manual ones
   Object.keys(S.rev).forEach(function(k){if(+S.time[k]>0)delete S.rev[k]});
   S.v2=1;
@@ -1422,7 +1428,8 @@ function card(x){const v=isRev(x.id),r=!!S.read[x.id],f=Math.min(3,+S.star[x.id]
  if(admin&&edit===x.id)return '<div class="q"><span class="n">অধ্যায় '+x.ch+' · প্রশ্ন '+k+' (সম্পাদনা)</span><textarea id="eq">'+esc(x.q)+'</textarea><textarea id="ea">'+esc(x.a)+'</textarea><div class="row"><select id="ed">'+LV().map((l,i)=>'<option value="'+i+'"'+(x.d===i?' selected':'')+'>'+l+'</option>').join('')+'</select><input id="et" value="'+esc(x.tags.join(', '))+'" placeholder="ট্যাগ"></div><div class="bar"><button data-act="save" data-id="'+id+'">সেভ</button><button class="o" data-act="cancel" data-id="'+id+'">বাতিল</button></div></div>';
  let h='<div class="q'+(r?' rd':'')+(v?' rvq':'')+tClass+'"><button type="button" class="sqs'+(f?' on':'')+'" title="চাপলে ১→২→৩ স্টার, আবার চাপলে বন্ধ" data-act="star" data-id="'+id+'" aria-label="star">'+qStarSvg()+(f?'<i class="lvl">'+f+'</i>':'')+'</button><span class="n">QUESTION '+k+'</span><div class="qmeta"><span class="cm">'+(LANG==='en'?'Chapter ':'অধ্যায় ')+x.ch+'</span><span class="lv">'+LV()[x.d]+'</span>';
  if(tSpent){ h+='<span class="tm'+(isMax?' max':'')+'" title="'+(isMax?'সর্বোচ্চ ১০ মিনিট — টাইমার বন্ধ':'আপনি এই প্রশ্নে মোট '+fmtTime(tSpent)+' সময় দিয়েছেন')+'">⏱ '+(isMax?'১০মি (ম্যাক্স)':fmtTime(tSpent))+'</span>';
- h+='<button class="tmreset" data-act="resettimer" data-id="'+id+'" title="এই প্রশ্নের সময় রিসেট করুন">↺</button>'; }
+ h+='<button class="tmreset" data-act="resettimer" data-id="'+id+'" title="এই প্রশ্নের সময় রিসেট করুন">↺</button>';
+  const lr=lastReadOf(x.id); if(lr){ h+='<span class="lrs" title="'+(LANG==='en'?'Last read':'সর্বশেষ পড়া হয়েছে')+'">'+fmtStamp(lr)+'</span>'; } }
  h+='</div>';
  h+='<div class="qt">'+esc(x.q)+'</div>';
  h+='<div class="chips">'+x.tags.map(t=>'<button class="tag" data-act="tag" data-id="'+esc(t)+'">#'+esc(t)+'</button>').join('')+'</div>';
@@ -1510,6 +1517,7 @@ function onAct(e){const b=e.target.closest('button[data-act]');if(!b)return;cons
   openAnswers.delete(id);
   S.time=S.time||{};
   delete S.time[id];
+  if(S.lastRead)delete S.lastRead[id];
   saveMarks();
   render();window.scrollTo(0,y);return
  }
@@ -1837,10 +1845,10 @@ function applyLang(){
  const df=$('df'); if(df){df.options[0].textContent=t.allLv;df.options[1].textContent=t.easy;df.options[2].textContent=t.mid;df.options[3].textContent=t.hard}
  const st=$('st'); if(st){st.options[0].textContent=t.allSt;st.options[1].textContent=t.unread;st.options[2].textContent=t.read;st.options[3].textContent=t.rev;if(st.options[4]&&st.options[4].value==='slow'){st.options[4].textContent=t.slow||'⏱ বেশি সময় (দুর্বল)';st.options[5].textContent=t.starAll;st.options[6].textContent=t.s3;st.options[7].textContent=t.s2;st.options[8].textContent=t.s1}else{st.options[4].textContent=t.starAll;st.options[5].textContent=t.s3;st.options[6].textContent=t.s2;st.options[7].textContent=t.s1}}
  const s=$('s'); if(s)s.placeholder=t.search;
- const rf=$('rf'); if(rf)rf.textContent=t.reset;
+ const rf=$('rf'); if(rf){const _l=LANG==='en'?'Reset all filters':'সব ফিল্টার রিসেট করুন';rf.title=_l;rf.setAttribute('aria-label',_l)}
  const more=$('more'); if(more)more.textContent=t.more;
- const ct=$('cleartimes'); if(ct)ct.textContent=(LANG==='en'?'🗑 Clear all reading times':'🗑 সব পড়ার সময় মুছুন');
- const hb=$('helpBtn'); if(hb)hb.textContent=LANG==='en'?'❓ App guide / Help':'❓ অ্যাপ গাইড / সাহায্য';
+ const ct=$('cleartimes'); if(ct){const _l=LANG==='en'?'Clear all reading times':'সব পড়ার সময় মুছুন';ct.title=_l;ct.setAttribute('aria-label',_l)}
+ const hb=$('helpBtn'); if(hb){const _l=LANG==='en'?'App guide / Help':'অ্যাপ গাইড / সাহায্য';hb.title=_l;hb.setAttribute('aria-label',_l)}
  const mq=$('mcqBtn'); if(mq)mq.textContent=LANG==='en'?'📝 MCQ Practice':'📝 MCQ প্র্যাকটিস';
  const bq=$('bookBtn'); if(bq)bq.textContent=LANG==='en'?'✍️ Back to Written':'✍️ Written-এ ফিরুন';
  syncModeSw();
@@ -2239,7 +2247,7 @@ function showHelp(on){
 }
 
 window.addEventListener('beforeunload',stopAllTimers);window.addEventListener('visibilitychange',()=>{if(document.hidden)stopAllTimers()});
-$('resetStudyTime')&&($('resetStudyTime').onclick=()=>{if(!confirm(LANG==='en'?'Reset all accumulated reading times?':'সব প্রশ্নের জমা পড়ার সময় রিসেট করবেন?'))return;Object.keys(openTimers).forEach(k=>delete openTimers[k]);openAnswers.clear();S.time={};saveMarks();render();renderRem();});
+$('resetStudyTime')&&($('resetStudyTime').onclick=()=>{if(!confirm(LANG==='en'?'Reset all accumulated reading times?':'সব প্রশ্নের জমা পড়ার সময় রিসেট করবেন?'))return;Object.keys(openTimers).forEach(k=>delete openTimers[k]);openAnswers.clear();S.time={};S.lastRead={};saveMarks();render();renderRem();});
 $('resetRemLogs')&&($('resetRemLogs').onclick=()=>{if(!confirm(LANG==='en'?'Clear today’s Reminisce logs?':'আজকের Reminisce লগ মুছে ফেলবেন?'))return;REM={date:localDayKey(),entries:[]};saveRem();renderRem();});
 /* ===== Extension: Written/MCQ parts, per-part filters, Day-to-day, in-app confirm, MCQ admin ===== */
 var WPART=(function(){try{return localStorage.getItem('itqa_wpart')==='cm'?'cm':'py'}catch(e){return 'py'}})();
@@ -2311,7 +2319,7 @@ function appConfirm(msg,okText,fn){var old=document.getElementById('amod');if(ol
  c.onclick=close;k.onclick=function(){close();fn()};w.onclick=function(e){if(e.target===w)close()};document.addEventListener('keydown',kd);
  bar.appendChild(c);bar.appendChild(k);b.appendChild(p);b.appendChild(bar);w.appendChild(b);document.body.appendChild(w);k.focus()}
 $('resetRemLogs')&&($('resetRemLogs').onclick=function(){appConfirm(LANG==='en'?'Remove today’s Reminisce logs?':'আজকের Reminisce লগ মুছে ফেলবেন?',LANG==='en'?'Remove':'মুছুন',function(){REM={date:localDayKey(),entries:[]};saveRem();renderRem()})});
-$('resetStudyTime')&&($('resetStudyTime').onclick=function(){appConfirm(LANG==='en'?'Reset all accumulated reading times?':'সব প্রশ্নের জমা পড়ার সময় রিসেট করবেন?',LANG==='en'?'Reset':'রিসেট',function(){Object.keys(openTimers).forEach(function(k){delete openTimers[k]});openAnswers.clear();S.time={};saveMarks();render();renderRem()})});
+$('resetStudyTime')&&($('resetStudyTime').onclick=function(){appConfirm(LANG==='en'?'Reset all accumulated reading times?':'সব প্রশ্নের জমা পড়ার সময় রিসেট করবেন?',LANG==='en'?'Reset':'রিসেট',function(){Object.keys(openTimers).forEach(function(k){delete openTimers[k]});openAnswers.clear();S.time={};S.lastRead={};saveMarks();render();renderRem()})});
 /* ---- MCQ add / update (admin) ---- */
 var MCQL={};try{MCQL=JSON.parse(localStorage.getItem('itqa_mcq_local')||'{}')||{}}catch(e){MCQL={}}
 function saveMcqLocal(){try{localStorage.setItem('itqa_mcq_local',JSON.stringify(MCQL))}catch(e){alert('সেভ করা যায়নি (ব্রাউজার স্টোরেজ বন্ধ)।')}}
@@ -2350,7 +2358,7 @@ $('rf').onclick=()=>{$('ch').value='0';$('df').value='-1';$('st').value='all';$(
 (function(){const ct=$('cleartimes');if(!ct)return;ct.onclick=function(){if(!confirm(LANG==='en'?'Delete all reading times from local storage?':'সব প্রশ্নের পড়ার সময় মুছে ফেলবেন? localStorage থেকে ডিলিট হবে।'))return;
   Object.keys(openTimers).forEach(function(k){delete openTimers[k]});
   openAnswers.clear();
-  S.time={};
+  S.time={};S.lastRead={};
   saveMarks();
   render();
 };})();
