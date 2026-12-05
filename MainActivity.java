@@ -1,19 +1,33 @@
 package com.itqa.book;
 
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ContentProvider;
+import android.content.ContentValues;
+import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.database.MatrixCursor;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.ParcelFileDescriptor;
+import android.provider.OpenableColumns;
+import android.util.Base64;
 import android.util.Log;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Toast;
 import androidx.webkit.WebViewAssetLoader;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
@@ -185,6 +199,138 @@ public class MainActivity extends Activity {
         return false;
     }
 
+    // ---------------------------------------------------------------------
+    // Share an answer (PNG image / PDF) with other apps from inside the WebView.
+    // The page calls AndroidShare.shareFile(base64, fileName, mime, title);
+    // the file is written to the app cache and handed to the Android share sheet
+    // through a tiny ContentProvider (no extra XML resource files needed).
+    // ---------------------------------------------------------------------
+    static final String SHARE_AUTH = "com.itqa.book.share";
+
+    public static class ShareProvider extends ContentProvider {
+        @Override
+        public boolean onCreate() {
+            return true;
+        }
+
+        private File resolve(Uri uri) throws FileNotFoundException {
+            Context ctx = getContext();
+            String name = uri.getLastPathSegment();
+            if (ctx == null || name == null) throw new FileNotFoundException();
+            try {
+                File dir = new File(ctx.getCacheDir(), "share").getCanonicalFile();
+                File f = new File(dir, name).getCanonicalFile();
+                if (!f.getPath().startsWith(dir.getPath() + File.separator) || !f.isFile()) {
+                    throw new FileNotFoundException();
+                }
+                return f;
+            } catch (IOException e) {
+                throw new FileNotFoundException();
+            }
+        }
+
+        @Override
+        public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
+            return ParcelFileDescriptor.open(resolve(uri), ParcelFileDescriptor.MODE_READ_ONLY);
+        }
+
+        @Override
+        public String getType(Uri uri) {
+            String n = String.valueOf(uri.getLastPathSegment()).toLowerCase();
+            if (n.endsWith(".pdf")) return "application/pdf";
+            if (n.endsWith(".png")) return "image/png";
+            return "application/octet-stream";
+        }
+
+        @Override
+        public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
+            try {
+                File f = resolve(uri);
+                String[] cols = projection != null ? projection
+                        : new String[]{OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE};
+                MatrixCursor c = new MatrixCursor(cols, 1);
+                Object[] row = new Object[cols.length];
+                for (int i = 0; i < cols.length; i++) {
+                    if (OpenableColumns.DISPLAY_NAME.equals(cols[i])) row[i] = f.getName();
+                    else if (OpenableColumns.SIZE.equals(cols[i])) row[i] = f.length();
+                }
+                c.addRow(row);
+                return c;
+            } catch (FileNotFoundException e) {
+                return null;
+            }
+        }
+
+        @Override
+        public Uri insert(Uri uri, ContentValues values) {
+            return null;
+        }
+
+        @Override
+        public int delete(Uri uri, String selection, String[] selectionArgs) {
+            return 0;
+        }
+
+        @Override
+        public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {
+            return 0;
+        }
+    }
+
+    private class ShareBridge {
+        @JavascriptInterface
+        public void shareFile(final String b64, final String fileName, final String mime, final String title) {
+            // Own thread: the shared single-thread executor may be busy downloading updates.
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        byte[] data = Base64.decode(b64, Base64.DEFAULT);
+                        String safe = String.valueOf(fileName).replaceAll("[^A-Za-z0-9._-]", "_");
+                        if (safe.isEmpty()) safe = "share";
+                        File dir = new File(getCacheDir(), "share");
+                        if (!dir.isDirectory()) dir.mkdirs();
+                        File[] old = dir.listFiles();
+                        if (old != null) for (File o : old) o.delete();
+                        FileOutputStream fo = new FileOutputStream(new File(dir, safe));
+                        try {
+                            fo.write(data);
+                        } finally {
+                            fo.close();
+                        }
+                        final Uri uri = Uri.parse("content://" + SHARE_AUTH + "/" + Uri.encode(safe));
+                        final String type = "application/pdf".equals(mime) ? "application/pdf" : "image/png";
+                        final String label = (title == null || title.isEmpty()) ? "Turing IT Job Solution" : title;
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                try {
+                                    Intent send = new Intent(Intent.ACTION_SEND);
+                                    send.setType(type);
+                                    send.putExtra(Intent.EXTRA_STREAM, uri);
+                                    send.putExtra(Intent.EXTRA_SUBJECT, label);
+                                    send.setClipData(ClipData.newRawUri("", uri));
+                                    send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                                    startActivity(Intent.createChooser(send, label));
+                                } catch (Exception e) {
+                                    Toast.makeText(MainActivity.this, "Share failed", Toast.LENGTH_SHORT).show();
+                                }
+                            }
+                        });
+                    } catch (Exception e) {
+                        Log.w(TAG, "shareFile failed: " + e);
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                Toast.makeText(MainActivity.this, "Share failed", Toast.LENGTH_SHORT).show();
+                            }
+                        });
+                    }
+                }
+            }).start();
+        }
+    }
+
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -202,6 +348,7 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false);
+        web.addJavascriptInterface(new ShareBridge(), "AndroidShare");
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();

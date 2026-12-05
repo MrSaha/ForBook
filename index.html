@@ -2067,7 +2067,8 @@ const HELP = {
 <li>ছবি ও PDF-এর একেবারে উপরে সবসময় <b>Turing IT Job Solution</b> শিরোনাম থাকে। তার নিচে থাকে <b>অধ্যায়ের নাম</b>, <b>প্রশ্নের টাইটেল</b> ও <b>উত্তর</b>, আর সবার নিচে <b>শেয়ারের সময়</b> (তারিখ ও সময়)।</li>
 <li>MCQ-তে উত্তরের জায়গায় চারটি অপশন (সঠিকটি সবুজ চিহ্নসহ), সঠিক উত্তরের অক্ষর ও ব্যাখ্যা থাকে।</li>
 <li>ফোনে শেয়ারের সুবিধা থাকলে বোতামে <b>📤 ছবি শেয়ার / 📤 PDF শেয়ার</b> লেখা থাকে এবং চাপলে WhatsApp, Messenger ইত্যাদির শেয়ার মেনু খোলে। না থাকলে (যেমন কম্পিউটারে) বোতামে <b>⬇ ছবি সেভ / ⬇ PDF সেভ</b> লেখা থাকে এবং ফাইল ডাউনলোড হয়।</li>
-<li><b>অ্যাপে (WebView) শেয়ার/সেভ না হলে:</b> কিছু অ্যাপে ফোনের শেয়ার মেনু বা ফাইল ডাউনলোড চালু থাকে না। তখন উইন্ডোর <b>🖼 ছবি বড় করে দেখুন</b> চেপে ছবিটি চেপে ধরে সেভ/শেয়ার করুন, অথবা <b>📋 টেক্সট কপি</b> চেপে প্রশ্ন-উত্তর (হেডিং, অধ্যায়, প্রশ্ন, উত্তর ও সময়সহ) কপি করে সরাসরি চ্যাটে পেস্ট করুন।</li>
+<li><b>অ্যাপে:</b> নতুন সংস্করণের APK-তে 📤 বোতাম চাপলে ফোনের নিজস্ব শেয়ার মেনু খোলে, সেখান থেকে WhatsApp, Messenger, Drive ইত্যাদিতে ছবি বা PDF পাঠানো যায়।</li>
+<li><b>পুরোনো অ্যাপে (WebView) শেয়ার/সেভ না হলে:</b> কিছু অ্যাপে ফোনের শেয়ার মেনু বা ফাইল ডাউনলোড চালু থাকে না। তখন উইন্ডোর <b>🖼 ছবি বড় করে দেখুন</b> চেপে ছবিটি চেপে ধরে সেভ/শেয়ার করুন, অথবা <b>📋 টেক্সট কপি</b> চেপে প্রশ্ন-উত্তর (হেডিং, অধ্যায়, প্রশ্ন, উত্তর ও সময়সহ) কপি করে সরাসরি চ্যাটে পেস্ট করুন।</li>
 <li>PDF একটি দীর্ঘ পাতায় ছবি আকারে তৈরি হয়, তাই PDF-এর লেখা সিলেক্ট বা কপি করা যায় না।</li>
 <li>অফলাইনেও কাজ করে; ইন্টারনেট লাগে না। ফন্ট আপনার ডিভাইসের সিস্টেম ফন্ট থেকে আসে।</li>
 </ul>
@@ -2226,7 +2227,8 @@ const HELP = {
 <li>The image and PDF always carry the heading <b>Turing IT Job Solution</b> at the very top, then the <b>chapter name</b>, the <b>question title</b> and the <b>answer</b>, and at the bottom the <b>time of sharing</b> (date and time).</li>
 <li>For an MCQ the answer area shows the four options (the correct one marked green with a tick), the correct letter and the explanation.</li>
 <li>Where the device supports sharing, the buttons read <b>📤 Share image / 📤 Share PDF</b> and open the share sheet (WhatsApp, Messenger, etc.). Otherwise (e.g. on a computer) they read <b>⬇ Save image / ⬇ Save PDF</b> and download the file.</li>
-<li><b>If sharing/saving does not work inside the app (WebView):</b> some apps do not enable the phone’s share sheet or file downloads. Then tap <b>🖼 View image</b> in the window and press-and-hold the picture to save or share it, or tap <b>📋 Copy text</b> to copy the question and answer (with heading, chapter and time) and paste it straight into a chat.</li>
+<li><b>In the app:</b> in the newer APK the 📤 button opens the phone’s own share sheet, so you can send the image or PDF to WhatsApp, Messenger, Drive and so on.</li>
+<li><b>If sharing/saving does not work inside an older app version (WebView):</b> some apps do not enable the phone’s share sheet or file downloads. Then tap <b>🖼 View image</b> in the window and press-and-hold the picture to save or share it, or tap <b>📋 Copy text</b> to copy the question and answer (with heading, chapter and time) and paste it straight into a chat.</li>
 <li>The PDF is one long page holding the picture, so its text cannot be selected or copied.</li>
 <li>Works offline; no internet needed. Fonts come from your device’s system fonts.</li>
 </ul>
@@ -2477,7 +2479,8 @@ function shPdf(r){var j=atob(r.cv.toDataURL('image/jpeg',0.92).split(',')[1]),u=
  var xr=len,x='xref\n0 6\n0000000000 65535 f \n';for(var n=1;n<=5;n++)x+=String(off[n]).padStart(10,'0')+' 00000 n \n';
  add(x+'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
 function shFile(blob,name,type){return new File([blob],name,{type:type})}
-function shCan(type,ext){try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'])],'a.'+ext,{type:type})]}))}catch(e){return false}}
+function shNative(){return !!(window.AndroidShare&&typeof window.AndroidShare.shareFile==='function')}
+function shCan(type,ext){if(shNative())return true;try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'])],'a.'+ext,{type:type})]}))}catch(e){return false}}
 function shWV(){var u=navigator.userAgent;return /\bwv\b/.test(u)||(/Android/.test(u)&&/Version\/\d/.test(u)&&/Chrome\//.test(u))}
 function shCopy(text){return new Promise(function(res,rej){function fb(){try{var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-10000px;top:0;opacity:0';document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,text.length);var ok=document.execCommand('copy');t.remove();ok?res():rej()}catch(e){rej(e)}}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(res,fb)}else fb()})}
@@ -2487,6 +2490,7 @@ function shView(url){var en=LANG==='en',v=document.createElement('div');v.classN
 function shDeliver(blob,name,type,title,note){var f=shFile(blob,name,type),en=LANG==='en',wv=shWV();
  function dl(){try{var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;if(wv){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},8000)}catch(e){}
   note(wv?(en?'A save was attempted. If nothing was saved in this app, use “View image” below and press-and-hold the picture, or use “Copy text”.':'সেভ করার চেষ্টা করা হয়েছে। এই অ্যাপে সেভ না হলে নিচের “ছবি বড় করে দেখুন” চেপে ছবিটি চেপে ধরে সেভ করুন, অথবা “টেক্সট কপি” ব্যবহার করুন।'):(en?'Download started ✓':'ডাউনলোড শুরু হয়েছে ✓'))}
+ if(shNative()){var fr=new FileReader();fr.onload=function(){try{window.AndroidShare.shareFile(String(fr.result).split(',')[1],name,type,'Turing IT Job Solution')}catch(e){dl()}};fr.onerror=dl;fr.readAsDataURL(blob);return}
  if(shCan(type,name.split('.').pop())){navigator.share({files:[f],title:'Turing IT Job Solution',text:title}).catch(function(e){if(!e||e.name!=='AbortError')dl()});return}
  dl()}
 function shareOpen(kind,id){var d=shData(kind,id);if(!d)return;var old=document.getElementById('shmod');if(old)old.remove();

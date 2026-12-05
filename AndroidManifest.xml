@@ -16,5 +16,12 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+
+        <!-- Lets other apps (WhatsApp, Messenger, Drive...) read the shared answer image / PDF -->
+        <provider
+            android:name=".MainActivity$ShareProvider"
+            android:authorities="com.itqa.book.share"
+            android:exported="false"
+            android:grantUriPermissions="true"/>
     </application>
 </manifest>
