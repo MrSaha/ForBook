@@ -653,7 +653,8 @@ button.tmreset:hover {
 }
 
 .iconrow{display:flex;gap:8px;margin-top:10px}
-.iconrow .ibtn{flex:1;display:flex;align-items:center;justify-content:center;padding:9px 0;min-height:40px}
+.iconrow .ibtn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;min-height:52px}
+.ilbl{font-size:11px;line-height:1.15;font-weight:600;text-align:center;white-space:nowrap;pointer-events:none}
 .ibtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .lrs{font-size:9.5px;font-weight:500;color:var(--mut);opacity:.85;margin-left:2px;white-space:nowrap;letter-spacing:.02em;font-variant-numeric:tabular-nums;vertical-align:middle}
 
@@ -1235,7 +1236,7 @@ h1 #appName{min-width:0}
 </div>
 
 <div id="lg" hidden><div class="row"><input id="lgp" type="password" autocomplete="off" placeholder="অ্যাডমিন পাসকোড" style="margin:0"><button id="lgb" style="flex:none">লগইন</button></div><div class="meta" id="lgm" style="color:var(--bad)"></div></div>
-<input id="s" type="search" placeholder="কিওয়ার্ড লিখে সার্চ করুন (শুধু ট্যাগ খুঁজতে #ট্যাগ লিখুন)"><div id="chips" class="chips"></div><div class="iconrow"><button id="rf" type="button" class="o ibtn" title="সব ফিল্টার রিসেট করুন" aria-label="সব ফিল্টার রিসেট করুন"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.013 3H2l8 9.46V19l4 2v-8.54l.9-1.055"/><path d="m22 3-5 5"/><path d="m17 3 5 5"/></svg></button><button id="cleartimes" type="button" class="o ibtn" title="সব পড়ার সময় মুছুন" aria-label="সব পড়ার সময় মুছুন"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4"/><path d="M12 14v-4"/><path d="M4 13a8 8 0 0 1 8-7 8 8 0 1 1-5.3 14L4 17.6"/><path d="M9 17H4v5"/></svg></button><button id="helpBtn" type="button" class="o ibtn" title="অ্যাপ গাইড / সাহায্য" aria-label="অ্যাপ গাইড / সাহায্য"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></div>
+<input id="s" type="search" placeholder="কিওয়ার্ড লিখে সার্চ করুন (শুধু ট্যাগ খুঁজতে #ট্যাগ লিখুন)"><div id="chips" class="chips"></div><div class="iconrow"><button id="rf" type="button" class="o ibtn" title="সব ফিল্টার রিসেট করুন" aria-label="সব ফিল্টার রিসেট করুন"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.013 3H2l8 9.46V19l4 2v-8.54l.9-1.055"/><path d="m22 3-5 5"/><path d="m17 3 5 5"/></svg><span class="ilbl" id="rfL">রিসেট</span></button><button id="cleartimes" type="button" class="o ibtn" title="সব পড়ার সময় মুছুন" aria-label="সব পড়ার সময় মুছুন"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4"/><path d="M12 14v-4"/><path d="M4 13a8 8 0 0 1 8-7 8 8 0 1 1-5.3 14L4 17.6"/><path d="M9 17H4v5"/></svg><span class="ilbl" id="ctL">সময় মুছুন</span></button><button id="helpBtn" type="button" class="o ibtn" title="অ্যাপ গাইড / সাহায্য" aria-label="অ্যাপ গাইড / সাহায্য"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span class="ilbl" id="hbL">গাইড</span></button></div>
 <button id="mcqBtn" class="o" style="width:100%;margin-top:6px">📝 MCQ প্র্যাকটিস</button>
 <button id="bookBtn" class="o" style="width:100%;margin-top:6px;display:none">✍️ Written-এ ফিরুন</button>
 <section id="reminisce" class="help-panel" style="margin-top:10px">
@@ -1845,10 +1846,10 @@ function applyLang(){
  const df=$('df'); if(df){df.options[0].textContent=t.allLv;df.options[1].textContent=t.easy;df.options[2].textContent=t.mid;df.options[3].textContent=t.hard}
  const st=$('st'); if(st){st.options[0].textContent=t.allSt;st.options[1].textContent=t.unread;st.options[2].textContent=t.read;st.options[3].textContent=t.rev;if(st.options[4]&&st.options[4].value==='slow'){st.options[4].textContent=t.slow||'⏱ বেশি সময় (দুর্বল)';st.options[5].textContent=t.starAll;st.options[6].textContent=t.s3;st.options[7].textContent=t.s2;st.options[8].textContent=t.s1}else{st.options[4].textContent=t.starAll;st.options[5].textContent=t.s3;st.options[6].textContent=t.s2;st.options[7].textContent=t.s1}}
  const s=$('s'); if(s)s.placeholder=t.search;
- const rf=$('rf'); if(rf){const _l=LANG==='en'?'Reset all filters':'সব ফিল্টার রিসেট করুন';rf.title=_l;rf.setAttribute('aria-label',_l)}
+ const rf=$('rf'); if(rf){const _l=LANG==='en'?'Reset all filters':'সব ফিল্টার রিসেট করুন';rf.title=_l;rf.setAttribute('aria-label',_l);const _x=$('rfL');if(_x)_x.textContent=LANG==='en'?'Reset':'রিসেট'}
  const more=$('more'); if(more)more.textContent=t.more;
- const ct=$('cleartimes'); if(ct){const _l=LANG==='en'?'Clear all reading times':'সব পড়ার সময় মুছুন';ct.title=_l;ct.setAttribute('aria-label',_l)}
- const hb=$('helpBtn'); if(hb){const _l=LANG==='en'?'App guide / Help':'অ্যাপ গাইড / সাহায্য';hb.title=_l;hb.setAttribute('aria-label',_l)}
+ const ct=$('cleartimes'); if(ct){const _l=LANG==='en'?'Clear all reading times':'সব পড়ার সময় মুছুন';ct.title=_l;ct.setAttribute('aria-label',_l);const _x=$('ctL');if(_x)_x.textContent=LANG==='en'?'Clear time':'সময় মুছুন'}
+ const hb=$('helpBtn'); if(hb){const _l=LANG==='en'?'App guide / Help':'অ্যাপ গাইড / সাহায্য';hb.title=_l;hb.setAttribute('aria-label',_l);const _x=$('hbL');if(_x)_x.textContent=LANG==='en'?'Guide':'গাইড'}
  const mq=$('mcqBtn'); if(mq)mq.textContent=LANG==='en'?'📝 MCQ Practice':'📝 MCQ প্র্যাকটিস';
  const bq=$('bookBtn'); if(bq)bq.textContent=LANG==='en'?'✍️ Back to Written':'✍️ Written-এ ফিরুন';
  syncModeSw();
