@@ -1235,6 +1235,11 @@ h1 #appName{min-width:0}
 .shmod .bar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .shmod .bar button{flex:1;min-width:130px}
 .shmod .bar button:disabled{opacity:.5}
+.shmod .st{margin-top:8px;font-size:13px;line-height:1.55;color:var(--mut)}
+.shview{position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.92);display:flex;flex-direction:column}
+.shview .vh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;color:#fff;font-size:13px;line-height:1.5}
+.shview .vb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}
+.shview .vb img{width:100%;display:block;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 </style></head><body>
 <header><div class="top"><h1><img class="applogo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAAAsTAAALEwEAmpwYAAAFDElEQVR4nO2dW2gcVRjH/1G8gJjERN9URCloIrlWipqL18QU1Icq+GSCkkBSKAjNDWFXqA99EN8EQ0SxT2oM9EVEQaG5kMuDWvtkaytN1myyNbHBrBvQ3U/OchKnJ7PJnN3Z3W+Z7wcfLIHvXL7f7OycIXMGEARBEARBEARBEARBEARBEASTOwC8BuDpLHJrAbwO4F7LvJsBvKxDfbbhPt1nDex5Rs9VzZkltwD4EQDpCFnkPgfgH523CeBBi9wvHH1+ZpH3kO6LdN/PWuS+4+jzBz13djzmGKSKKxa5nxi5Jz3mqaMz6chLWhyxJ40+1Ri88puRexgMecoYZCzLo5z0EeiFe4w80n+zPcpJj8ErMSNXzZ0dIoQZIoQZIoQZIoQZR41BXgNwl8c4a+Se9ph3yEXIIY+5p428sxbjvWbkqrkXnUcAvKvXHnGXwgQt4roWpwA8XEgR6pTwMYB/GRSBmIaqzUcA7s63jEf1gq/YE6YSicu6ZnnhAZcfMwkcGH/o2zS+ciuAC2ZnlZWVNDo6SjMzMxSJRGhjY4Oi0Sitr6+nP9tGNBrNKi8Wi6WjkH2qOe7kqrlPT0/TyMgIVVRUuEk57/f9rhNmJ+3t7ekiCDeytrZGbW1tblKO+yXjJgArzsYbGxspHo8bQxF22Nraovr6elPI77qWOfOks+GysjJaXFzc7VxwZ35+3u1b8rgfQt52Ntrc3JxhCIKJOpMYQkb9EPKBs9GBgYE9HQvu9Pf3m0JULXPmc2ejoVCI9iORSNDY2Bh1d3dTb28vTUxMUDKZpCASCoVMIaqWOfOts9FwOJxxACsrK1RTU7Pn3NnR0ZEWFTTC4bBZi2/8EHLeq5DOzs6MC6TBwUEKGuG9Qn7yQ8glL0KWl5f3XbFWVVVRKpWigAu56IeQJS9CZmdnD7yNsLm5SQEXsuSHkGUvQtTtA7VGySSjurpaviFI17IwQhRdXV0ZhQwPD1PQCBdbiLrKqq2t3SND/djLVRYKL0Sxvb1N4+Pj1NPTQ319fTQ5ORm4UxUrIcL/iBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiJCACFmyeWBH2PeBHV/+2fpXZ6PySFtOj7SpWubMDRsGNDU1WQwp2DQ0NJhCfvZDyPfORtUjBwsLC8WeK3vm5uZMGSq+80PIhNmwMq8ejhfcUbWpq6tzE6JqmTNjLg1Ta2srra6uZhhScIlGo9TS0uImQ8WHfggxt8LbjfLy8vSDOFNTU7ubzwQxIpFIugZDQ0PpmmSql+Xm0hl5YZ8OJGAVz/u1NdN1BpOhEo8/dS194RSDCVGJh9edVj1RrrcXKvakqEQjAuBO+EwzgL8ZTI5KLBIAjiBPHHW84kECB4aqVRfyjHr5ySyDyRLzmNF7GxcM9UabLwFsMZg8MYm/dE1eQhFRl3L3600enYO7rt+c4yXOGblnPOYdcynKMY+5Z4y8cxbjNZcBx3UNfLus9QPZjJ8ZIoQZIoQZR4xBXrXINc/nQx7z1GIr5chLWSzAho0+P7UY71UjN2/rjFy4Xe+YtjPI9yyv2FKOhZTN5eLXjj6/snxvYsIh8kWL3Pcdff4C4DYwpVpfcbwCoCyLDZvfyuLaXR0IbwJ4Q3+2XVOpPp+wzFM7VL+q56rmLAiCIAiCIAiCIAiCIAgIGv8BvLPU4f4mI74AAAAASUVORK5CYII=" alt="Turing IT Job Solution logo" width="34" height="34"><span id="appName">Turing IT Job Solution</span></h1><span id="role" class="pill"></span><button id="adminBtn" class="o"></button><button id="closeMenu" class="o" aria-label="মেনু বন্ধ করুন">✕</button></div>
 <div class="ctlrow">
@@ -2062,6 +2067,7 @@ const HELP = {
 <li>ছবি ও PDF-এর একেবারে উপরে সবসময় <b>Turing IT Job Solution</b> শিরোনাম থাকে। তার নিচে থাকে <b>অধ্যায়ের নাম</b>, <b>প্রশ্নের টাইটেল</b> ও <b>উত্তর</b>, আর সবার নিচে <b>শেয়ারের সময়</b> (তারিখ ও সময়)।</li>
 <li>MCQ-তে উত্তরের জায়গায় চারটি অপশন (সঠিকটি সবুজ চিহ্নসহ), সঠিক উত্তরের অক্ষর ও ব্যাখ্যা থাকে।</li>
 <li>ফোনে শেয়ারের সুবিধা থাকলে বোতামে <b>📤 ছবি শেয়ার / 📤 PDF শেয়ার</b> লেখা থাকে এবং চাপলে WhatsApp, Messenger ইত্যাদির শেয়ার মেনু খোলে। না থাকলে (যেমন কম্পিউটারে) বোতামে <b>⬇ ছবি সেভ / ⬇ PDF সেভ</b> লেখা থাকে এবং ফাইল ডাউনলোড হয়।</li>
+<li><b>অ্যাপে (WebView) শেয়ার/সেভ না হলে:</b> কিছু অ্যাপে ফোনের শেয়ার মেনু বা ফাইল ডাউনলোড চালু থাকে না। তখন উইন্ডোর <b>🖼 ছবি বড় করে দেখুন</b> চেপে ছবিটি চেপে ধরে সেভ/শেয়ার করুন, অথবা <b>📋 টেক্সট কপি</b> চেপে প্রশ্ন-উত্তর (হেডিং, অধ্যায়, প্রশ্ন, উত্তর ও সময়সহ) কপি করে সরাসরি চ্যাটে পেস্ট করুন।</li>
 <li>PDF একটি দীর্ঘ পাতায় ছবি আকারে তৈরি হয়, তাই PDF-এর লেখা সিলেক্ট বা কপি করা যায় না।</li>
 <li>অফলাইনেও কাজ করে; ইন্টারনেট লাগে না। ফন্ট আপনার ডিভাইসের সিস্টেম ফন্ট থেকে আসে।</li>
 </ul>
@@ -2220,6 +2226,7 @@ const HELP = {
 <li>The image and PDF always carry the heading <b>Turing IT Job Solution</b> at the very top, then the <b>chapter name</b>, the <b>question title</b> and the <b>answer</b>, and at the bottom the <b>time of sharing</b> (date and time).</li>
 <li>For an MCQ the answer area shows the four options (the correct one marked green with a tick), the correct letter and the explanation.</li>
 <li>Where the device supports sharing, the buttons read <b>📤 Share image / 📤 Share PDF</b> and open the share sheet (WhatsApp, Messenger, etc.). Otherwise (e.g. on a computer) they read <b>⬇ Save image / ⬇ Save PDF</b> and download the file.</li>
+<li><b>If sharing/saving does not work inside the app (WebView):</b> some apps do not enable the phone’s share sheet or file downloads. Then tap <b>🖼 View image</b> in the window and press-and-hold the picture to save or share it, or tap <b>📋 Copy text</b> to copy the question and answer (with heading, chapter and time) and paste it straight into a chat.</li>
 <li>The PDF is one long page holding the picture, so its text cannot be selected or copied.</li>
 <li>Works offline; no internet needed. Fonts come from your device’s system fonts.</li>
 </ul>
@@ -2440,14 +2447,17 @@ var SH_CSS='.shcard{box-sizing:border-box;width:760px;background:#fff;color:#0f1
 '.shcard .sh-f{margin:16px 28px 0;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:15px;color:#475569;line-height:1.5}';
 function shTime(){var d=new Date(),M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],h=d.getHours(),ap=h>=12?'PM':'AM';h=h%12||12;
  return d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear()+', '+h+':'+String(d.getMinutes()).padStart(2,'0')+' '+ap}
-function shData(kind,id){var en=LANG==='en',L=en?{ch:'Chapter ',q:'Question',a:'Answer',ex:'Explanation',when:'Shared on'}:{ch:'অধ্যায় ',q:'প্রশ্ন',a:'উত্তর',ex:'ব্যাখ্যা',when:'শেয়ারের সময়'},x,body='';
+function shPlain(html){var h=document.createElement('div');h.style.cssText='position:fixed;left:-10000px;top:0;width:700px';h.innerHTML=html;document.body.appendChild(h);var t=(h.innerText||h.textContent||'').replace(/\n{3,}/g,'\n\n').trim();h.remove();return t}
+function shData(kind,id){var en=LANG==='en',L=en?{ch:'Chapter ',q:'Question',a:'Answer',ex:'Explanation',when:'Shared on'}:{ch:'অধ্যায় ',q:'প্রশ্ন',a:'উত্তর',ex:'ব্যাখ্যা',when:'শেয়ারের সময়'},x,body='',tm=shTime(),txt;
  if(kind==='w'){x=DB.find(function(i){return i.id===id});if(!x||!x.a)return null;
-  body='<div class="sh-l">'+L.q+'</div><div class="sh-q">'+esc(x.q)+'</div><div class="sh-l">'+L.a+'</div><div class="sh-a">'+clean(x.a)+'</div>'}
+  body='<div class="sh-l">'+L.q+'</div><div class="sh-q">'+esc(x.q)+'</div><div class="sh-l">'+L.a+'</div><div class="sh-a">'+clean(x.a)+'</div>';
+  txt=[L.q+': '+x.q,'',L.a+':',shPlain(clean(x.a))].join('\n')}
  else{x=MCQ_DB.find(function(i){return i.id===id});if(!x)return null;
   body='<div class="sh-l">'+L.q+'</div><div class="sh-q">'+esc(x.q)+'</div>'+x.opts.map(function(o,i){return '<div class="sh-o'+(i===x.ans?' ok':'')+'">'+'ABCD'[i]+'. '+esc(o)+(i===x.ans?' ✓':'')+'</div>'}).join('')+
-   '<div class="sh-l" style="margin-top:14px">'+L.a+': '+'ABCD'[x.ans]+'</div>'+(x.exp?'<div class="sh-l">'+L.ex+'</div><div class="sh-a pl">'+esc(x.exp)+'</div>':'')}
+   '<div class="sh-l" style="margin-top:14px">'+L.a+': '+'ABCD'[x.ans]+'</div>'+(x.exp?'<div class="sh-l">'+L.ex+'</div><div class="sh-a pl">'+esc(x.exp)+'</div>':'');
+  txt=[L.q+': '+x.q,''].concat(x.opts.map(function(o,i){return 'ABCD'[i]+'. '+o+(i===x.ans?' ✓':'')}),['',L.a+': '+'ABCD'[x.ans]]).concat(x.exp?['',L.ex+': '+x.exp]:[]).join('\n')}
  var chLine=L.ch+x.ch+(x.chapter?': '+x.chapter:'');
- return {id:id,title:x.q,html:'<div class="shcard" xmlns="http://www.w3.org/1999/xhtml"><style>'+SH_CSS+'</style><div class="sh-h">Turing IT Job Solution</div><div class="sh-b"><div class="sh-ch">'+esc(chLine)+'</div>'+body+'</div><div class="sh-f">'+L.when+': '+shTime()+'</div></div>'}}
+ return {id:id,title:x.q,text:'Turing IT Job Solution\n\n'+chLine+'\n\n'+txt+'\n\n'+L.when+': '+tm,html:'<div class="shcard" xmlns="http://www.w3.org/1999/xhtml"><style>'+SH_CSS+'</style><div class="sh-h">Turing IT Job Solution</div><div class="sh-b"><div class="sh-ch">'+esc(chLine)+'</div>'+body+'</div><div class="sh-f">'+L.when+': '+tm+'</div></div>'}}
 function shRender(html){return new Promise(function(res,rej){
  var host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;width:760px';host.innerHTML=html;document.body.appendChild(host);
  var card=host.querySelector('.shcard'),W=760,H=Math.ceil(card.getBoundingClientRect().height)+16,xml=new XMLSerializer().serializeToString(card);host.remove();
@@ -2468,24 +2478,38 @@ function shPdf(r){var j=atob(r.cv.toDataURL('image/jpeg',0.92).split(',')[1]),u=
  add(x+'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
 function shFile(blob,name,type){return new File([blob],name,{type:type})}
 function shCan(type,ext){try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'])],'a.'+ext,{type:type})]}))}catch(e){return false}}
-function shDeliver(blob,name,type,title){var f=shFile(blob,name,type);
- if(shCan(type,name.split('.').pop())){navigator.share({files:[f],title:'Turing IT Job Solution',text:title}).catch(function(){});return}
- var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+function shWV(){var u=navigator.userAgent;return /\bwv\b/.test(u)||(/Android/.test(u)&&/Version\/\d/.test(u)&&/Chrome\//.test(u))}
+function shCopy(text){return new Promise(function(res,rej){function fb(){try{var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-10000px;top:0;opacity:0';document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,text.length);var ok=document.execCommand('copy');t.remove();ok?res():rej()}catch(e){rej(e)}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(res,fb)}else fb()})}
+function shView(url){var en=LANG==='en',v=document.createElement('div');v.className='shview';
+ v.innerHTML='<div class="vh"><span>'+(en?'Press and hold the image to save or share it.':'ছবিটি চেপে ধরে সেভ বা শেয়ার করুন।')+'</span><button type="button" class="o">✕</button></div><div class="vb"><img alt=""></div>';
+ v.querySelector('img').src=url;v.querySelector('button').onclick=function(){v.remove()};document.body.appendChild(v)}
+function shDeliver(blob,name,type,title,note){var f=shFile(blob,name,type),en=LANG==='en',wv=shWV();
+ function dl(){try{var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;if(wv){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},8000)}catch(e){}
+  note(wv?(en?'A save was attempted. If nothing was saved in this app, use “View image” below and press-and-hold the picture, or use “Copy text”.':'সেভ করার চেষ্টা করা হয়েছে। এই অ্যাপে সেভ না হলে নিচের “ছবি বড় করে দেখুন” চেপে ছবিটি চেপে ধরে সেভ করুন, অথবা “টেক্সট কপি” ব্যবহার করুন।'):(en?'Download started ✓':'ডাউনলোড শুরু হয়েছে ✓'))}
+ if(shCan(type,name.split('.').pop())){navigator.share({files:[f],title:'Turing IT Job Solution',text:title}).catch(function(e){if(!e||e.name!=='AbortError')dl()});return}
+ dl()}
 function shareOpen(kind,id){var d=shData(kind,id);if(!d)return;var old=document.getElementById('shmod');if(old)old.remove();
  var en=LANG==='en',w=document.createElement('div');w.className='shmod';w.id='shmod';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
  var imgOk=shCan('image/png','png'),pdfOk=shCan('application/pdf','pdf');
  w.innerHTML='<div class="box"><div class="hd"><span>'+(en?'Share answer':'উত্তর শেয়ার করুন')+'</span><button type="button" class="o" id="shx" aria-label="close">✕</button></div>'+
   '<div class="pv" id="shpv"><div class="pvm">'+(en?'Preparing the image…':'ছবি তৈরি হচ্ছে…')+'</div></div>'+
   '<div class="bar"><button type="button" id="shimg" disabled>'+(imgOk?(en?'📤 Share image':'📤 ছবি শেয়ার'):(en?'⬇ Save image':'⬇ ছবি সেভ'))+'</button>'+
-  '<button type="button" id="shpdf" disabled>'+(pdfOk?(en?'📤 Share PDF':'📤 PDF শেয়ার'):(en?'⬇ Save PDF':'⬇ PDF সেভ'))+'</button></div></div>';
- var cur=null;function close(){if(cur)URL.revokeObjectURL(cur.url);w.remove();document.removeEventListener('keydown',kd)}function kd(e){if(e.key==='Escape')close()}
+  '<button type="button" id="shpdf" disabled>'+(pdfOk?(en?'📤 Share PDF':'📤 PDF শেয়ার'):(en?'⬇ Save PDF':'⬇ PDF সেভ'))+'</button></div>'+
+  '<div class="bar"><button type="button" class="o" id="shcp">'+(en?'📋 Copy text':'📋 টেক্সট কপি')+'</button><button type="button" class="o" id="shvw" disabled>'+(en?'🖼 View image':'🖼 ছবি বড় করে দেখুন')+'</button></div>'+
+  '<div class="st" id="shst"></div></div>';
+ var cur=null;function note(t){var e=$('shst');if(e)e.textContent=t}
+ function close(){if(cur)URL.revokeObjectURL(cur.url);w.remove();document.removeEventListener('keydown',kd)}function kd(e){if(e.key==='Escape'&&!document.querySelector('.shview'))close()}
  w.onclick=function(e){if(e.target===w)close()};document.addEventListener('keydown',kd);document.body.appendChild(w);$('shx').onclick=close;
+ if(!imgOk&&shWV())note(en?'If saving does not work in this app: tap “View image” and press-and-hold the picture, or tap “Copy text” and paste it into your chat.':'এই অ্যাপে সেভ না হলে: “ছবি বড় করে দেখুন” চেপে ছবিটি চেপে ধরে সেভ করুন, অথবা “টেক্সট কপি” চেপে চ্যাটে পেস্ট করুন।');
+ $('shcp').onclick=function(){shCopy(d.text).then(function(){note(en?'Text copied ✓ — paste it in your chat.':'টেক্সট কপি হয়েছে ✓ — চ্যাটে পেস্ট করুন।')},function(){note(en?'Could not copy on this device.':'এই ডিভাইসে কপি করা যায়নি।')})};
  var nm='turing-it-'+String(id).replace(/[^\w-]+/g,'_');
  shRender(d.html).then(function(r){cur=r;var pv=$('shpv');if(!pv)return;pv.innerHTML='';var im=new Image();im.alt='';im.src=r.url;pv.appendChild(im);
-  $('shimg').disabled=false;$('shpdf').disabled=false;
-  $('shimg').onclick=function(){shDeliver(r.blob,nm+'.png','image/png',d.title)};
-  $('shpdf').onclick=function(){shDeliver(shPdf(r),nm+'.pdf','application/pdf',d.title)}
- }).catch(function(){var pv=$('shpv');if(pv)pv.innerHTML='<div class="pvm">'+(en?'Could not create the image on this browser.':'এই ব্রাউজারে ছবি তৈরি করা যায়নি।')+'</div>'})}
+  $('shimg').disabled=false;$('shpdf').disabled=false;$('shvw').disabled=false;
+  $('shvw').onclick=function(){shView(r.url)};
+  $('shimg').onclick=function(){shDeliver(r.blob,nm+'.png','image/png',d.title,note)};
+  $('shpdf').onclick=function(){shDeliver(shPdf(r),nm+'.pdf','application/pdf',d.title,note)}
+ }).catch(function(){var pv=$('shpv');if(pv)pv.innerHTML='<div class="pvm">'+(en?'Could not create the image on this browser. You can still copy the text below.':'এই ব্রাউজারে ছবি তৈরি করা যায়নি। নিচের “টেক্সট কপি” ব্যবহার করতে পারেন।')+'</div>'})}
 /* ---- MCQ explanation add / update (admin) ---- */
 function mxLab(x){return (x.exp?'✓ ':'○ ')+x.ch+'. '+(x.q.length>70?x.q.slice(0,70)+'…':x.q)}
 function mxChFill(){var s=$('mxch');if(!s)return;var c=s.value;s.innerHTML='<option value="0">সব অধ্যায়</option>'+mcqChaps().map(function(a){return '<option value="'+a[0]+'">'+a[0]+'. '+esc(a[1]||'')+'</option>'}).join('');if(c)s.value=c}
