@@ -2906,6 +2906,9 @@ if(dy<60){if(!B.classList.contains('menu')&&x0<24&&dx>60)open();else if(B.classL
 .sa-li .s{color:var(--mut);font-size:12.5px}
 .sa-md{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px}
 .sa-md>div{background:var(--card);color:var(--fg);border-radius:18px;padding:20px;max-width:380px;width:100%;box-shadow:var(--shadow-lg)}
+.sa-md>div.g{max-width:560px;max-height:85vh;overflow:auto;font-size:14px;line-height:1.6}
+.sa-md .help-body h3{margin:0 0 8px}
+.sa-md .help-body li{margin-bottom:6px}
 .sa-md p{margin:0 0 14px;line-height:1.55}
 .sa-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;z-index:120;max-width:90vw;text-align:center}
 </style>
@@ -2967,7 +2970,7 @@ function modal(msg,yes,no,cb){var m=document.createElement('div');m.className='s
  m.onclick=function(e){var b=e.target.closest('[data-m]');if(!b)return;m.remove();if(b.dataset.m==='1')cb()};root.appendChild(m)}
 function buildShell(){root.innerHTML='<div class="sa-top"><div class="in" id="saTopIn"></div><div class="sa-tabs" id="saTabs"></div></div><div class="sa-wrap" id="saBody"></div>'}
 function topNormal(){
- $('saTopIn').innerHTML='<h2>🎯 Self Assessment</h2><button class="sa-b o sm" data-sa="close">✕ বন্ধ করুন</button>';
+ $('saTopIn').innerHTML='<h2>🎯 Self Assessment</h2><button class="sa-b o sm" data-sa="guide">❓ গাইড</button><button class="sa-b o sm" data-sa="close">✕ বন্ধ করুন</button>';
  var nt=getTokens().filter(tokLive).length,nr=getReports().length;
  $('saTabs').style.display='';
  $('saTabs').innerHTML=[['new','📝 নতুন পরীক্ষা'],['tok','🛡 লাইফ টোকেন ('+nb(nt)+')'],['rep','📋 রিপোর্ট ('+nb(nr)+')']].map(function(t){return'<button class="sa-tab'+(V.view===t[0]?' on':'')+'" data-sa="tab" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')}
@@ -3205,6 +3208,7 @@ root.addEventListener('click',function(e){
  var lv=e.target.closest('[data-lv]');if(lv&&V.view==='new'){cfg.lv=+lv.dataset.lv;saveCfg();refreshSetup();return}
  var b=e.target.closest('[data-sa]');if(!b||b.disabled)return;var a=b.dataset.sa;
  if(a==='close')close();
+ else if(a==='guide')guideModal();
  else if(a==='tab'){V.view=b.dataset.t;V.rep=V.rep;render()}
  else if(a==='nm'||a==='np'){cfg.n=Math.min(NMAX,Math.max(NMIN,cfg.n+(a==='np'?1:-1)));saveCfg();refreshSetup()}
  else if(a==='chall'){cfg.chs=chapters().map(function(c){return c.ch});saveCfg();document.querySelectorAll('#saChs input').forEach(function(i){i.checked=true});refreshSetup()}
@@ -3231,6 +3235,38 @@ function open(){
  if(ACT){V.view='exam';render();startTick()}
  else{if(V.view==='exam'||(V.view==='res'&&!V.rep))V.view='new';render()}}
 function close(){if(ACT)return;root.hidden=true;document.body.style.overflow='';clearInterval(tick)}
+
+/* ---------- guide (অ্যাপ গাইড) integration ---------- */
+var GUIDES=window.GUIDE_FEATURES=window.GUIDE_FEATURES||[];
+window.addGuideFeature=function(f){if(f&&f.id&&!GUIDES.some(function(g){return g.id===f.id}))GUIDES.push(f)};
+var SA_GUIDE={id:'selfassess',
+bn:'<h3>🎯 Self Assessment (নতুন)</h3><p>নিজের প্রস্তুতি যাচাইয়ের জন্য টাইমড MCQ পরীক্ষা। সাইডবারের <b>🎯 Self Assessment</b> বাটন থেকে খুলুন। <button type="button" class="o" onclick="SelfAssessment.open()">🎯 এখনই খুলুন</button></p>'+
+'<ol><li><b>প্রশ্ন সংখ্যা</b> — সর্বনিম্ন ২০, সর্বোচ্চ ৫০। অধ্যায় আপনি নিজে বেছে নেবেন; প্রশ্ন সেই অধ্যায়ের বিদ্যমান MCQ থেকে র‍্যান্ডমলি আসবে।</li>'+
+'<li><b>লেভেল</b> — নির্বাচনের সময়ই সময় ও মার্কের হিসাব দেখানো হয়:<ul>'+
+'<li><b>সহজ</b>: ৮০% সহজ, ১৫% মাঝারি, ৫% কঠিন · প্রতি প্রশ্নে ৩০ সেকেন্ড · ভুলে −০.২৫ · পাস ৫০%</li>'+
+'<li><b>মাঝারি</b>: ৭০% মাঝারি, ২০% সহজ, ১০% কঠিন · ২৫ সেকেন্ড · ভুলে −০.৫ · পাস ৬০%</li>'+
+'<li><b>কঠিন</b>: ৭০% কঠিন, ২০% মাঝারি, ১০% সহজ · ১৫ সেকেন্ড · ভুলে −০.৭৫ · পাস ৭০%</li></ul>সঠিক উত্তরে সবসময় +১; উত্তর না দিলে ০।</li>'+
+'<li><b>সময়</b> — মোট সময় = প্রশ্ন সংখ্যা × প্রতি প্রশ্নের সময়। সময় শেষ হলে পরীক্ষা নিজে থেকেই শেষ হয়ে যায়। পেজ রিফ্রেশ করলেও ঘড়ি চলতে থাকে এবং পরীক্ষা চালিয়ে যাওয়া যায়।</li>'+
+'<li><b>উত্তর লক</b> — একবার দাগালে বদলানো যায় না।</li>'+
+'<li><b>🛡 লাইফ টোকেন</b> — পরীক্ষায় পাস করলে ১টি পাবেন। ভুল দাগানোর পর টোকেন থাকলে "ভুল" সতর্কতা ও রিভার্স বাটন আসে। একটি টোকেনে সর্বোচ্চ ২টি ভুল রিভার্স ও সর্বোচ্চ ২টি পরীক্ষায় ব্যবহার করা যায়; মেয়াদ ১৫ দিন। টোকেন দেখা যাবে <b>লাইফ টোকেন</b> ট্যাবে।</li>'+
+'<li><b>📄 রেজাল্ট শিট</b> — পরীক্ষা শেষে সাথে সাথে পাবেন: মার্ক ডিস্ট্রিবিউশন, লাগা সময়, সঠিক/ভুল, উত্তর দেওয়া/না-দেওয়া, সঠিক উত্তর ও ব্যাখ্যা। শিটটি ছবি (PNG) বা PDF হিসেবে ডাউনলোড ও শেয়ার করা যায় (ব্যাকগ্রাউন্ডে "Turing IT Job Solution" ওয়াটারমার্ক)।</li>'+
+'<li><b>📋 রিপোর্ট</b> — পুরোনো রিপোর্ট এই ডিভাইসে সর্বোচ্চ ৩০ দিন সংরক্ষিত থাকে; <b>রিপোর্ট</b> ট্যাব থেকে আবার দেখা ও ডাউনলোড করা যায়।</li></ol>',
+en:'<h3>🎯 Self Assessment (new)</h3><p>A timed MCQ test to check your preparation. Open it from the <b>🎯 Self Assessment</b> button in the sidebar. <button type="button" class="o" onclick="SelfAssessment.open()">🎯 Open now</button></p>'+
+'<ol><li><b>Questions</b> — min 20, max 50. You choose the chapters; questions are picked at random from existing MCQs in them.</li>'+
+'<li><b>Level</b> — time and marks are shown before you pick:<ul>'+
+'<li><b>Easy</b>: 80% easy / 15% medium / 5% hard · 30 s per question · −0.25 per wrong · pass 50%</li>'+
+'<li><b>Medium</b>: 70% medium / 20% easy / 10% hard · 25 s · −0.5 · pass 60%</li>'+
+'<li><b>Hard</b>: 70% hard / 20% medium / 10% easy · 15 s · −0.75 · pass 70%</li></ul>Correct = +1 always; unanswered = 0.</li>'+
+'<li><b>Time</b> — total = questions × seconds per question. The exam ends automatically when time runs out and can be resumed after a refresh.</li>'+
+'<li><b>Locked answers</b> — an answer cannot be changed once chosen.</li>'+
+'<li><b>🛡 Life Token</b> — earned by passing. With a token you can reverse a wrong answer: max 2 reversals and 2 exams per token, valid 15 days. See the <b>Life Token</b> tab.</li>'+
+'<li><b>📄 Result sheet</b> — instant: mark distribution, time taken, correct/wrong, answered/unanswered, correct answers and explanations. Download or share as PNG/PDF with a "Turing IT Job Solution" watermark.</li>'+
+'<li><b>📋 Reports</b> — kept on this device for up to 30 days; reopen them from the <b>Reports</b> tab.</li></ol>'};
+window.addGuideFeature(SA_GUIDE);
+function guideHTML(f){var en=false;try{en=(typeof LANG!=='undefined'&&LANG==='en')}catch(e){}return en?(f.en||f.bn):f.bn}
+if(typeof showHelp==='function'){var origHelp=showHelp;window.showHelp=function(on){origHelp(on);if(!on)return;var b=$('helpBody');if(!b)return;var d=document.createElement('div');d.id='guideExtra';d.innerHTML='<hr>'+GUIDES.map(guideHTML).join('<hr>');b.appendChild(d)}}
+function guideModal(){var m=document.createElement('div');m.className='sa-md';m.innerHTML='<div class="g"><div class="help-body">'+guideHTML(SA_GUIDE).replace(/<button[^>]*SelfAssessment\.open[^>]*>.*?<\/button>/,'')+'</div><div class="sa-row" style="justify-content:flex-end;margin-top:10px"><button class="sa-b" data-m="1">ঠিক আছে</button></div></div>';
+ m.onclick=function(e){if(e.target===m||e.target.closest('[data-m]'))m.remove()};root.appendChild(m)}
 
 /* ---------- init ---------- */
 function init(){
