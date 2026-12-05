@@ -1235,6 +1235,7 @@ h1 #appName{min-width:0}
 .shmod .bar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .shmod .bar button{flex:1;min-width:130px}
 .shmod .bar button:disabled{opacity:.5}
+.shmod .bar.sh3{flex-wrap:nowrap;gap:6px}.shmod .bar.sh3 button{min-width:0;padding-left:6px;padding-right:6px;font-size:13px;white-space:nowrap}
 .shmod .st{margin-top:8px;font-size:13px;line-height:1.55;color:var(--mut)}
 .shview{position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.92);display:flex;flex-direction:column}
 .shview .vh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;color:#fff;font-size:13px;line-height:1.5}
@@ -2069,7 +2070,7 @@ const HELP = {
 <li>MCQ-তে উত্তরের জায়গায় চারটি অপশন (সঠিকটি সবুজ চিহ্নসহ), সঠিক উত্তরের অক্ষর ও ব্যাখ্যা থাকে।</li>
 <li>ফোনে শেয়ারের সুবিধা থাকলে বোতামে <b>📤 ছবি শেয়ার / 📤 PDF শেয়ার</b> লেখা থাকে এবং চাপলে WhatsApp, Messenger ইত্যাদির শেয়ার মেনু খোলে। না থাকলে (যেমন কম্পিউটারে) বোতামে <b>⬇ ছবি সেভ / ⬇ PDF সেভ</b> লেখা থাকে এবং ফাইল ডাউনলোড হয়।</li>
 <li><b>অ্যাপে:</b> নতুন সংস্করণের APK-তে 📤 বোতাম চাপলে ফোনের নিজস্ব শেয়ার মেনু খোলে, সেখান থেকে WhatsApp, Messenger, Drive ইত্যাদিতে ছবি বা PDF পাঠানো যায়।</li>
-<li><b>পুরোনো অ্যাপে (WebView) শেয়ার/সেভ না হলে:</b> কিছু অ্যাপে ফোনের শেয়ার মেনু বা ফাইল ডাউনলোড চালু থাকে না। তখন উইন্ডোর <b>🖼 ছবি বড় করে দেখুন</b> চেপে ছবিটি চেপে ধরে সেভ/শেয়ার করুন, অথবা <b>📋 টেক্সট কপি</b> চেপে প্রশ্ন-উত্তর (হেডিং, অধ্যায়, প্রশ্ন, উত্তর ও সময়সহ) কপি করে সরাসরি চ্যাটে পেস্ট করুন।</li>
+<li><b>পুরোনো অ্যাপে (WebView) শেয়ার/সেভ না হলে:</b> কিছু অ্যাপে ফোনের শেয়ার মেনু বা ফাইল ডাউনলোড চালু থাকে না। তখন উইন্ডোর <b>🖼 ছবি দেখুন</b> চেপে ছবিটি চেপে ধরে সেভ/শেয়ার করুন।</li>
 <li>PDF একটি দীর্ঘ পাতায় ছবি আকারে তৈরি হয়, তাই PDF-এর লেখা সিলেক্ট বা কপি করা যায় না।</li>
 <li>অফলাইনেও কাজ করে; ইন্টারনেট লাগে না। ফন্ট আপনার ডিভাইসের সিস্টেম ফন্ট থেকে আসে।</li>
 </ul>
@@ -2229,7 +2230,7 @@ const HELP = {
 <li>For an MCQ the answer area shows the four options (the correct one marked green with a tick), the correct letter and the explanation.</li>
 <li>Where the device supports sharing, the buttons read <b>📤 Share image / 📤 Share PDF</b> and open the share sheet (WhatsApp, Messenger, etc.). Otherwise (e.g. on a computer) they read <b>⬇ Save image / ⬇ Save PDF</b> and download the file.</li>
 <li><b>In the app:</b> in the newer APK the 📤 button opens the phone’s own share sheet, so you can send the image or PDF to WhatsApp, Messenger, Drive and so on.</li>
-<li><b>If sharing/saving does not work inside an older app version (WebView):</b> some apps do not enable the phone’s share sheet or file downloads. Then tap <b>🖼 View image</b> in the window and press-and-hold the picture to save or share it, or tap <b>📋 Copy text</b> to copy the question and answer (with heading, chapter and time) and paste it straight into a chat.</li>
+<li><b>If sharing/saving does not work inside an older app version (WebView):</b> some apps do not enable the phone’s share sheet or file downloads. Then tap <b>🖼 View image</b> in the window and press-and-hold the picture to save or share it.</li>
 <li>The PDF is one long page holding the picture, so its text cannot be selected or copied.</li>
 <li>Works offline; no internet needed. Fonts come from your device’s system fonts.</li>
 </ul>
@@ -2464,7 +2465,7 @@ function shData(kind,id){var en=LANG==='en',L=en?{ch:'Chapter ',q:'Question',a:'
  return {id:id,title:x.q,text:'Turing IT Job Solution\n\n'+chLine+'\n\n'+txt+'\n\n'+L.when+': '+tm,html:'<div class="shcard" xmlns="http://www.w3.org/1999/xhtml"><style>'+SH_CSS+'</style><div class="sh-h">Turing IT Job Solution</div><div class="sh-b"><div class="sh-ch">'+esc(chLine)+'</div>'+body+'</div><div class="sh-f">'+L.when+': '+tm+'</div></div>'}}
 function shRender(html){return new Promise(function(res,rej){
  var host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;width:760px';host.innerHTML=html;document.body.appendChild(host);
- var card=host.querySelector('.shcard'),W=760,H=Math.ceil(card.getBoundingClientRect().height)+16,xml=new XMLSerializer().serializeToString(card);host.remove();
+ var card=host.querySelector('.shcard'),W=760,H=Math.ceil(card.getBoundingClientRect().height)+16;var CH=Math.ceil(card.getBoundingClientRect().height);card.style.position='relative';card.style.overflow='hidden';var wm=document.createElement('div');wm.style.cssText='position:absolute;left:0;top:0;width:760px;height:'+CH+'px;overflow:hidden;pointer-events:none';for(var wy=70;wy<CH+60;wy+=230){var ws=document.createElement('span');ws.textContent='Turing IT Job Solution';ws.style.cssText='position:absolute;left:-60px;width:880px;top:'+wy+'px;text-align:center;font-size:44px;font-weight:800;white-space:nowrap;color:rgba(29,78,216,.055);transform:rotate(-25deg);letter-spacing:1px';wm.appendChild(ws)}card.appendChild(wm);var xml=new XMLSerializer().serializeToString(card);host.remove();
  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject x="0" y="0" width="'+W+'" height="'+H+'">'+xml+'</foreignObject></svg>',img=new Image();
  img.onload=function(){try{var sc=Math.min(2,Math.sqrt(12e6/(W*H))),cv=document.createElement('canvas');cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);
   var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.scale(sc,sc);cx.drawImage(img,0,0,W,H);
@@ -2491,7 +2492,7 @@ function shView(url){var en=LANG==='en',v=document.createElement('div');v.classN
  v.querySelector('img').src=url;v.querySelector('button').onclick=function(){v.remove()};document.body.appendChild(v)}
 function shDeliver(blob,name,type,title,note){var f=shFile(blob,name,type),en=LANG==='en',wv=shWV();
  function dl(){try{var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;if(wv){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},8000)}catch(e){}
-  note(wv?(en?'A save was attempted. If nothing was saved in this app, use “View image” below and press-and-hold the picture, or use “Copy text”.':'সেভ করার চেষ্টা করা হয়েছে। এই অ্যাপে সেভ না হলে নিচের “ছবি বড় করে দেখুন” চেপে ছবিটি চেপে ধরে সেভ করুন, অথবা “টেক্সট কপি” ব্যবহার করুন।'):(en?'Download started ✓':'ডাউনলোড শুরু হয়েছে ✓'))}
+  note(wv?(en?'A save was attempted. If nothing was saved in this app, use “View image” below and press-and-hold the picture.':'সেভ করার চেষ্টা করা হয়েছে। এই অ্যাপে সেভ না হলে নিচের “ছবি দেখুন” চেপে ছবিটি চেপে ধরে সেভ করুন।'):(en?'Download started ✓':'ডাউনলোড শুরু হয়েছে ✓'))}
  if(shNative()){var fr=new FileReader();fr.onload=function(){try{window.AndroidShare.shareFile(String(fr.result).split(',')[1],name,type,'Turing IT Job Solution')}catch(e){dl()}};fr.onerror=dl;fr.readAsDataURL(blob);return}
  if(shCan(type,name.split('.').pop())){navigator.share({files:[f],title:'Turing IT Job Solution',text:title}).catch(function(e){if(!e||e.name!=='AbortError')dl()});return}
  dl()}
@@ -2500,22 +2501,21 @@ function shareOpen(kind,id){var d=shData(kind,id);if(!d)return;var old=document.
  var imgOk=shCan('image/png','png'),pdfOk=shCan('application/pdf','pdf');
  w.innerHTML='<div class="box"><div class="hd"><span>'+(en?'Share answer':'উত্তর শেয়ার করুন')+'</span><button type="button" class="o" id="shx" aria-label="close">✕</button></div>'+
   '<div class="pv" id="shpv"><div class="pvm">'+(en?'Preparing the image…':'ছবি তৈরি হচ্ছে…')+'</div></div>'+
-  '<div class="bar"><button type="button" id="shimg" disabled>'+(imgOk?(en?'📤 Share image':'📤 ছবি শেয়ার'):(en?'⬇ Save image':'⬇ ছবি সেভ'))+'</button>'+
-  '<button type="button" id="shpdf" disabled>'+(pdfOk?(en?'📤 Share PDF':'📤 PDF শেয়ার'):(en?'⬇ Save PDF':'⬇ PDF সেভ'))+'</button></div>'+
-  '<div class="bar"><button type="button" class="o" id="shcp">'+(en?'📋 Copy text':'📋 টেক্সট কপি')+'</button><button type="button" class="o" id="shvw" disabled>'+(en?'🖼 View image':'🖼 ছবি বড় করে দেখুন')+'</button></div>'+
+  '<div class="bar sh3"><button type="button" id="shimg" disabled>'+(imgOk?(en?'📤 Share image':'📤 ছবি শেয়ার'):(en?'⬇ Save image':'⬇ ছবি সেভ'))+'</button>'+
+  '<button type="button" id="shpdf" disabled>'+(pdfOk?(en?'📤 Share PDF':'📤 PDF শেয়ার'):(en?'⬇ Save PDF':'⬇ PDF সেভ'))+'</button>'+
+  '<button type="button" class="o" id="shvw" disabled>'+(en?'🖼 View image':'🖼 ছবি দেখুন')+'</button></div>'+
   '<div class="st" id="shst"></div></div>';
  var cur=null;function note(t){var e=$('shst');if(e)e.textContent=t}
  function close(){if(cur)URL.revokeObjectURL(cur.url);w.remove();document.removeEventListener('keydown',kd)}function kd(e){if(e.key==='Escape'&&!document.querySelector('.shview'))close()}
  w.onclick=function(e){if(e.target===w)close()};document.addEventListener('keydown',kd);document.body.appendChild(w);$('shx').onclick=close;
- if(!imgOk&&shWV())note(en?'If saving does not work in this app: tap “View image” and press-and-hold the picture, or tap “Copy text” and paste it into your chat.':'এই অ্যাপে সেভ না হলে: “ছবি বড় করে দেখুন” চেপে ছবিটি চেপে ধরে সেভ করুন, অথবা “টেক্সট কপি” চেপে চ্যাটে পেস্ট করুন।');
- $('shcp').onclick=function(){shCopy(d.text).then(function(){note(en?'Text copied ✓ — paste it in your chat.':'টেক্সট কপি হয়েছে ✓ — চ্যাটে পেস্ট করুন।')},function(){note(en?'Could not copy on this device.':'এই ডিভাইসে কপি করা যায়নি।')})};
+ if(!imgOk&&shWV())note(en?'If saving does not work in this app: tap “View image” and press-and-hold the picture.':'এই অ্যাপে সেভ না হলে: “ছবি দেখুন” চেপে ছবিটি চেপে ধরে সেভ করুন।');
  var nm='turing-it-'+String(id).replace(/[^\w-]+/g,'_');
  shRender(d.html).then(function(r){cur=r;var pv=$('shpv');if(!pv)return;pv.innerHTML='';var im=new Image();im.alt='';im.src=r.url;pv.appendChild(im);
   $('shimg').disabled=false;$('shpdf').disabled=false;$('shvw').disabled=false;
   $('shvw').onclick=function(){shView(r.url)};
   $('shimg').onclick=function(){shDeliver(r.blob,nm+'.png','image/png',d.title,note)};
   $('shpdf').onclick=function(){shDeliver(shPdf(r),nm+'.pdf','application/pdf',d.title,note)}
- }).catch(function(){var pv=$('shpv');if(pv)pv.innerHTML='<div class="pvm">'+(en?'Could not create the image on this browser. You can still copy the text below.':'এই ব্রাউজারে ছবি তৈরি করা যায়নি। নিচের “টেক্সট কপি” ব্যবহার করতে পারেন।')+'</div>'})}
+ }).catch(function(){var pv=$('shpv');if(pv)pv.innerHTML='<div class="pvm">'+(en?'Could not create the image on this browser.':'এই ব্রাউজারে ছবি তৈরি করা যায়নি।')+'</div>'})}
 /* ===== Progress report (PDF / image) — Written questions only ===== */
 var RP_W=794,RP_H=1123,RP_HEAD=100,RP_FOOT=36,RP_AVAIL=1123-100-36-24-8;
 var rpState={days:1};
