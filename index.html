@@ -2806,4 +2806,443 @@ document.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=
 document.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);
 if(dy<60){if(!B.classList.contains('menu')&&x0<24&&dx>60)open();else if(B.classList.contains('menu')&&dx<-60)close()}x0=null},{passive:true});
 })();
-</script></body></html>
+</script><style id="saStyle">
+#saRoot{position:fixed;inset:0;z-index:90;background:var(--bg);color:var(--fg);overflow-y:auto;overscroll-behavior:contain;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#saRoot[hidden]{display:none}
+#saRoot *{box-sizing:border-box}
+.sa-top{position:sticky;top:0;z-index:5;background:var(--header-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.sa-top .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 14px;flex-wrap:wrap}
+.sa-top h2{margin:0;font-size:18px;flex:1;min-width:150px}
+.sa-tabs{max-width:860px;margin:0 auto;display:flex;gap:6px;padding:0 14px 10px;overflow-x:auto}
+.sa-tab{border:1px solid var(--border);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.sa-tab.on{background:var(--grad);color:#fff;border-color:transparent}
+.sa-wrap{max-width:860px;margin:0 auto;padding:14px 14px 48px}
+.sa-card{background:var(--card-grad,var(--card));border:1px solid var(--border);border-radius:var(--radius-sm,16px);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.sa-card h3{margin:0 0 10px;font-size:16px}
+.sa-hint{font-size:13px;color:var(--mut);margin-top:6px}
+.sa-b{border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;background:var(--grad);color:#fff;transition:opacity .2s,transform .1s}
+.sa-b:active{transform:scale(.98)}
+.sa-b.o{background:transparent;color:var(--acc);border:1px solid var(--border)}
+.sa-b.dg{background:transparent;color:var(--bad);border:1px solid var(--border)}
+.sa-b.sm{padding:6px 12px;font-size:13px}
+.sa-b[disabled]{opacity:.45;cursor:not-allowed}
+.sa-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sa-nrow{display:flex;gap:10px;align-items:center}
+.sa-nrow input[type=range]{flex:1;accent-color:var(--acc);margin:0}
+.sa-nrow b{min-width:44px;text-align:center;font-size:22px;color:var(--acc)}
+.sa-chs{display:grid;gap:6px;margin-top:10px;max-height:280px;overflow:auto}
+.sa-ch{display:flex;gap:10px;align-items:center;padding:9px 11px;border:1px solid var(--border);border-radius:12px;cursor:pointer;font-size:14px}
+.sa-ch input{width:18px;height:18px;accent-color:var(--acc);margin:0;flex:none}
+.sa-ch span{flex:1;line-height:1.35}
+.sa-ch em{font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap}
+.sa-lvs{display:grid;gap:12px}
+.sa-lv{display:block;border:2px solid var(--border);border-radius:16px;padding:14px;cursor:pointer;background:var(--card);transition:border-color .2s,box-shadow .2s}
+.sa-lv.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.sa-lv .hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sa-lv .hd input{accent-color:var(--c);width:18px;height:18px;margin:0}
+.sa-lv .hd b{font-size:17px;color:var(--c);flex:1}
+.sa-lv .tag{font-size:12px;border:1px solid var(--c);color:var(--c);border-radius:999px;padding:2px 9px}
+.sa-kv{display:grid;grid-template-columns:104px 1fr;gap:4px 10px;font-size:14px}
+.sa-kv>div:nth-child(odd){color:var(--mut)}
+.sa-kv .big{font-weight:700}
+.sa-msg{font-size:14px;margin-top:10px}
+.sa-msg.bad{color:var(--bad)}
+.sa-msg.ok{color:var(--ok)}
+.sa-ban{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--acc-soft);border:1px solid var(--acc);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.sa-tm{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--acc);min-width:76px}
+.sa-tm.low{color:var(--bad);animation:saBlink 1s infinite}
+@keyframes saBlink{50%{opacity:.45}}
+.sa-prog{flex:1;font-size:13px;color:var(--mut)}
+.sa-qn{font-size:13px;color:var(--mut);margin-bottom:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sa-pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--c,var(--border));color:var(--c,var(--mut))}
+.sa-q{font-size:18px;font-weight:600;line-height:1.55;margin:4px 0 14px;white-space:pre-wrap}
+.sa-opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:2px solid var(--border);background:var(--card);color:var(--fg);border-radius:14px;padding:12px;margin-bottom:9px;font:inherit;font-size:16px;cursor:pointer}
+.sa-opt .l{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.sa-opt .t{flex:1;line-height:1.45;padding-top:2px}
+.sa-opt.sel{border-color:var(--acc);background:var(--acc-soft)}
+.sa-opt.sel .l{background:var(--acc);color:#fff}
+.sa-opt.lock{cursor:default}
+.sa-opt.ban{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.sa-warn{border:1px solid var(--star);background:color-mix(in srgb,var(--star) 12%,transparent);border-radius:14px;padding:12px;margin:4px 0 10px;font-size:14px}
+.sa-locknote{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.sa-nav{display:flex;gap:8px;justify-content:space-between;margin-top:10px}
+.sa-pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:6px}
+.sa-pn{border:1px solid var(--border);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 0;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.sa-pn.an{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sa-pn.cur{outline:3px solid var(--star);outline-offset:1px}
+.sa-score{text-align:center;padding:6px 0 2px}
+.sa-score .n{font-size:44px;font-weight:800;line-height:1.1}
+.sa-score .n small{font-size:20px;color:var(--mut);font-weight:600}
+.sa-badge{display:inline-block;padding:5px 16px;border-radius:999px;font-weight:700;color:#fff;margin-top:6px}
+.sa-badge.p{background:var(--ok)}
+.sa-badge.f{background:var(--bad)}
+.sa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.sa-st{border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center;background:var(--card)}
+.sa-st b{display:block;font-size:20px}
+.sa-st span{font-size:12px;color:var(--mut)}
+.sa-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+.sa-tw{overflow-x:auto}
+.sa-tbl th,.sa-tbl td{border-bottom:1px solid var(--border);padding:8px 6px;text-align:center}
+.sa-tbl th:first-child,.sa-tbl td:first-child{text-align:left}
+.sa-tbl tfoot td{font-weight:700}
+.sa-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--border);margin:12px 0 6px}
+.sa-bar i{display:block;height:100%}
+.sa-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
+.sa-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.sa-tok{border:1px dashed var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent);border-radius:14px;padding:12px;margin-top:12px;font-size:14px}
+.sa-rv{border:1px solid var(--border);border-left:5px solid var(--mut);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--card)}
+.sa-rv.ok{border-left-color:var(--ok)}
+.sa-rv.bad{border-left-color:var(--bad)}
+.sa-rv .rh{font-size:12.5px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:5px}
+.sa-rv .rq{font-weight:600;margin-bottom:8px;white-space:pre-wrap}
+.sa-rv .ro{font-size:14px;padding:6px 9px;border-radius:9px;margin-bottom:4px;border:1px solid transparent}
+.sa-rv .ro.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);border-color:var(--ok)}
+.sa-rv .ro.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);border-color:var(--bad)}
+.sa-rv .rx{font-size:14px;margin-top:8px;background:var(--acc-soft);border-radius:10px;padding:9px 11px;line-height:1.55}
+.sa-flt{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.sa-li{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--card)}
+.sa-li .m{flex:1;min-width:180px;font-size:14px}
+.sa-li .m b{font-size:15px}
+.sa-li .s{color:var(--mut);font-size:12.5px}
+.sa-md{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.sa-md>div{background:var(--card);color:var(--fg);border-radius:18px;padding:20px;max-width:380px;width:100%;box-shadow:var(--shadow-lg)}
+.sa-md p{margin:0 0 14px;line-height:1.55}
+.sa-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111;color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;z-index:120;max-width:90vw;text-align:center}
+</style>
+<div id="saRoot" hidden role="dialog" aria-label="Self Assessment"></div>
+<script id="saScript">
+(function(){
+'use strict';
+var KT='itqa_sa_tokens',KR='itqa_sa_reports',KA='itqa_sa_active',KC='itqa_sa_cfg';
+var DAY=864e5,TOKEN_DAYS=15,REPORT_DAYS=30,MAXREV=2,MAXEX=2,NMIN=20,NMAX=50;
+var LV=[
+ {name:'সহজ',sec:30,pen:.25,pass:50,mix:[80,15,5],c:'var(--ok)',hex:'#16a34a'},
+ {name:'মাঝারি',sec:25,pen:.5,pass:60,mix:[20,70,10],c:'var(--star)',hex:'#d97706'},
+ {name:'কঠিন',sec:15,pen:.75,pass:70,mix:[10,20,70],c:'var(--bad)',hex:'#ef4444'}];
+var LNAME=['সহজ','মাঝারি','কঠিন'];
+var $=function(id){return document.getElementById(id)};
+var root=$('saRoot');
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var BD='০১২৩৪৫৬৭৮৯';
+var nb=function(v){return String(v).replace(/\d/g,function(d){return BD[d]})};
+var fn=function(v){var r=Math.round(v*100)/100;return nb(String(r).replace('-','−'))};
+var ft=function(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),x=s%60;return nb((m<10?'0':'')+m+':'+(x<10?'0':'')+x)};
+var jget=function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+var jset=function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+var DBQ=function(){return typeof MCQ_DB!=='undefined'?MCQ_DB:[]};
+var LET=['A','B','C','D','E','F'];
+
+/* ---------- storage ---------- */
+function getTokens(){var n=Date.now();return jget(KT,[]).filter(function(t){return t.exp>n})}
+function getReports(){var n=Date.now();return jget(KR,[]).filter(function(r){return r.exp>n}).sort(function(a,b){return b.ts-a.ts})}
+function purge(){jset(KT,getTokens());jset(KR,getReports())}
+function tokUsable(t,exId){return t.exp>Date.now()&&t.rev<MAXREV&&(t.exams.indexOf(exId)>=0||t.exams.length<MAXEX)}
+function tokLive(t){return t.rev<MAXREV&&t.exams.length<MAXEX}
+function daysLeft(ts){return Math.max(1,Math.ceil((ts-Date.now())/DAY))}
+
+/* ---------- maths ---------- */
+function split(N,mix){var raw=mix.map(function(p){return N*p/100}),fl=raw.map(Math.floor),rem=N-fl.reduce(function(a,b){return a+b},0);
+ raw.map(function(r,i){return[r-fl[i],i]}).sort(function(a,b){return b[0]-a[0]}).slice(0,rem).forEach(function(o){fl[o[1]]++});return fl}
+function calc(lv,N){var L=LV[lv],pass=N*L.pass/100;return{dist:split(N,L.mix),sec:N*L.sec,total:N,pass:pass,need:Math.ceil((pass+L.pen*N)/(1+L.pen)-1e-9),min:-L.pen*N}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function chapters(){var m={};DBQ().forEach(function(x){if(x.d<0||x.d>2)return;var o=m[x.ch]||(m[x.ch]={ch:x.ch,name:x.chapter,c:[0,0,0]});o.c[x.d]++});
+ return Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return a.ch-b.ch})}
+function poolBy(chs){var by=[[],[],[]];DBQ().forEach(function(x){if(chs.indexOf(x.ch)>=0&&x.d>=0&&x.d<=2&&x.opts&&x.opts.length>1)by[x.d].push(x)});return by}
+function pickSet(by,N,lv){var want=split(N,LV[lv].mix),short=0,i,order=[0,1,2].sort(function(a,b){return Math.abs(a-lv)-Math.abs(b-lv)});
+ for(i=0;i<3;i++)if(want[i]>by[i].length){short+=want[i]-by[i].length;want[i]=by[i].length}
+ order.forEach(function(j){var room=by[j].length-want[j],g=Math.min(room,short);if(g>0){want[j]+=g;short-=g}});
+ var out=[];for(i=0;i<3;i++)out=out.concat(shuffle(by[i]).slice(0,want[i]));
+ return shuffle(out).map(function(x){var ord=shuffle(x.opts.map(function(_,k){return k}));
+  return{id:x.id,ch:x.ch,chapter:x.chapter,d:x.d,q:x.q,opts:ord.map(function(k){return x.opts[k]}),ans:ord.indexOf(x.ans),exp:x.exp||'',pick:null,revs:0,ban:[]}})}
+
+/* ---------- state ---------- */
+var cfg=jget(KC,{n:20,lv:0,chs:null});
+var V={view:'new',rep:null,flt:'all',fromHist:false},ACT=jget(KA,null),tick=null,ready=false;
+function saveCfg(){jset(KC,cfg)}
+function saveAct(){if(ACT)jset(KA,ACT);else try{localStorage.removeItem(KA)}catch(e){}}
+
+/* ---------- shell ---------- */
+function toast(m){var t=document.createElement('div');t.className='sa-toast';t.textContent=m;root.appendChild(t);setTimeout(function(){t.remove()},2800)}
+function modal(msg,yes,no,cb){var m=document.createElement('div');m.className='sa-md';m.innerHTML='<div><p>'+esc(msg)+'</p><div class="sa-row" style="justify-content:flex-end"><button class="sa-b o" data-m="0">'+esc(no)+'</button><button class="sa-b" data-m="1">'+esc(yes)+'</button></div></div>';
+ m.onclick=function(e){var b=e.target.closest('[data-m]');if(!b)return;m.remove();if(b.dataset.m==='1')cb()};root.appendChild(m)}
+function buildShell(){root.innerHTML='<div class="sa-top"><div class="in" id="saTopIn"></div><div class="sa-tabs" id="saTabs"></div></div><div class="sa-wrap" id="saBody"></div>'}
+function topNormal(){
+ $('saTopIn').innerHTML='<h2>🎯 Self Assessment</h2><button class="sa-b o sm" data-sa="close">✕ বন্ধ করুন</button>';
+ var nt=getTokens().filter(tokLive).length,nr=getReports().length;
+ $('saTabs').style.display='';
+ $('saTabs').innerHTML=[['new','📝 নতুন পরীক্ষা'],['tok','🛡 লাইফ টোকেন ('+nb(nt)+')'],['rep','📋 রিপোর্ট ('+nb(nr)+')']].map(function(t){return'<button class="sa-tab'+(V.view===t[0]?' on':'')+'" data-sa="tab" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')}
+function topExam(){
+ $('saTabs').style.display='none';
+ $('saTopIn').innerHTML='<div class="sa-tm" id="saTm">--:--</div><div class="sa-prog" id="saProg"></div><button class="sa-b" data-sa="fin">শেষ করুন</button>'}
+function render(){
+ if(!ready)return;
+ var v=V.view;
+ if(v==='exam'){topExam();viewExam()}
+ else{topNormal();if(v==='new')viewNew();else if(v==='tok')viewTok();else if(v==='rep')viewRep();else if(v==='res')viewRes()}
+ $('saBody').scrollTop=0;root.scrollTop=0}
+
+/* ---------- setup view ---------- */
+function viewNew(){
+ var chs=chapters();
+ if(!cfg.chs)cfg.chs=chs.map(function(c){return c.ch});
+ cfg.chs=cfg.chs.filter(function(c){return chs.some(function(o){return o.ch===c})});
+ cfg.n=Math.min(NMAX,Math.max(NMIN,+cfg.n||NMIN));if(!(cfg.lv>=0&&cfg.lv<3))cfg.lv=0;
+ $('saBody').innerHTML=
+ '<div class="sa-card"><h3>১. প্রশ্ন সংখ্যা</h3><div class="sa-nrow"><button class="sa-b o sm" data-sa="nm">−</button><input type="range" id="saN" min="'+NMIN+'" max="'+NMAX+'" value="'+cfg.n+'"><button class="sa-b o sm" data-sa="np">+</button><b id="saNv"></b></div><div class="sa-hint">সর্বনিম্ন '+nb(NMIN)+'টি, সর্বোচ্চ '+nb(NMAX)+'টি প্রশ্ন।</div></div>'+
+ '<div class="sa-card"><h3>২. অধ্যায় বেছে নিন</h3><div class="sa-row"><button class="sa-b o sm" data-sa="chall">সব নির্বাচন</button><button class="sa-b o sm" data-sa="chnone">সব বাদ</button></div><div class="sa-chs" id="saChs">'+
+ chs.map(function(c){return'<label class="sa-ch"><input type="checkbox" data-ch="'+c.ch+'"'+(cfg.chs.indexOf(c.ch)>=0?' checked':'')+'><span>'+nb(c.ch)+'. '+esc(c.name)+'</span><em>'+nb(c.c[0]+c.c[1]+c.c[2])+'টি</em></label>'}).join('')+
+ '</div><div class="sa-hint" id="saPool"></div></div>'+
+ '<div class="sa-card"><h3>৩. কঠিনতার স্তর</h3><div class="sa-hint" style="margin:-4px 0 10px">প্রতিটি স্তরে আপনার নির্বাচিত প্রশ্ন সংখ্যা অনুযায়ী সময় ও মার্কের হিসাব নিচে দেখুন।</div><div class="sa-lvs" id="saCalc"></div></div>'+
+ '<button class="sa-b" id="saStart" style="width:100%;padding:14px;font-size:17px" data-sa="start">▶ পরীক্ষা শুরু করুন</button><div class="sa-msg" id="saSMsg"></div>'+
+ '<div class="sa-hint" style="margin-top:12px">নিয়ম: একবার উত্তর দাগালে বদলানো যায় না (লাইফ টোকেন ছাড়া)। সময় শেষ হলে পরীক্ষা নিজে থেকেই শেষ হবে। পরীক্ষায় পাস করলে ১টি লাইফ টোকেন পাবেন।</div>';
+ refreshSetup()}
+function refreshSetup(){
+ var N=cfg.n,by=poolBy(cfg.chs),tot=by[0].length+by[1].length+by[2].length;
+ $('saNv').textContent=nb(N);$('saN').value=N;
+ $('saPool').innerHTML='নির্বাচিত অধ্যায়ে মোট <b>'+nb(tot)+'</b>টি প্রশ্ন আছে (সহজ '+nb(by[0].length)+', মাঝারি '+nb(by[1].length)+', কঠিন '+nb(by[2].length)+')।';
+ $('saCalc').innerHTML=LV.map(function(L,i){var c=calc(i,N);
+  return'<label class="sa-lv'+(cfg.lv===i?' on':'')+'" data-lv="'+i+'" style="--c:'+L.c+'"><div class="hd"><input type="radio" name="salv"'+(cfg.lv===i?' checked':'')+'><b>'+L.name+'</b><span class="tag">পাস '+nb(L.pass)+'%</span></div><div class="sa-kv">'+
+  '<div>প্রশ্ন বিন্যাস</div><div>সহজ '+nb(L.mix[0])+'% · মাঝারি '+nb(L.mix[1])+'% · কঠিন '+nb(L.mix[2])+'%<br><b>= '+nb(c.dist[0])+' + '+nb(c.dist[1])+' + '+nb(c.dist[2])+' টি</b></div>'+
+  '<div>সময়</div><div>প্রতি প্রশ্নে '+nb(L.sec)+' সেকেন্ড<br><span class="big">মোট '+ft(c.sec)+' মিনিট</span> ('+nb(N)+' × '+nb(L.sec)+')</div>'+
+  '<div>মার্কিং</div><div>সঠিক +১ · ভুল −'+fn(L.pen)+' · উত্তর না দিলে ০</div>'+
+  '<div>মোট মার্ক</div><div class="big">'+nb(c.total)+'</div>'+
+  '<div>পাস মার্ক</div><div class="big">'+fn(c.pass)+' ('+nb(L.pass)+'%)</div>'+
+  '<div>পাসের জন্য</div><div>সব প্রশ্নের উত্তর দিলে কমপক্ষে <b>'+nb(c.need)+'টি</b> সঠিক লাগবে</div>'+
+  '<div>সবচেয়ে খারাপ</div><div>সব ভুল হলে '+fn(c.min)+' মার্ক</div></div></label>'}).join('');
+ var msg='',ok=true;
+ if(!cfg.chs.length){ok=false;msg='কমপক্ষে একটি অধ্যায় বেছে নিন।'}
+ else if(tot<NMIN){ok=false;msg='এই অধ্যায়গুলোতে মাত্র '+nb(tot)+'টি প্রশ্ন আছে; পরীক্ষার জন্য কমপক্ষে '+nb(NMIN)+'টি লাগবে। আরও অধ্যায় যোগ করুন।'}
+ else if(tot<N){ok=false;msg='এই অধ্যায়গুলোতে মাত্র '+nb(tot)+'টি প্রশ্ন আছে। প্রশ্ন সংখ্যা কমান (সর্বোচ্চ '+nb(tot)+') অথবা আরও অধ্যায় যোগ করুন।'}
+ else{var sh=pickShort(by,N,cfg.lv);if(sh)msg='কিছু স্তরে প্রশ্ন কম থাকায় বিন্যাস সামান্য ভিন্ন হতে পারে।'}
+ $('saStart').disabled=!ok;var m=$('saSMsg');m.className='sa-msg'+(ok?'':' bad');m.textContent=msg}
+function pickShort(by,N,lv){var w=split(N,LV[lv].mix);return w.some(function(x,i){return x>by[i].length})}
+
+/* ---------- exam ---------- */
+function startExam(){
+ var by=poolBy(cfg.chs),tot=by[0].length+by[1].length+by[2].length,N=cfg.n;
+ if(!cfg.chs.length||tot<N||N<NMIN)return;
+ var items=pickSet(by,N,cfg.lv),L=LV[cfg.lv],now=Date.now(),names=chapters().filter(function(c){return cfg.chs.indexOf(c.ch)>=0}).map(function(c){return c.name});
+ ACT={id:'x'+now.toString(36),start:now,deadline:now+N*L.sec*1000,lv:cfg.lv,n:N,sec:L.sec,chs:names,items:items,cur:0};
+ saveCfg();saveAct();V.view='exam';render();startTick()}
+function startTick(){clearInterval(tick);tick=setInterval(onTick,250);onTick()}
+function onTick(){
+ if(!ACT){clearInterval(tick);return}
+ var left=ACT.deadline-Date.now();
+ var tm=$('saTm');if(tm){tm.textContent=ft(left/1000);tm.className='sa-tm'+(left<=60000?' low':'')}
+ if(left<=0){finish(true)}}
+function viewExam(){
+ $('saBody').innerHTML='<div id="saQ"></div><div class="sa-card"><h3 style="font-size:14px">প্রশ্ন তালিকা</h3><div class="sa-pal" id="saPal"></div></div>';
+ renderQ()}
+function curTok(){var t=getTokens().filter(function(t){return tokUsable(t,ACT.id)}).sort(function(a,b){return a.exp-b.exp});return t[0]||null}
+function renderQ(){
+ var it=ACT.items[ACT.cur],L=LV[it.d],answered=ACT.items.filter(function(x){return x.pick!=null}).length;
+ var prog=$('saProg');if(prog)prog.textContent='উত্তর দেওয়া: '+nb(answered)+'/'+nb(ACT.n);
+ var locked=it.pick!=null,wrong=locked&&it.pick!==it.ans,tk=wrong?curTok():null;
+ var h='<div class="sa-card"><div class="sa-qn"><b>প্রশ্ন '+nb(ACT.cur+1)+'/'+nb(ACT.n)+'</b><span class="sa-pill" style="--c:'+L.c+'">'+LNAME[it.d]+'</span><span>অধ্যায় '+nb(it.ch)+'</span></div><div class="sa-q">'+esc(it.q)+'</div>';
+ h+=it.opts.map(function(o,i){var c='sa-opt';if(it.ban.indexOf(i)>=0)c+=' ban';else if(locked){c+=' lock'+(it.pick===i?' sel':'')}
+  return'<button class="'+c+'" data-sa="pick" data-i="'+i+'"'+((locked||it.ban.indexOf(i)>=0)?' aria-disabled="true"':'')+'><span class="l">'+LET[i]+'</span><span class="t">'+esc(o)+'</span></button>'}).join('');
+ if(locked)h+='<div class="sa-locknote">🔒 উত্তর লক হয়েছে। এটি আর বদলানো যাবে না।</div>';
+ if(tk)h+='<div class="sa-warn">⚠️ এই উত্তরটি <b>ভুল</b>। লাইফ টোকেন দিয়ে এটি ফিরিয়ে নিয়ে আবার উত্তর দিতে পারবেন।<div style="margin-top:8px"><button class="sa-b sm" data-sa="rev">🛡 লাইফ টোকেন ব্যবহার করুন (টোকেনে বাকি রিভার্স: '+nb(MAXREV-tk.rev)+')</button></div></div>';
+ h+='<div class="sa-nav"><button class="sa-b o" data-sa="prev"'+(ACT.cur===0?' disabled':'')+'>◀ আগের</button><button class="sa-b o" data-sa="next"'+(ACT.cur===ACT.n-1?' disabled':'')+'>পরের ▶</button></div></div>';
+ $('saQ').innerHTML=h;
+ $('saPal').innerHTML=ACT.items.map(function(x,i){return'<button class="sa-pn'+(x.pick!=null?' an':'')+(i===ACT.cur?' cur':'')+'" data-sa="go" data-i="'+i+'">'+nb(i+1)+'</button>'}).join('')}
+function pick(i){
+ if(!ACT||Date.now()>=ACT.deadline)return;var it=ACT.items[ACT.cur];
+ if(it.pick!=null||it.ban.indexOf(i)>=0)return;it.pick=i;saveAct();renderQ()}
+function reverse(){
+ var it=ACT.items[ACT.cur];if(it.pick==null||it.pick===it.ans)return;var t=curTok();if(!t){toast('ব্যবহারযোগ্য লাইফ টোকেন নেই');renderQ();return}
+ var all=jget(KT,[]),k=all.findIndex(function(x){return x.id===t.id});if(k<0)return;
+ all[k].rev++;if(all[k].exams.indexOf(ACT.id)<0)all[k].exams.push(ACT.id);jset(KT,all);
+ it.ban.push(it.pick);it.pick=null;it.revs++;ACT.tr=(ACT.tr||0)+1;saveAct();renderQ();toast('🛡 ভুল উত্তর ফিরিয়ে নেওয়া হয়েছে। আবার উত্তর দিন।')}
+
+function finish(auto){
+ if(!ACT)return;clearInterval(tick);
+ var A=ACT,L=LV[A.lv],now=Date.now(),end=Math.min(now,A.deadline),score=0,right=0,wrong=0,per=[0,1,2].map(function(){return{n:0,r:0,w:0,s:0,pos:0,neg:0}});
+ A.items.forEach(function(x){var p=per[x.d];p.n++;if(x.pick==null){p.s++;return}if(x.pick===x.ans){p.r++;p.pos+=1;right++}else{p.w++;p.neg+=L.pen;wrong++}});
+ per.forEach(function(p){score+=p.pos-p.neg});
+ var total=A.n,pass=total*L.pass/100,passed=score>=pass-1e-9;
+ var R={id:'r'+A.id.slice(1),ts:A.start,end:end,exp:now+REPORT_DAYS*DAY,lv:A.lv,n:A.n,chs:A.chs,sec:A.sec,allot:A.n*A.sec,used:Math.round((end-A.start)/1000),auto:!!auto&&end>=A.deadline,
+  score:score,total:total,passMark:pass,passed:passed,pen:L.pen,right:right,wrong:wrong,answered:right+wrong,skipped:A.n-right-wrong,per:per,tr:A.tr||0,tok:false,
+  items:A.items.map(function(x){return{q:x.q,opts:x.opts,ans:x.ans,pick:x.pick,exp:x.exp,d:x.d,ch:x.ch,revs:x.revs}})};
+ if(passed){var ts=jget(KT,[]).filter(function(t){return t.exp>now});ts.push({id:'t'+now.toString(36)+Math.floor(Math.random()*1e3),t:now,exp:now+TOKEN_DAYS*DAY,rev:0,exams:[]});jset(KT,ts);R.tok=true}
+ var rs=getReports();rs.push(R);
+ while(rs.length&&!jset(KR,rs))rs.sort(function(a,b){return b.ts-a.ts}).pop();
+ ACT=null;saveAct();
+ V.rep=R;V.flt='all';V.fromHist=false;V.view='res';
+ if(!root.hidden)render();else toast('একটি পরীক্ষা সময় শেষে স্বয়ংক্রিয়ভাবে জমা হয়েছে। রিপোর্ট দেখুন।')}
+function guardExpired(){if(ACT&&Date.now()>=ACT.deadline){finish(true);return true}return false}
+
+/* ---------- result ---------- */
+function resHTML(R){
+ var L=LV[R.lv],bar=function(n,c){return n?'<i style="width:'+(n/R.n*100)+'%;background:'+c+'"></i>':''};
+ var rows=R.per.map(function(p,i){return'<tr><td>'+LNAME[i]+'</td><td>'+nb(p.n)+'</td><td>'+nb(p.r)+'</td><td>'+nb(p.w)+'</td><td>'+nb(p.s)+'</td><td>+'+fn(p.pos)+'</td><td>−'+fn(p.neg)+'</td><td><b>'+fn(p.pos-p.neg)+'</b></td></tr>'}).join('');
+ var h='<div class="sa-card"><div class="sa-score"><div class="n" style="color:'+(R.passed?'var(--ok)':'var(--bad)')+'">'+fn(R.score)+' <small>/ '+nb(R.total)+'</small></div><span class="sa-badge '+(R.passed?'p':'f')+'">'+(R.passed?'✅ উত্তীর্ণ (PASS)':'❌ অনুত্তীর্ণ (FAIL)')+'</span>'+
+ '<div class="sa-hint">'+L.name+' স্তর · পাস মার্ক '+fn(R.passMark)+' ('+nb(L.pass)+'%) · '+new Date(R.ts).toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'})+'</div></div>'+
+ '<div class="sa-grid">'+[['⏱ সময় লেগেছে',ft(R.used)+(R.auto?' (সময় শেষ)':'')],['⌛ মোট সময়',ft(R.allot)],['✅ সঠিক',nb(R.right)],['❌ ভুল',nb(R.wrong)],['✍️ উত্তর দেওয়া',nb(R.answered)],['⏭ উত্তর দেওয়া হয়নি',nb(R.skipped)]].map(function(s){return'<div class="sa-st"><b>'+s[1]+'</b><span>'+s[0]+'</span></div>'}).join('')+'</div>'+
+ '<div class="sa-bar">'+bar(R.right,'var(--ok)')+bar(R.wrong,'var(--bad)')+bar(R.skipped,'var(--mut)')+'</div><div class="sa-leg"><span><i style="background:var(--ok)"></i>সঠিক</span><span><i style="background:var(--bad)"></i>ভুল</span><span><i style="background:var(--mut)"></i>উত্তর দেওয়া হয়নি</span></div>'+
+ (R.tr?'<div class="sa-hint">🛡 এই পরীক্ষায় '+nb(R.tr)+'বার লাইফ টোকেন ব্যবহার হয়েছে।</div>':'')+
+ (R.tok&&!V.fromHist?'<div class="sa-tok">🎉 অভিনন্দন! পাস করার জন্য আপনি ১টি <b>লাইফ টোকেন</b> পেয়েছেন। এটি '+nb(TOKEN_DAYS)+' দিন পর্যন্ত বৈধ এবং "লাইফ টোকেন" সেকশনে যোগ হয়েছে।</div>':'')+'</div>'+
+ '<div class="sa-card"><h3>মার্ক ডিস্ট্রিবিউশন</h3><div class="sa-tw"><table class="sa-tbl"><thead><tr><th>স্তর</th><th>মোট</th><th>সঠিক</th><th>ভুল</th><th>বাদ</th><th>+ মার্ক</th><th>− কাটা</th><th>নেট</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td>মোট</td><td>'+nb(R.n)+'</td><td>'+nb(R.right)+'</td><td>'+nb(R.wrong)+'</td><td>'+nb(R.skipped)+'</td><td>+'+fn(R.right)+'</td><td>−'+fn(R.wrong*R.pen)+'</td><td>'+fn(R.score)+'</td></tr></tfoot></table></div></div>'+
+ '<div class="sa-card"><h3>রেজাল্ট শিট ডাউনলোড / শেয়ার</h3><div class="sa-row"><button class="sa-b sm" data-sa="dlimg">🖼 ছবি (PNG)</button><button class="sa-b sm" data-sa="dlpdf">📄 PDF</button><button class="sa-b o sm" data-sa="shimg">📤 ছবি শেয়ার</button><button class="sa-b o sm" data-sa="shpdf">📤 PDF শেয়ার</button></div><div class="sa-msg" id="saExMsg"></div></div>'+
+ '<div class="sa-card"><h3>সঠিক উত্তর ও ব্যাখ্যা</h3><div class="sa-flt" id="saFlt"></div><div id="saRv"></div></div>'+
+ '<div class="sa-row"><button class="sa-b" data-sa="newexam">📝 নতুন পরীক্ষা</button>'+(V.fromHist?'<button class="sa-b o" data-sa="tab" data-t="rep">◀ রিপোর্ট তালিকা</button>':'')+'</div>';
+ return h}
+function viewRes(){
+ var R=V.rep;if(!R){V.view='new';return viewNew()}
+ $('saBody').innerHTML=resHTML(R);renderRv()}
+function renderRv(){
+ var R=V.rep,f=V.flt;
+ var cnt={all:R.n,wrong:R.wrong,right:R.right,skip:R.skipped};
+ $('saFlt').innerHTML=[['all','সব'],['wrong','ভুল'],['right','সঠিক'],['skip','উত্তর নেই']].map(function(o){return'<button class="sa-tab'+(f===o[0]?' on':'')+'" data-sa="flt" data-f="'+o[0]+'">'+o[1]+' ('+nb(cnt[o[0]])+')</button>'}).join('');
+ $('saRv').innerHTML=R.items.map(function(x,i){var st=x.pick==null?'skip':(x.pick===x.ans?'right':'wrong');if(f!=='all'&&f!==st)return'';
+  return'<div class="sa-rv '+(st==='right'?'ok':st==='wrong'?'bad':'')+'"><div class="rh"><b>প্রশ্ন '+nb(i+1)+'</b><span class="sa-pill" style="--c:'+LV[x.d].c+'">'+LNAME[x.d]+'</span><span>অধ্যায় '+nb(x.ch)+'</span><span>'+(st==='right'?'✅ সঠিক':st==='wrong'?'❌ ভুল':'⏭ উত্তর দেওয়া হয়নি')+'</span></div><div class="rq">'+esc(x.q)+'</div>'+
+  x.opts.map(function(o,k){var c=k===x.ans?' ok':(k===x.pick?' bad':'');return'<div class="ro'+c+'"><b>'+LET[k]+'.</b> '+esc(o)+(k===x.ans?' ✓':(k===x.pick?' ✗ (আপনার উত্তর)':''))+'</div>'}).join('')+
+  '<div class="sa-hint">সঠিক উত্তর: <b>'+LET[x.ans]+'</b> · আপনার উত্তর: <b>'+(x.pick==null?'—':LET[x.pick])+'</b></div>'+(x.exp?'<div class="rx">💡 <b>ব্যাখ্যা:</b> '+esc(x.exp)+'</div>':'')+'</div>'}).join('')||'<div class="sa-hint">এই ফিল্টারে কোনো প্রশ্ন নেই।</div>'}
+
+/* ---------- tokens & reports ---------- */
+function viewTok(){
+ var ts=getTokens().sort(function(a,b){return a.exp-b.exp}),live=ts.filter(tokLive);
+ var h='<div class="sa-card"><h3>🛡 লাইফ টোকেন</h3><div class="sa-hint" style="margin-top:0">প্রতিটি পরীক্ষা পাস করলে ১টি টোকেন পাবেন। টোকেন দিয়ে ভুল দাগানো উত্তর ফিরিয়ে আবার উত্তর দেওয়া যায়।<br>• একটি টোকেনে সর্বোচ্চ <b>'+nb(MAXREV)+'টি</b> ভুল রিভার্স<br>• একটি টোকেন সর্বোচ্চ <b>'+nb(MAXEX)+'টি</b> পরীক্ষায় ব্যবহারযোগ্য<br>• মেয়াদ <b>'+nb(TOKEN_DAYS)+' দিন</b></div><div class="sa-msg ok"><b>ব্যবহারযোগ্য টোকেন: '+nb(live.length)+'টি</b></div></div>';
+ if(!ts.length)h+='<div class="sa-card sa-hint">এখনো কোনো টোকেন নেই। একটি পরীক্ষায় পাস করলে টোকেন পাবেন।</div>';
+ h+=ts.map(function(t,i){var live=tokLive(t);return'<div class="sa-li" style="'+(live?'':'opacity:.55')+'"><div class="m"><b>🛡 টোকেন #'+nb(i+1)+'</b> '+(live?'':'<span class="sa-pill">ব্যবহৃত</span>')+'<div class="s">অর্জিত: '+new Date(t.t).toLocaleDateString('bn-BD',{dateStyle:'medium'})+' · মেয়াদ বাকি: '+nb(daysLeft(t.exp))+' দিন</div><div class="s">রিভার্স বাকি: '+nb(MAXREV-t.rev)+'/'+nb(MAXREV)+' · পরীক্ষা বাকি: '+nb(MAXEX-t.exams.length)+'/'+nb(MAXEX)+'</div></div></div>'}).join('');
+ $('saBody').innerHTML=h}
+function viewRep(){
+ var rs=getReports();
+ var h='<div class="sa-card"><h3>📋 পরীক্ষার রিপোর্ট</h3><div class="sa-hint" style="margin-top:0">রিপোর্ট এই ডিভাইসের লোকাল স্টোরেজে সর্বোচ্চ '+nb(REPORT_DAYS)+' দিন সংরক্ষিত থাকে।</div></div>';
+ if(!rs.length)h+='<div class="sa-card sa-hint">এখনো কোনো রিপোর্ট নেই।</div>';
+ h+=rs.map(function(r){return'<div class="sa-li"><div class="m"><b style="color:'+(r.passed?'var(--ok)':'var(--bad)')+'">'+(r.passed?'✅ পাস':'❌ ফেল')+' · '+fn(r.score)+'/'+nb(r.total)+'</b><div class="s">'+LNAME[r.lv]+' · '+nb(r.n)+'টি প্রশ্ন · '+new Date(r.ts).toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'})+'</div><div class="s">মুছে যাবে: '+nb(daysLeft(r.exp))+' দিন পর</div></div><div class="sa-row"><button class="sa-b sm" data-sa="open" data-id="'+r.id+'">দেখুন</button><button class="sa-b dg sm" data-sa="del" data-id="'+r.id+'">🗑</button></div></div>'}).join('');
+ $('saBody').innerHTML=h}
+
+/* ---------- export (canvas) ---------- */
+var FF='"Noto Sans Bengali","Hind Siliguri","Segoe UI",system-ui,sans-serif',SW=900;
+function segs(s){return window.Intl&&Intl.Segmenter?Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s)).map(function(x){return x.segment}):Array.from(s)}
+function wrap(ctx,text,maxW){var out=[];String(text).split('\n').forEach(function(par){var line='';par.split(/(\s+)/).forEach(function(w){if(!w)return;if(ctx.measureText(line+w).width<=maxW){line+=w;return}
+ if(line.trim()){out.push(line.trimEnd());line=''}w=w.trimStart();if(!w)return;if(ctx.measureText(w).width<=maxW){line=w;return}
+ var cur='';segs(w).forEach(function(g){if(cur&&ctx.measureText(cur+g).width>maxW){out.push(cur);cur=g}else cur+=g});line=cur});out.push(line.trimEnd())});return out}
+function drawSheet(ctx,R){
+ var y=0,brk=[],M=36,CW=SW-2*M,L=LV[R.lv];
+ var font=function(w,s){ctx.font=w+' '+s+'px '+FF};
+ var txt=function(t,x,yy,col,al){ctx.fillStyle=col;ctx.textAlign=al||'left';ctx.fillText(t,x,yy)};
+ var para=function(t,x,w,sz,wt,col,lh){font(wt,sz);var ls=wrap(ctx,t,w);ls.forEach(function(l){y+=lh;txt(l,x,y-(lh-sz)/2-2,col)});};
+ /* header */
+ var g=ctx.createLinearGradient(0,0,SW,120);g.addColorStop(0,'#1f6aa5');g.addColorStop(1,'#3b8fd6');ctx.fillStyle=g;ctx.fillRect(0,0,SW,120);
+ font('700',28);txt('Self Assessment — রেজাল্ট শিট',M,52,'#fff');font('500',16);txt('Turing IT Job Solution',M,82,'#e6f1fb');
+ txt(new Date(R.ts).toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'})+' · '+L.name+' স্তর · '+nb(R.n)+'টি প্রশ্ন',M,106,'#e6f1fb');
+ y=150;brk.push(0);
+ /* score */
+ font('800',54);txt(fn(R.score)+' / '+nb(R.total),M,y+40,R.passed?'#16a34a':'#ef4444');
+ ctx.fillStyle=R.passed?'#16a34a':'#ef4444';var bt=R.passed?'উত্তীর্ণ (PASS)':'অনুত্তীর্ণ (FAIL)';font('700',20);var bw=ctx.measureText(bt).width+36;
+ ctx.beginPath();if(ctx.roundRect)ctx.roundRect(SW-M-bw,y+8,bw,40,20);else ctx.rect(SW-M-bw,y+8,bw,40);ctx.fill();txt(bt,SW-M-bw/2,y+35,'#fff','center');
+ y+=62;font('500',15);txt('পাস মার্ক: '+fn(R.passMark)+' ('+nb(L.pass)+'%) · ভুলে কাটা: '+fn(R.pen)+' · সঠিক: +১',M,y+10,'#475569');y+=34;
+ /* stats */
+ var st=[['সময় লেগেছে',ft(R.used)+(R.auto?' (সময় শেষ)':'')],['মোট সময়',ft(R.allot)],['সঠিক',nb(R.right)],['ভুল',nb(R.wrong)],['উত্তর দেওয়া',nb(R.answered)],['উত্তর দেওয়া হয়নি',nb(R.skipped)]],bw2=(CW-2*12)/3;
+ st.forEach(function(s,i){var x=M+(i%3)*(bw2+12),yy=y+Math.floor(i/3)*74;ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1;ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(x,yy,bw2,62);ctx.strokeRect(x,yy,bw2,62);font('700',22);txt(s[1],x+bw2/2,yy+30,'#0f172a','center');font('500',13);txt(s[0],x+bw2/2,yy+51,'#64748b','center')});
+ y+=156;
+ /* bar */
+ var bx=M,segsB=[[R.right,'#16a34a'],[R.wrong,'#ef4444'],[R.skipped,'#94a3b8']];segsB.forEach(function(s){var w=s[0]/R.n*CW;if(w>0){ctx.fillStyle=s[1];ctx.fillRect(bx,y,w,14);bx+=w}});y+=40;
+ /* table */
+ brk.push(y-10);font('700',18);txt('মার্ক ডিস্ট্রিবিউশন',M,y,'#0f172a');y+=14;
+ var cols=['স্তর','মোট','সঠিক','ভুল','বাদ','+ মার্ক','− কাটা','নেট'],cx0=[M,M+130,M+210,M+290,M+370,M+450,M+560,M+660],hw=['left','center','center','center','center','center','center','center'];
+ var rowsT=R.per.map(function(p,i){return[LNAME[i],nb(p.n),nb(p.r),nb(p.w),nb(p.s),'+'+fn(p.pos),'−'+fn(p.neg),fn(p.pos-p.neg)]});
+ rowsT.push(['মোট',nb(R.n),nb(R.right),nb(R.wrong),nb(R.skipped),'+'+fn(R.right),'−'+fn(R.wrong*R.pen),fn(R.score)]);
+ var tw=[130,80,80,80,80,110,100,CW-660];
+ ctx.fillStyle='rgba(31,106,165,.12)';ctx.fillRect(M,y,CW,30);font('700',14);cols.forEach(function(c,i){txt(c,hw[i]==='left'?cx0[i]+8:cx0[i]+tw[i]/2,y+20,'#0f172a',hw[i])});y+=30;
+ rowsT.forEach(function(r,ri){font(ri===rowsT.length-1?'700':'500',14);r.forEach(function(c,i){txt(c,hw[i]==='left'?cx0[i]+8:cx0[i]+tw[i]/2,y+21,'#1e293b',hw[i])});ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(M,y+30);ctx.lineTo(M+CW,y+30);ctx.stroke();y+=30});
+ y+=22;
+ font('500',13);var chL=wrap(ctx,'অধ্যায়: '+R.chs.join(', '),CW);chL.slice(0,3).forEach(function(l){txt(l,M,y+4,'#64748b');y+=18});
+ y+=18;brk.push(y-8);
+ font('700',20);txt('সঠিক উত্তর ও ব্যাখ্যা',M,y+6,'#0f172a');y+=26;
+ /* questions */
+ R.items.forEach(function(x,i){
+  brk.push(y-6);var y0=y,st2=x.pick==null?'skip':(x.pick===x.ans?'ok':'bad'),col=st2==='ok'?'#16a34a':st2==='bad'?'#ef4444':'#94a3b8';
+  font('700',14);var head='প্রশ্ন '+nb(i+1)+' · '+LNAME[x.d]+' · অধ্যায় '+nb(x.ch)+' · '+(st2==='ok'?'সঠিক':st2==='bad'?'ভুল':'উত্তর দেওয়া হয়নি');
+  y+=22;txt(head,M+14,y,col);y+=6;
+  para(x.q,M+14,CW-14,16,'600','#0f172a',24);y+=4;
+  x.opts.forEach(function(o,k){var isA=k===x.ans,isP=k===x.pick&&!isA;font(isA||isP?'700':'500',14.5);var lines=wrap(ctx,LET[k]+'. '+o+(isA?'  ✓':isP?'  ✗ (আপনার উত্তর)':''),CW-40);
+   var hgt=lines.length*21+6;if(isA||isP){ctx.fillStyle=isA?'rgba(22,163,74,.14)':'rgba(239,68,68,.14)';ctx.fillRect(M+14,y,CW-14,hgt)}
+   lines.forEach(function(l,li){txt(l,M+24,y+17+li*21,isA?'#166534':isP?'#b91c1c':'#334155')});y+=hgt+3});
+  font('500',13.5);txt('সঠিক উত্তর: '+LET[x.ans]+'   |   আপনার উত্তর: '+(x.pick==null?'—':LET[x.pick]),M+14,y+16,'#475569');y+=24;
+  if(x.exp){para('ব্যাখ্যা: '+x.exp,M+14,CW-14,14,'500','#334155',22);y+=2}
+  y+=10;ctx.fillStyle=col;ctx.fillRect(M,y0,4,y-y0-6);ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.moveTo(M,y-4);ctx.lineTo(M+CW,y-4);ctx.stroke();y+=8});
+ font('500',13);txt('Turing IT Job Solution · Self Assessment',SW/2,y+16,'#94a3b8','center');y+=40;
+ return{H:Math.ceil(y),brk:brk}}
+function watermark(ctx,W,H){ctx.save();ctx.globalAlpha=.09;ctx.fillStyle='#1f6aa5';ctx.font='700 40px '+FF;ctx.textAlign='center';ctx.translate(W/2,H/2);ctx.rotate(-Math.PI/6);var d=Math.hypot(W,H);for(var yy=-d/2;yy<d/2;yy+=150)for(var xx=-d/2;xx<d/2;xx+=470)ctx.fillText('Turing IT Job Solution',xx+((Math.round(yy/150)%2)?235:0),yy);ctx.restore()}
+function paint(cv,R,scale,top,H){var c=cv.getContext('2d');c.setTransform(scale,0,0,scale,0,0);c.fillStyle='#fff';c.fillRect(0,0,SW,H);watermark(c,SW,H);c.save();c.beginPath();c.rect(0,0,SW,H);c.clip();c.translate(0,-top);c.textBaseline='alphabetic';drawSheet(c,R);c.restore()}
+function fontsReady(){return(document.fonts&&document.fonts.load?Promise.all([document.fonts.load('500 16px "Noto Sans Bengali"','অআক'),document.fonts.load('700 16px "Noto Sans Bengali"','অআক')]).catch(function(){}):Promise.resolve())}
+function measure(R){var cv=document.createElement('canvas');cv.width=10;cv.height=10;return drawSheet(cv.getContext('2d'),R)}
+function toBlob(cv,type,q){return new Promise(function(res,rej){cv.toBlob(function(b){b?res(b):rej(new Error('blob'))},type,q)})}
+function makePng(R){return fontsReady().then(function(){var m=measure(R),sc=Math.min(2,Math.sqrt(14e6/(SW*m.H)),16000/m.H);sc=Math.max(.6,sc);var cv=document.createElement('canvas');cv.width=Math.round(SW*sc);cv.height=Math.round(m.H*sc);paint(cv,R,sc,0,m.H);return toBlob(cv,'image/png')})}
+function makePdf(R){return fontsReady().then(function(){
+ var m=measure(R),PH=Math.round(SW*841.89/595.28),starts=[0],s=0;
+ while(true){var lim=s+PH;if(lim>=m.H)break;var b=m.brk.filter(function(v){return v>s+PH*.4&&v<=lim}).pop();s=b||lim;starts.push(s)}
+ var pages=[],chain=Promise.resolve();
+ starts.forEach(function(top){chain=chain.then(function(){var cv=document.createElement('canvas');cv.width=SW*2;cv.height=PH*2;paint(cv,R,2,top,PH);return toBlob(cv,'image/jpeg',.88).then(function(b){return b.arrayBuffer()}).then(function(ab){pages.push({u8:new Uint8Array(ab),w:cv.width,h:cv.height})})})});
+ return chain.then(function(){return pdfBlob(pages)})})}
+function pdfBlob(pg){
+ var enc=new TextEncoder(),parts=[],len=0,off=[],n=pg.length,add=function(x){var b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
+ add('%PDF-1.4\n');off[1]=len;add('1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n');
+ off[2]=len;add('2 0 obj\n<</Type/Pages/Kids['+pg.map(function(_,i){return(3+i*3)+' 0 R'}).join(' ')+']/Count '+n+'>>\nendobj\n');
+ pg.forEach(function(p,i){var pi=3+i*3,ci=pi+1,ii=pi+2,cs='q 595.28 0 0 841.89 0 0 cm /I'+i+' Do Q';
+  off[pi]=len;add(pi+' 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I'+i+' '+ii+' 0 R>>>>/Contents '+ci+' 0 R>>\nendobj\n');
+  off[ci]=len;add(ci+' 0 obj\n<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream\nendobj\n');
+  off[ii]=len;add(ii+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+p.w+'/Height '+p.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+p.u8.length+'>>\nstream\n');add(p.u8);add('\nendstream\nendobj\n')});
+ var tot=3+n*3,xr=len,x='xref\n0 '+tot+'\n0000000000 65535 f \n';for(var i=1;i<tot;i++)x+=String(off[i]).padStart(10,'0')+' 00000 n \n';
+ add(x+'trailer\n<</Size '+tot+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
+function deliver(blob,name,share){
+ var f;try{f=new File([blob],name,{type:blob.type})}catch(e){}
+ var dl=function(){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},5000)};
+ if(share){if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&navigator.share){navigator.share({files:[f],title:'Turing IT Job Solution — Self Assessment'}).catch(function(e){if(!e||e.name!=='AbortError')dl()});return}
+  toast('এই ডিভাইসে সরাসরি শেয়ার সমর্থিত নয়, ফাইলটি ডাউনলোড হয়েছে।')}
+ dl()}
+function exportSheet(kind,share){
+ var R=V.rep;if(!R)return;var m=$('saExMsg');if(m){m.className='sa-msg';m.textContent='⏳ রেজাল্ট শিট তৈরি হচ্ছে…'}
+ var stamp=new Date(R.ts).toISOString().slice(0,10);
+ (kind==='pdf'?makePdf(R):makePng(R)).then(function(b){if(m)m.textContent='';deliver(b,'self-assessment-'+stamp+(kind==='pdf'?'.pdf':'.png'),share)}).catch(function(){if(m){m.className='sa-msg bad';m.textContent='শিট তৈরি করা যায়নি। আবার চেষ্টা করুন।'}})}
+
+/* ---------- events ---------- */
+root.addEventListener('click',function(e){
+ e.stopPropagation();
+ var lv=e.target.closest('[data-lv]');if(lv&&V.view==='new'){cfg.lv=+lv.dataset.lv;saveCfg();refreshSetup();return}
+ var b=e.target.closest('[data-sa]');if(!b||b.disabled)return;var a=b.dataset.sa;
+ if(a==='close')close();
+ else if(a==='tab'){V.view=b.dataset.t;V.rep=V.rep;render()}
+ else if(a==='nm'||a==='np'){cfg.n=Math.min(NMAX,Math.max(NMIN,cfg.n+(a==='np'?1:-1)));saveCfg();refreshSetup()}
+ else if(a==='chall'){cfg.chs=chapters().map(function(c){return c.ch});saveCfg();document.querySelectorAll('#saChs input').forEach(function(i){i.checked=true});refreshSetup()}
+ else if(a==='chnone'){cfg.chs=[];saveCfg();document.querySelectorAll('#saChs input').forEach(function(i){i.checked=false});refreshSetup()}
+ else if(a==='start')startExam();
+ else if(a==='pick')pick(+b.dataset.i);
+ else if(a==='rev')reverse();
+ else if(a==='prev'){ACT.cur=Math.max(0,ACT.cur-1);saveAct();renderQ()}
+ else if(a==='next'){ACT.cur=Math.min(ACT.n-1,ACT.cur+1);saveAct();renderQ()}
+ else if(a==='go'){ACT.cur=+b.dataset.i;saveAct();renderQ()}
+ else if(a==='fin'){var un=ACT.items.filter(function(x){return x.pick==null}).length;modal(un?nb(un)+'টি প্রশ্নের উত্তর দেওয়া হয়নি। তবুও পরীক্ষা শেষ করবেন?':'পরীক্ষা শেষ করে রেজাল্ট দেখবেন?','হ্যাঁ, শেষ করুন','না, চালিয়ে যাই',function(){finish(false)})}
+ else if(a==='flt'){V.flt=b.dataset.f;renderRv()}
+ else if(a==='newexam'){V.view='new';render()}
+ else if(a==='open'){var r=getReports().find(function(x){return x.id===b.dataset.id});if(r){V.rep=r;V.flt='all';V.fromHist=true;V.view='res';render()}}
+ else if(a==='del'){var id=b.dataset.id;modal('এই রিপোর্টটি মুছে ফেলবেন?','মুছুন','বাতিল',function(){jset(KR,getReports().filter(function(x){return x.id!==id}));render()})}
+ else if(a==='dlimg')exportSheet('png',false);else if(a==='dlpdf')exportSheet('pdf',false);
+ else if(a==='shimg')exportSheet('png',true);else if(a==='shpdf')exportSheet('pdf',true)});
+root.addEventListener('input',function(e){e.stopPropagation();if(e.target.id==='saN'){cfg.n=+e.target.value;saveCfg();refreshSetup()}});
+root.addEventListener('change',function(e){e.stopPropagation();var c=e.target.closest('[data-ch]');if(c){var n=+c.dataset.ch,i=cfg.chs.indexOf(n);if(c.checked&&i<0)cfg.chs.push(n);if(!c.checked&&i>=0)cfg.chs.splice(i,1);saveCfg();refreshSetup()}});
+
+function open(){
+ document.body.classList.remove('menu');root.hidden=false;document.body.style.overflow='hidden';
+ if(ACT&&guardExpired()){render();return}
+ if(ACT){V.view='exam';render();startTick()}
+ else{if(V.view==='exam'||(V.view==='res'&&!V.rep))V.view='new';render()}}
+function close(){if(ACT)return;root.hidden=true;document.body.style.overflow='';clearInterval(tick)}
+
+/* ---------- init ---------- */
+function init(){
+ purge();buildShell();ready=true;
+ var btn=$('mcqBtn'),nb2=document.createElement('button');nb2.id='saBtn';nb2.className=btn?btn.className:'o';nb2.style.cssText='width:100%;margin-top:6px';nb2.textContent='🎯 Self Assessment';
+ if(btn&&btn.parentNode)btn.parentNode.insertBefore(nb2,btn.nextSibling);else{nb2.style.cssText='position:fixed;right:12px;bottom:12px;z-index:40';document.body.appendChild(nb2)}
+ nb2.onclick=open;
+ if(ACT&&Date.now()>=ACT.deadline)finish(true);
+ setInterval(function(){if(ACT&&Date.now()>=ACT.deadline)finish(true)},5000);
+ window.SelfAssessment={open:open,close:close,_t:{split:split,calc:calc,pickSet:pickSet,poolBy:poolBy,startExam:startExam,finish:finish,cfg:function(){return cfg},act:function(){return ACT},makePdf:makePdf,makePng:makePng,V:V}}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+</body></html>
