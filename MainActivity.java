@@ -306,6 +306,21 @@ public class MainActivity extends Activity {
                             @Override
                             public void run() {
                                 try {
+                                    // Self-test: can our own provider open the file it is about to share?
+                                    try {
+                                        ParcelFileDescriptor pfd = getContentResolver().openFileDescriptor(uri, "r");
+                                        long sz = pfd.getStatSize();
+                                        pfd.close();
+                                        Log.w(TAG, "share self-test OK " + uri + " size=" + sz);
+                                        if (sz <= 0) {
+                                            Toast.makeText(MainActivity.this, "Share file is empty (0 bytes)", Toast.LENGTH_LONG).show();
+                                            return;
+                                        }
+                                    } catch (Exception te) {
+                                        Log.w(TAG, "share self-test FAILED: " + te);
+                                        Toast.makeText(MainActivity.this, "Provider error: " + te, Toast.LENGTH_LONG).show();
+                                        return;
+                                    }
                                     Intent send = new Intent(Intent.ACTION_SEND);
                                     send.setType(type);
                                     send.putExtra(Intent.EXTRA_STREAM, uri);
