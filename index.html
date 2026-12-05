@@ -656,6 +656,7 @@ button.tmreset:hover {
 .iconrow .ibtn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;min-height:52px}
 .ilbl{font-size:11px;line-height:1.15;font-weight:600;text-align:center;white-space:nowrap;pointer-events:none}
 .ibtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.lrs .lrt{font-weight:700;opacity:.8;margin-right:1px}
 .lrs{font-size:9.5px;font-weight:500;color:var(--mut);opacity:.85;margin-left:2px;white-space:nowrap;letter-spacing:.02em;font-variant-numeric:tabular-nums;vertical-align:middle}
 
 
@@ -885,6 +886,9 @@ body {
   line-height: 1.65;
 }
 .mcq-exp.hidden-exp { display: none; }
+.mcq-exp{white-space:pre-line}
+.mcq-edit{margin-top:4px}.mcq-edit textarea,.mcq-edit input,.mcq-edit select{margin-bottom:6px}
+#mxqt .mxo{font-size:13px;margin:2px 0;color:var(--mut)}#mxqt .mxo.ok{color:var(--ok);font-weight:700}
 .mcq-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
 #mcqBtn.on, #bookBtn.on { border-color: var(--acc); color: var(--acc); background: var(--acc-soft); }
 
@@ -1222,6 +1226,15 @@ h1 #appName{min-width:0}
 .amod .box p{margin:0 0 14px;line-height:1.6;font-weight:600}
 .amod .box .bar{display:flex;gap:8px}
 .amod .box .bar button{flex:1}
+.shmod{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:12px}
+.shmod .box{background:var(--card);color:var(--fg);border:1px solid var(--border);border-radius:18px;padding:14px;width:100%;max-width:520px;max-height:92vh;display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}
+.shmod .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;margin-bottom:10px}
+.shmod .pv{flex:1;min-height:120px;overflow:auto;border:1px solid var(--border);border-radius:12px;background:#fff;text-align:center}
+.shmod .pv img{width:100%;display:block}
+.shmod .pvm{padding:34px 12px;color:#64748b;font-size:14px;line-height:1.6}
+.shmod .bar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.shmod .bar button{flex:1;min-width:130px}
+.shmod .bar button:disabled{opacity:.5}
 </style></head><body>
 <header><div class="top"><h1><img class="applogo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAAAsTAAALEwEAmpwYAAAFDElEQVR4nO2dW2gcVRjH/1G8gJjERN9URCloIrlWipqL18QU1Icq+GSCkkBSKAjNDWFXqA99EN8EQ0SxT2oM9EVEQaG5kMuDWvtkaytN1myyNbHBrBvQ3U/OchKnJ7PJnN3Z3W+Z7wcfLIHvXL7f7OycIXMGEARBEARBEARBEARBEARBEASTOwC8BuDpLHJrAbwO4F7LvJsBvKxDfbbhPt1nDex5Rs9VzZkltwD4EQDpCFnkPgfgH523CeBBi9wvHH1+ZpH3kO6LdN/PWuS+4+jzBz13djzmGKSKKxa5nxi5Jz3mqaMz6chLWhyxJ40+1Ri88puRexgMecoYZCzLo5z0EeiFe4w80n+zPcpJj8ErMSNXzZ0dIoQZIoQZIoQZIoQZR41BXgNwl8c4a+Se9ph3yEXIIY+5p428sxbjvWbkqrkXnUcAvKvXHnGXwgQt4roWpwA8XEgR6pTwMYB/GRSBmIaqzUcA7s63jEf1gq/YE6YSicu6ZnnhAZcfMwkcGH/o2zS+ciuAC2ZnlZWVNDo6SjMzMxSJRGhjY4Oi0Sitr6+nP9tGNBrNKi8Wi6WjkH2qOe7kqrlPT0/TyMgIVVRUuEk57/f9rhNmJ+3t7ekiCDeytrZGbW1tblKO+yXjJgArzsYbGxspHo8bQxF22Nraovr6elPI77qWOfOks+GysjJaXFzc7VxwZ35+3u1b8rgfQt52Ntrc3JxhCIKJOpMYQkb9EPKBs9GBgYE9HQvu9Pf3m0JULXPmc2ejoVCI9iORSNDY2Bh1d3dTb28vTUxMUDKZpCASCoVMIaqWOfOts9FwOJxxACsrK1RTU7Pn3NnR0ZEWFTTC4bBZi2/8EHLeq5DOzs6MC6TBwUEKGuG9Qn7yQ8glL0KWl5f3XbFWVVVRKpWigAu56IeQJS9CZmdnD7yNsLm5SQEXsuSHkGUvQtTtA7VGySSjurpaviFI17IwQhRdXV0ZhQwPD1PQCBdbiLrKqq2t3SND/djLVRYKL0Sxvb1N4+Pj1NPTQ319fTQ5ORm4UxUrIcL/iBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiBBmiJCACFmyeWBH2PeBHV/+2fpXZ6PySFtOj7SpWubMDRsGNDU1WQwp2DQ0NJhCfvZDyPfORtUjBwsLC8WeK3vm5uZMGSq+80PIhNmwMq8ejhfcUbWpq6tzE6JqmTNjLg1Ta2srra6uZhhScIlGo9TS0uImQ8WHfggxt8LbjfLy8vSDOFNTU7ubzwQxIpFIugZDQ0PpmmSql+Xm0hl5YZ8OJGAVz/u1NdN1BpOhEo8/dS194RSDCVGJh9edVj1RrrcXKvakqEQjAuBO+EwzgL8ZTI5KLBIAjiBPHHW84kECB4aqVRfyjHr5ySyDyRLzmNF7GxcM9UabLwFsMZg8MYm/dE1eQhFRl3L3600enYO7rt+c4yXOGblnPOYdcynKMY+5Z4y8cxbjNZcBx3UNfLus9QPZjJ8ZIoQZIoQZR4xBXrXINc/nQx7z1GIr5chLWSzAho0+P7UY71UjN2/rjFy4Xe+YtjPI9yyv2FKOhZTN5eLXjj6/snxvYsIh8kWL3Pcdff4C4DYwpVpfcbwCoCyLDZvfyuLaXR0IbwJ4Q3+2XVOpPp+wzFM7VL+q56rmLAiCIAiCIAiCIAiCIAgIGv8BvLPU4f4mI74AAAAASUVORK5CYII=" alt="Turing IT Job Solution logo" width="34" height="34"><span id="appName">Turing IT Job Solution</span></h1><span id="role" class="pill"></span><button id="adminBtn" class="o"></button><button id="closeMenu" class="o" aria-label="মেনু বন্ধ করুন">✕</button></div>
 <div class="ctlrow">
@@ -1254,10 +1267,10 @@ h1 #appName{min-width:0}
 <div id="dtdBody" style="max-height:320px;overflow:auto;font-size:13px"></div>
 </section>
 <div id="admin" class="ad-box" hidden><h3>অ্যাডমিন প্যানেল</h3>
-<details><summary><b>নতুন প্রশ্ন ও উত্তর যোগ করুন</b></summary><div style="margin-top:8px">
+<details><summary><b>✍️ Written — নতুন প্রশ্ন ও উত্তর যোগ করুন</b></summary><div style="margin-top:8px">
 <select id="nsrc"><option value="py">Previous Year</option><option value="cm">Custom Made</option></select><select id="nch"></select><textarea id="nq" placeholder="প্রশ্ন"></textarea><textarea id="na" placeholder="উত্তর (HTML ব্যবহার করা যাবে)"></textarea>
 <div class="row"><select id="nd"><option value="0">সহজ</option><option value="1" selected>মাঝারি</option><option value="2">কঠিন</option></select><input id="nt" placeholder="কিওয়ার্ড ট্যাগ (কমা দিয়ে আলাদা করুন)"></div><button id="addBtn">যোগ করুন</button></div></details>
-<details id="udet" style="margin-top:8px"><summary><b>পুরাতন প্রশ্নের উত্তর আপডেট করুন</b></summary><div style="margin-top:8px">
+<details id="udet" style="margin-top:8px"><summary><b>✍️ Written — পুরাতন প্রশ্নের উত্তর আপডেট করুন</b></summary><div style="margin-top:8px">
 <select id="usrc"><option value="py">Previous Year</option><option value="cm">Custom Made</option></select><select id="uch"></select>
 <label style="display:flex;align-items:center;gap:8px;margin:2px 0 8px;font-size:14px"><input type="checkbox" id="uemp" style="width:auto;margin:0"> শুধু উত্তর নেই এমন প্রশ্ন দেখান</label>
 <select id="uq"></select><div class="meta" id="ucount"></div>
@@ -1265,7 +1278,7 @@ h1 #appName{min-width:0}
 <textarea id="ua" style="min-height:160px" placeholder="উত্তর (HTML ব্যবহার করা যাবে, যেমন &lt;b&gt;, &lt;code&gt;, টেবিল)"></textarea>
 <div class="bar" style="margin-top:2px"><button id="usave">সেভ করুন</button><button class="o" id="unext">সেভ করে পরের প্রশ্ন ▶</button></div>
 <div class="meta" id="umsg"></div></div></details>
-<details id="amdet" style="margin-top:8px"><summary><b>MCQ যোগ / আপডেট</b></summary><div style="margin-top:8px">
+<details id="amdet" style="margin-top:8px"><summary><b>📝 MCQ — নতুন MCQ যোগ / পুরাতন MCQ আপডেট</b></summary><div style="margin-top:8px">
 <select id="amType"><option value="py">Previous Year</option><option value="cm">Custom Made</option></select>
 <select id="amSel"></select><select id="amCh"></select>
 <textarea id="amQ" placeholder="প্রশ্ন"></textarea>
@@ -1273,6 +1286,14 @@ h1 #appName{min-width:0}
 <div class="row"><select id="amAns"><option value="0">সঠিক: A</option><option value="1">সঠিক: B</option><option value="2">সঠিক: C</option><option value="3">সঠিক: D</option></select><select id="amLv"><option value="0">সহজ</option><option value="1" selected>মাঝারি</option><option value="2">কঠিন</option></select></div>
 <textarea id="amExp" placeholder="ব্যাখ্যা (ঐচ্ছিক)"></textarea>
 <button id="amSave">সেভ করুন</button><div class="meta" id="amMsg"></div></div></details>
+<details id="mxdet" style="margin-top:8px"><summary><b>📝 MCQ — ব্যাখ্যা যোগ / আপডেট করুন</b></summary><div style="margin-top:8px">
+<select id="mxsrc"><option value="py">Previous Year</option><option value="cm">Custom Made</option></select><select id="mxch"></select>
+<label style="display:flex;align-items:center;gap:8px;margin:2px 0 8px;font-size:14px"><input type="checkbox" id="mxemp" style="width:auto;margin:0"> শুধু ব্যাখ্যা নেই এমন MCQ দেখান</label>
+<select id="mxq"></select><div class="meta" id="mxcount"></div>
+<div id="mxqt" style="margin:6px 0"></div>
+<textarea id="mxa" style="min-height:120px" placeholder="ব্যাখ্যা (সঠিক উত্তর কেন সঠিক তা লিখুন)"></textarea>
+<div class="bar" style="margin-top:2px"><button id="mxsave">সেভ করুন</button><button class="o" id="mxnext">সেভ করে পরের MCQ ▶</button></div>
+<div class="meta" id="mxmsg"></div></div></details>
 <div class="bar"><button class="o" id="exp">JSON এক্সপোর্ট</button><button class="o" id="imp">JSON ইমপোর্ট</button><button class="o" id="pw">পাসকোড বদলান</button><button class="o dg" id="rst">লোকাল পরিবর্তন মুছুন</button></div>
 <div id="pwb" class="row" hidden><input id="npw" type="password" autocomplete="off" placeholder="নতুন পাসকোড" style="margin:0"><button id="pws" style="flex:none">সেভ</button></div><div class="meta" id="pwm"></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
@@ -1386,7 +1407,7 @@ function init(){const o=chapters().map(([n,t])=>'<option value="'+n+'">'+n+'. '+
  $('ch').innerHTML='<option value="0">সব অধ্যায়</option>'+o;$('nch').innerHTML=o;$('uch').innerHTML='<option value="0">সব অধ্যায়</option>'+o;uInit();
  $('ch').onchange=()=>{limit=100;render()};['s','df','st'].forEach(i=>{$(i).oninput=()=>{limit=100;render()}});
  $('more').onclick=()=>{limit+=100;render()};
- $('adminBtn').onclick=()=>{if(admin){admin=false;edit=null;blurK();render()}else{const g=$('lg');g.hidden=!g.hidden;$('lgm').textContent='';if(g.hidden)blurK();else $('lgp').focus()}};
+ $('adminBtn').onclick=()=>{if(admin){admin=false;edit=null;mcqEdit=null;blurK();render();if(mcqMode)renderMcq()}else{const g=$('lg');g.hidden=!g.hidden;$('lgm').textContent='';if(g.hidden)blurK();else $('lgp').focus()}};
  $('lgb').onclick=doLogin;$('lgp').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();doLogin()}};
  $('addBtn').onclick=addQ;$('exp').onclick=expJ;$('imp').onclick=()=>$('file').click();$('file').onchange=impJ;
  $('pw').onclick=()=>{const b=$('pwb');b.hidden=!b.hidden;$('pwm').textContent='';if(b.hidden)blurK();else $('npw').focus()};
@@ -1408,7 +1429,7 @@ function uSave(next){const sel=$('uq'),x=DB.find(i=>i.id===sel.value);if(!x)retu
 function uInit(){$('uch').onchange=uList;$('uemp').onchange=uList;$('uq').onchange=uLoad;
  $('usave').onclick=()=>uSave(false);$('unext').onclick=()=>uSave(true);$('udet').ontoggle=()=>{if($('udet').open)uList()}}
 function blurK(){const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur()}
-function doLogin(){const i=$('lgp');if(H(i.value)===CFG.adminHash){admin=true;i.value='';blurK();$('lg').hidden=true;$('lgm').textContent='';render()}else{$('lgm').textContent=(I18N[LANG]||I18N.bn).wrongPass;i.select()}}
+function doLogin(){const i=$('lgp');if(H(i.value)===CFG.adminHash){admin=true;i.value='';blurK();$('lg').hidden=true;$('lgm').textContent='';render();if(mcqMode)renderMcq()}else{$('lgm').textContent=(I18N[LANG]||I18N.bn).wrongPass;i.select()}}
 function savePw(){const i=$('npw'),p=i.value;if(!p){$('pwm').textContent='নতুন পাসকোড লিখুন';return}CFG.adminHash=H(p);saveDB();i.value='';blurK();$('pwb').hidden=true;$('pwm').textContent='পাসকোড বদলানো হয়েছে ✓'}
 function tags(v){return v.split(',').map(t=>t.trim().toLowerCase()).filter(Boolean)}
 function addQ(){const q=$('nq').value.trim();if(!q){alert('প্রশ্ন লিখুন');return}const ch=+$('nch').value;
@@ -1430,12 +1451,13 @@ function card(x){const v=isRev(x.id),r=!!S.read[x.id],f=Math.min(3,+S.star[x.id]
  let h='<div class="q'+(r?' rd':'')+(v?' rvq':'')+tClass+'"><button type="button" class="sqs'+(f?' on':'')+'" title="চাপলে ১→২→৩ স্টার, আবার চাপলে বন্ধ" data-act="star" data-id="'+id+'" aria-label="star">'+qStarSvg()+(f?'<i class="lvl">'+f+'</i>':'')+'</button><span class="n">QUESTION '+k+'</span><div class="qmeta"><span class="cm">'+(LANG==='en'?'Chapter ':'অধ্যায় ')+x.ch+'</span><span class="lv">'+LV()[x.d]+'</span>';
  if(tSpent){ h+='<span class="tm'+(isMax?' max':'')+'" title="'+(isMax?'সর্বোচ্চ ১০ মিনিট — টাইমার বন্ধ':'আপনি এই প্রশ্নে মোট '+fmtTime(tSpent)+' সময় দিয়েছেন')+'">⏱ '+(isMax?'১০মি (ম্যাক্স)':fmtTime(tSpent))+'</span>';
  h+='<button class="tmreset" data-act="resettimer" data-id="'+id+'" title="এই প্রশ্নের সময় রিসেট করুন">↺</button>';
-  const lr=lastReadOf(x.id); if(lr){ h+='<span class="lrs" title="'+(LANG==='en'?'Last read':'সর্বশেষ পড়া হয়েছে')+'">'+fmtStamp(lr)+'</span>'; } }
+  const lr=lastReadOf(x.id); if(lr){ h+='<span class="lrs" title="'+(LANG==='en'?'Last read':'সর্বশেষ পড়া হয়েছে')+'"><span class="lrt">Last Read:</span> '+fmtStamp(lr)+'</span>'; } }
  h+='</div>';
  h+='<div class="qt">'+esc(x.q)+'</div>';
  h+='<div class="chips">'+x.tags.map(t=>'<button class="tag" data-act="tag" data-id="'+esc(t)+'">#'+esc(t)+'</button>').join('')+'</div>';
  h+=x.a?'<button data-act="show" data-id="'+id+'">'+(I18N[LANG]||I18N.bn).showA+'</button><div class="a"'+(openAnswers.has(x.id)?'':' hidden')+'>'+clean(x.a)+'</div>':'<div class="a pend">উত্তর এখনো লেখা হয়নি।</div>';
  h+='<div class="bar"><button class="'+(r?'on':'o')+'" data-act="read" data-id="'+id+'">'+(r?(I18N[LANG]||I18N.bn).markedRead:(I18N[LANG]||I18N.bn).markRead)+'</button><button class="rv '+(v?'on':'o')+'" data-act="rev" data-id="'+id+'">'+(v?(I18N[LANG]||I18N.bn).markedRev:(I18N[LANG]||I18N.bn).markRev)+'</button>';
+ if(x.a)h+='<button class="o" data-act="share" data-id="'+id+'">'+(LANG==='en'?'📤 Share':'📤 শেয়ার')+'</button>';
  if(admin)h+='<button class="o" data-act="edit" data-id="'+id+'">✎ সম্পাদনা</button><button class="o dg" data-act="del" data-id="'+id+'">মুছুন</button>';
  return h+'</div></div>'}
 
@@ -1511,6 +1533,7 @@ function render(){const t=(typeof I18N!=='undefined'&&I18N[LANG])||{roleA:'অ�
  }catch(e){$('info').textContent=out.length+' found'}
 }
 function onAct(e){const b=e.target.closest('button[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,y=window.scrollY;
+ if(a==='share'){shareOpen('w',id);return}
  if(a==='show'){const d=b.nextElementSibling;const opening=d.hidden;d.hidden=!d.hidden;if(opening){openAnswers.add(id);startTimer(id)}else{stopTimer(id);openAnswers.delete(id)}return}
  if(a==='filterslow'){stopAllTimers();openAnswers.clear();$('st').value='slow';$('s').value='';limit=100;document.body.classList.remove('menu');render();window.scrollTo(0,0);return}
  if(a==='resettimer'){
@@ -1627,6 +1650,8 @@ function mcqFiltered(){
   return MCQ_DB.filter(x=>inMPart(x)&&(!ch||x.ch===ch)&&(df<0||x.d===df)&&mcqStOk(x));
 }
 
+let mcqEdit=null;
+function mcqAdminBtn(id){return '<button type="button" class="o" data-act="mcqshare" data-id="'+esc(id)+'">'+(LANG==='en'?'📤 Share':'📤 শেয়ার')+'</button>'+(admin?'<button type="button" class="o" data-act="mcqedit" data-id="'+esc(id)+'">✎ সম্পাদনা / ব্যাখ্যা</button>':'')}
 function renderMcq(){
   const items=mcqFiltered();
   const box=$('mcqList'), info=$('mcqInfo'), more=$('mcqMore');
@@ -1636,6 +1661,16 @@ function renderMcq(){
   if(LANG==='en'){LV[0]='Easy';LV[1]='Medium';LV[2]='Hard';}
   refreshMcqInfo();
   box.innerHTML=slice.map((x,idx)=>{
+    if(admin&&mcqEdit===x.id){
+      const lvOpts=LV.map((l,i)=>'<option value="'+i+'"'+(x.d===i?' selected':'')+'>'+l+'</option>').join('');
+      const ansOpts=['A','B','C','D'].map((l,i)=>'<option value="'+i+'"'+(x.ans===i?' selected':'')+'>সঠিক: '+l+'</option>').join('');
+      return '<div class="mcq-card mcq-edit" data-mid="'+esc(x.id)+'"><div class="mcq-qn">QUESTION '+(idx+1)+' (সম্পাদনা)</div>'+
+        '<textarea id="meq">'+esc(x.q)+'</textarea>'+
+        ['A','B','C','D'].map((l,i)=>'<input id="meo'+i+'" value="'+esc(x.opts[i]||'')+'" placeholder="অপশন '+l+'">').join('')+
+        '<div class="row"><select id="mea">'+ansOpts+'</select><select id="med">'+lvOpts+'</select></div>'+
+        '<textarea id="mee" style="min-height:110px" placeholder="ব্যাখ্যা">'+esc(x.exp||'')+'</textarea>'+
+        '<div class="mcq-actions"><button type="button" data-act="mcqsave" data-id="'+esc(x.id)+'">সেভ</button><button type="button" class="o" data-act="mcqcancel" data-id="'+esc(x.id)+'">বাতিল</button></div></div>';
+    }
     const revealed=!!mcqRevealed[x.id];
     const letters='ABCD';
     let opts=x.opts.map((t,i)=>{
@@ -1655,11 +1690,12 @@ function renderMcq(){
       '<div class="mcq-meta">'+(LANG==='en'?'Chapter ':'অধ্যায় ')+x.ch+' · '+LV[x.d]+'</div>'+
       '<div class="mcq-q">'+esc(x.q)+'</div>'+
       '<div class="mcq-opts">'+opts+'</div>'+
-      '<div class="'+expCls+'" id="exp-'+esc(x.id)+'"><b>'+(LANG==='en'?'Answer: ':'উত্তর: ')+ansLetter+'</b><br>'+esc(x.exp)+'</div>'+
+      '<div class="'+expCls+'" id="exp-'+esc(x.id)+'"><b>'+(LANG==='en'?'Answer: ':'উত্তর: ')+ansLetter+'</b><br>'+(x.exp?esc(x.exp):'<i>'+(LANG==='en'?'No explanation added yet.':'ব্যাখ্যা এখনো যোগ করা হয়নি।')+'</i>')+'</div>'+
       '<div class="mcq-actions">'+
         (revealed
           ?'<button type="button" class="o" data-act="mcqhide" data-id="'+esc(x.id)+'">'+(LANG==='en'?'Hide answer':'উত্তর লুকাও')+'</button>'
           :'<button type="button" data-act="mcqshow" data-id="'+esc(x.id)+'">'+(LANG==='en'?'Show answer & explanation':'উত্তর ও ব্যাখ্যা দেখুন')+'</button>')+
+        mcqAdminBtn(x.id)+
       '</div></div>';
   }).join('');
   if(more) more.hidden=items.length<=mcqLimit;
@@ -1753,7 +1789,7 @@ function mcqShow(id, pick){
   const exp=card.querySelector('.mcq-exp');
   if(exp){ exp.classList.remove('hidden-exp'); exp.classList.add('pop'); }
   const act=card.querySelector('.mcq-actions');
-  if(act) act.innerHTML='<button type="button" class="o" data-act="mcqhide" data-id="'+esc(id)+'">'+(LANG==='en'?'Hide answer':'উত্তর লুকাও')+'</button>';
+  if(act) act.innerHTML='<button type="button" class="o" data-act="mcqhide" data-id="'+esc(id)+'">'+(LANG==='en'?'Hide answer':'উত্তর লুকাও')+'</button>'+mcqAdminBtn(id);
   updateMcqProgress();
   refreshMcqInfo();
 }
@@ -1970,18 +2006,19 @@ const HELP = {
 <li><b>✍️ Written</b> — Previous Year ও Custom Made (লিখিত প্রশ্ন–উত্তর)</li>
 <li><b>📝 MCQ</b> — Previous Year ও Custom Made</li>
 <li>মোড ও পার্ট বদল (স্লাইডার, সোয়াইপ, Previous Year / Custom Made ট্যাব)</li>
-<li>সাইডবার মেনু</li>
+<li>সাইডবার মেনু ও লেবেলসহ তিন আইকন বাটন (<b>রিসেট</b>, <b>সময় মুছুন</b>, <b>গাইড</b>)</li>
 <li>সার্চ ও #ট্যাগ</li>
 <li>অধ্যায় / লেভেল / স্ট্যাটাস ফিল্টার (প্রতিটি পার্টে আলাদা)</li>
 <li>স্টার (১–৩), পড়া চিহ্ন ও রিভিশন</li>
-<li>পড়ার সময় ও ধীর প্রশ্ন</li>
+<li>পড়ার সময়, <b>Last Read</b> টাইম স্ট্যাম্প ও ধীর প্রশ্ন</li>
+<li><b>📤 শেয়ার</b> — প্রতিটি প্রশ্নের উত্তর ছবি (PNG) বা PDF আকারে শেয়ার/সেভ</li>
 <li>দুর্বল টপিক সাজেশন</li>
 <li>মোট ও অধ্যায়ভিত্তিক অগ্রগতি বার</li>
 <li><b>🕰 Reminisce</b> — ডেইলি প্রগ্রেস (অধ্যায় অনুযায়ী) ও আজকের লগ</li>
 <li><b>📅 Day to day progress</b> — গত ৭ দিনের কোন দিন কোন প্রশ্ন পড়েছেন</li>
 <li>লগ/সময় মুছতে অ্যাপের ভেতরের কনফার্ম উইন্ডো</li>
 <li><b>🎨 থিম</b> (১১টি), <b>🌐 ভাষা</b>, <b>🔤 ফন্ট</b> (১০টি), <b>🔢 সাইজ</b> (১–৫) — এক লাইনে আইকন দিয়ে</li>
-<li>অ্যাডমিন: নতুন প্রশ্ন যোগ, পুরাতন প্রশ্ন আপডেট, MCQ যোগ/আপডেট, JSON এক্সপোর্ট/ইমপোর্ট, পাসকোড</li>
+<li>অ্যাডমিন: Written ও MCQ — দুটোতেই নতুন যোগ ও পুরাতন আপডেট, MCQ-তে ব্যাখ্যা যোগ/আপডেট ও কার্ডেই ✎ সম্পাদনা, JSON এক্সপোর্ট/ইমপোর্ট, পাসকোড</li>
 <li>ডেটা কোথায় থাকে</li>
 </ol>
 <p>নিচে একটি একটি করে বিস্তারিত দেওয়া হলো।</p>
@@ -2002,14 +2039,31 @@ const HELP = {
 <ul>
 <li>খুলতে <b>☰</b> বোতাম চাপুন, বা স্ক্রিনের বাঁ প্রান্ত থেকে ডানে সোয়াইপ করুন।</li>
 <li>বন্ধ করতে বাইরে ট্যাপ, <b>✕</b>, বামে সোয়াইপ বা কীবোর্ডে <b>Esc</b>। সার্চ বক্সে <b>Enter</b> দিলেও মেনু বন্ধ হয়ে ফল দেখায়।</li>
-<li>সাইডবারে আছে: থিম/ভাষা/ফন্ট/সাইজ, অ্যাডমিন লগইন, সার্চ, দুর্বল টপিক, ফিল্টার রিসেট, সময় মুছুন, গাইড, Reminisce লগ।</li>
+<li>সাইডবারে আছে: থিম/ভাষা/ফন্ট/সাইজ, অ্যাডমিন লগইন, সার্চ, দুর্বল টপিক, তিন আইকন বাটন, Reminisce লগ।</li>
+<li><b>তিন আইকন বাটন</b> (সার্চ বক্সের নিচে এক লাইনে) — প্রতিটি আইকনের নিচে ছোট লেখা আছে, যাতে আইকন না চিনলেও কাজ বোঝা যায়:
+<ul>
+<li><b>রিসেট</b> (ফিল্টার আইকন) — বর্তমান পার্টের সব ফিল্টার ফাঁকা করে।</li>
+<li><b>সময় মুছুন</b> (ঘড়ি আইকন) — সব প্রশ্নের জমা পড়ার সময় একসাথে মুছে (নিশ্চিত করতে বলবে)।</li>
+<li><b>গাইড</b> (প্রশ্নচিহ্ন আইকন) — এই অ্যাপ গাইড খোলে।</li>
+</ul></li>
+<li>ভাষা English করলে লেবেলগুলো হয় <b>Reset</b>, <b>Clear time</b>, <b>Guide</b>। বোতামে চেপে ধরলে/হোভারে পুরো নামও দেখায়।</li>
 </ul>
 <h3>প্রশ্ন পড়া ও উত্তর (Written)</h3>
 <ul>
 <li><b>উত্তর দেখান / লুকান</b> — উত্তর খুললে সেই প্রশ্নের পড়ার টাইমার চালু হয়, লুকালে থামে। যে প্রশ্নের উত্তর এখনো লেখা হয়নি সেখানে “উত্তর এখনো লেখা হয়নি” দেখায়।</li>
 <li>একাধিক প্রশ্নের উত্তর একসাথে খোলা রাখা যায়। কোনো প্রশ্ন <b>পড়া/রিভিশন/স্টার</b> মার্ক করলে শুধু সেই প্রশ্নের উত্তর বন্ধ হয় ও টাইমার থামে।</li>
-<li>প্রতিটি কার্ডে দেখায়: প্রশ্ন নম্বর, অধ্যায়, লেভেল (সহজ/মাঝারি/কঠিন), ট্যাগ চিপ ও পড়ার সময়।</li>
+<li>প্রতিটি কার্ডে দেখায়: প্রশ্ন নম্বর, অধ্যায়, লেভেল (সহজ/মাঝারি/কঠিন), ট্যাগ চিপ, পড়ার সময় ও (আগে পড়া থাকলে) <b>Last Read:</b> লেখাসহ শেষ পড়ার সময়।</li>
 <li>ট্যাব বদলালে, অ্যাপ থেকে বেরোলে বা পেজ বন্ধ করলে সব চালু টাইমার নিজে থেকে থেমে যায়।</li>
+</ul>
+<h3>📤 উত্তর শেয়ার (ছবি / PDF)</h3>
+<ul>
+<li>যে Written প্রশ্নের উত্তর লেখা আছে তার কার্ডের নিচে <b>📤 শেয়ার</b> বোতাম আসে। MCQ কার্ডেও একই বোতাম আছে।</li>
+<li>বোতাম চাপলে একটি উইন্ডো খোলে, যেখানে তৈরি হওয়া ছবির প্রিভিউ দেখা যায়। নিচে দুটি বোতাম: <b>ছবি</b> ও <b>PDF</b>।</li>
+<li>ছবি ও PDF-এর একেবারে উপরে সবসময় <b>Turing IT Job Solution</b> শিরোনাম থাকে। তার নিচে থাকে <b>অধ্যায়ের নাম</b>, <b>প্রশ্নের টাইটেল</b> ও <b>উত্তর</b>, আর সবার নিচে <b>শেয়ারের সময়</b> (তারিখ ও সময়)।</li>
+<li>MCQ-তে উত্তরের জায়গায় চারটি অপশন (সঠিকটি সবুজ চিহ্নসহ), সঠিক উত্তরের অক্ষর ও ব্যাখ্যা থাকে।</li>
+<li>ফোনে শেয়ারের সুবিধা থাকলে বোতামে <b>📤 ছবি শেয়ার / 📤 PDF শেয়ার</b> লেখা থাকে এবং চাপলে WhatsApp, Messenger ইত্যাদির শেয়ার মেনু খোলে। না থাকলে (যেমন কম্পিউটারে) বোতামে <b>⬇ ছবি সেভ / ⬇ PDF সেভ</b> লেখা থাকে এবং ফাইল ডাউনলোড হয়।</li>
+<li>PDF একটি দীর্ঘ পাতায় ছবি আকারে তৈরি হয়, তাই PDF-এর লেখা সিলেক্ট বা কপি করা যায় না।</li>
+<li>অফলাইনেও কাজ করে; ইন্টারনেট লাগে না। ফন্ট আপনার ডিভাইসের সিস্টেম ফন্ট থেকে আসে।</li>
 </ul>
 <h3>স্টার, পড়া ও রিভিশন</h3>
 <ul>
@@ -2022,7 +2076,8 @@ const HELP = {
 <li>প্রতি প্রশ্নে সময় দেখায় (যেমন ⏱ ২মি ১০সে)। সব প্রশ্নের গড় সময়ের চেয়ে <b>৬০% বেশি</b> লাগলে <b>দুর্বল</b>; গড়ের ৭০%-এর কম হলে <b>দ্রুত</b> ধরা হয়, কার্ডের রঙে তা বোঝা যায়।</li>
 <li>সর্বোচ্চ <b>১০ মিনিট</b> — তার পর টাইমার থেমে যায়, প্রশ্ন লাল মার্ক হয় ও “১০মি (ম্যাক্স)” দেখায়।</li>
 <li>প্রশ্নের পাশে <b>↺</b> দিয়ে শুধু সেই প্রশ্নের সময় মুছে ফেলা যায়।</li>
-<li>সাইডবারে <b>🗑 সব পড়ার সময় মুছুন</b> — সব প্রশ্নের সময় একসাথে ডিলিট (নিশ্চিত করতে বলবে)।</li>
+<li><b>Last Read:</b> — প্রশ্নের মেটা লাইনে ছোট করে <b>Last Read:</b> লেখার ডানে সেই প্রশ্ন সর্বশেষ কখন পড়েছেন তার তারিখ-সময় দেখায়। যে প্রশ্ন এখনো পড়া হয়নি সেখানে এটি আসে না।</li>
+<li>সাইডবারের <b>সময় মুছুন</b> (ঘড়ি আইকন) বাটনে সব প্রশ্নের সময় একসাথে ডিলিট হয় (নিশ্চিত করতে বলবে)।</li>
 </ul>
 <h3>দুর্বল টপিক সাজেশন</h3>
 <ul>
@@ -2036,7 +2091,7 @@ const HELP = {
 <li>MCQ-তেও তিনটি: <b>অধ্যায়</b>, <b>লেভেল</b>, <b>স্ট্যাটাস</b> (সম্পন্ন / বাকি / স্টার)।</li>
 <li>Previous Year-এ যা বেছেছেন Custom Made-এ তা মেশে না; ট্যাব বদলালে ঐ ট্যাবের নিজের পছন্দ ফিরে আসে।</li>
 <li>সাইডবারের সার্চ বক্সে কিওয়ার্ড লিখলে প্রশ্ন, ট্যাগ ও উত্তরে খোঁজে। শুধু ট্যাগ খুঁজতে <b>#ট্যাগ</b> লিখুন। কার্ডের ট্যাগে ট্যাপ করলেও ফিল্টার হয়।</li>
-<li><b>↺ সব ফিল্টার রিসেট করুন</b> বর্তমান পার্টের ফিল্টার ফাঁকা করে।</li>
+<li>সাইডবারের <b>রিসেট</b> (ফিল্টার আইকন) বাটন বর্তমান পার্টের সব ফিল্টার ফাঁকা করে।</li>
 </ul>
 <h3>অগ্রগতি বার</h3>
 <ul>
@@ -2066,6 +2121,8 @@ const HELP = {
 <li>অপশনে ট্যাপ করে উত্তর দিন; ঠিক/ভুল দেখায়। <b>উত্তর ও ব্যাখ্যা দেখুন</b> / <b>উত্তর লুকাও</b> বোতামে ব্যাখ্যা খোলে/বন্ধ হয়। প্রশ্নে স্টারও দেওয়া যায়।</li>
 <li>ফিল্টার: অধ্যায়, লেভেল, স্ট্যাটাস। নিচে <b>আরও MCQ</b> চেপে আরও দেখুন।</li>
 <li>ওপরে MCQ-এর নিজস্ব অগ্রগতি বার ও সঠিকতার হার।</li>
+<li>কোনো MCQ-তে ব্যাখ্যা না থাকলে উত্তর খুললে “ব্যাখ্যা এখনো যোগ করা হয়নি” দেখায়। ব্যাখ্যায় নতুন লাইন দিলে তা লাইন ভেঙেই দেখায়।</li>
+<li>অ্যাডমিন লগইন থাকলে প্রতিটি MCQ কার্ডে <b>✎ সম্পাদনা / ব্যাখ্যা</b> বোতাম আসে।</li>
 </ul>
 <h3>🎨 থিম, 🌐 ভাষা, 🔤 ফন্ট, 🔢 সাইজ</h3>
 <ul>
@@ -2078,11 +2135,12 @@ const HELP = {
 </ul>
 <h3>অ্যাডমিন সুবিধা</h3>
 <ul>
-<li>সাইডবারের <b>অ্যাডমিন লগইন</b>-এ পাসকোড দিন; <b>লগআউট</b> দিয়ে বেরোন।</li>
+<li>সাইডবারের <b>অ্যাডমিন লগইন</b>-এ পাসকোড দিন; <b>লগআউট</b> দিয়ে বেরোন। অ্যাডমিন প্যানেলে <b>✍️ Written</b> ও <b>📝 MCQ</b> — দুই ধরনের জন্যই নতুন যোগ ও পুরাতন আপডেটের অপশন আছে।</li>
 <li><b>নতুন প্রশ্ন ও উত্তর যোগ</b> — প্রথম ড্রপডাউনে <b>Previous Year / Custom Made</b> বেছে নিন, তারপর অধ্যায়, প্রশ্ন, উত্তর (HTML চলবে), লেভেল ও ট্যাগ। যোগ করার পর ঐ পার্ট খুলে যায়।</li>
 <li><b>পুরাতন প্রশ্নের উত্তর আপডেট</b> — <b>Previous Year / Custom Made</b> বেছে, অধ্যায় ও প্রশ্ন বেছে উত্তর লিখুন; <b>সেভ করুন</b> বা <b>সেভ করে পরের প্রশ্ন ▶</b>। “শুধু উত্তর নেই এমন প্রশ্ন” ফিল্টারও আছে।</li>
-<li><b>MCQ যোগ / আপডেট</b> — পার্ট বেছে “➕ নতুন MCQ” বা আগের কোনো MCQ বাছুন; অধ্যায়, প্রশ্ন, চার অপশন, সঠিক উত্তর, লেভেল ও ব্যাখ্যা দিয়ে সেভ করুন।</li>
-<li>প্রতিটি Written কার্ডে <b>✎ সম্পাদনা</b> ও <b>মুছুন</b> বোতাম আসে।</li>
+<li><b>📝 MCQ — নতুন MCQ যোগ / পুরাতন MCQ আপডেট</b> — পার্ট বেছে “➕ নতুন MCQ যোগ করুন” বা আগের কোনো MCQ বাছুন; অধ্যায়, প্রশ্ন, চার অপশন, সঠিক উত্তর, লেভেল ও ব্যাখ্যা দিয়ে সেভ করুন।</li>
+<li>প্রতিটি Written কার্ডে <b>✎ সম্পাদনা</b> ও <b>মুছুন</b> বোতাম আসে। MCQ কার্ডে আসে <b>✎ সম্পাদনা / ব্যাখ্যা</b> — এতে প্রশ্ন, চার অপশন, সঠিক উত্তর, লেভেল ও ব্যাখ্যা কার্ডেই বদলানো যায়।</li>
+<li><b>📝 MCQ — ব্যাখ্যা যোগ / আপডেট</b> — পার্ট ও অধ্যায় বেছে, সঠিক উত্তরসহ প্রশ্ন দেখে ব্যাখ্যা লিখুন; “শুধু ব্যাখ্যা নেই এমন MCQ” ফিল্টার দিতে পারেন; <b>সেভ করুন</b> বা <b>সেভ করে পরের MCQ ▶</b> চাপুন (✓ = ব্যাখ্যা আছে, ○ = নেই)। অ্যাডমিন হিসেবে MCQ কার্ডের <b>✎ সম্পাদনা / ব্যাখ্যা</b> বাটন দিয়েও সরাসরি প্রশ্ন, অপশন ও ব্যাখ্যা বদলানো যায়।</li>
 <li><b>JSON এক্সপোর্ট / ইমপোর্ট</b> (প্রশ্ন ও MCQ সহ), <b>পাসকোড বদলান</b>, <b>লোকাল পরিবর্তন মুছুন</b>।</li>
 <li>অ্যাডমিন পরিবর্তন শুধু এই ডিভাইস/ব্রাউজারে সেভ হয়। সবার জন্য প্রকাশ করতে এক্সপোর্ট করা questions.json দিয়ে সার্ভারের ফাইল বদলান।</li>
 </ul>
@@ -2106,18 +2164,19 @@ const HELP = {
 <li><b>✍️ Written</b> — Previous Year &amp; Custom Made</li>
 <li><b>📝 MCQ</b> — Previous Year &amp; Custom Made</li>
 <li>Mode &amp; part switching (slider, swipe, Previous Year / Custom Made tabs)</li>
-<li>Sidebar menu</li>
+<li>Sidebar menu &amp; the three labelled icon buttons (<b>Reset</b>, <b>Clear time</b>, <b>Guide</b>)</li>
 <li>Search &amp; #tags</li>
 <li>Chapter / level / status filters (separate for each part)</li>
 <li>Stars (1–3), read mark &amp; revision</li>
-<li>Reading time &amp; slow questions</li>
+<li>Reading time, the <b>Last Read</b> timestamp &amp; slow questions</li>
+<li><b>📤 Share</b> — share or save any answer as an image (PNG) or PDF</li>
 <li>Weak topic suggestions</li>
 <li>Overall &amp; per-chapter progress bars</li>
 <li><b>🕰 Reminisce</b> — daily progress (by chapter) &amp; today’s log</li>
 <li><b>📅 Day to day progress</b> — what you read on each of the last 7 days</li>
 <li>In-app confirm window for removing logs/times</li>
 <li><b>🎨 Theme</b> (11), <b>🌐 Language</b>, <b>🔤 Font</b> (10), <b>🔢 Size</b> (1–5) — one icon row</li>
-<li>Admin: add questions, update old ones, add/update MCQs, JSON export/import, passcode</li>
+<li>Admin: Written and MCQ both — add new &amp; update old, MCQ explanation add/update and in-card ✎ edit, JSON export/import, passcode</li>
 <li>Where data is stored</li>
 </ol>
 <p>Each one is explained in detail below.</p>
@@ -2138,14 +2197,31 @@ const HELP = {
 <ul>
 <li>Open with the <b>☰</b> button or by swiping right from the left screen edge.</li>
 <li>Close by tapping outside, <b>✕</b>, swiping left or pressing <b>Esc</b>. Pressing <b>Enter</b> in the search box also closes it and shows results.</li>
-<li>It holds: theme/language/font/size, admin login, search, weak topics, reset filters, clear times, this guide and the Reminisce log.</li>
+<li>It holds: theme/language/font/size, admin login, search, weak topics, three icon buttons and the Reminisce log.</li>
+<li><b>Three icon buttons</b> (one row below the search box) — each icon has a small text label so the purpose is clear even if you do not recognise the icon:
+<ul>
+<li><b>Reset</b> (filter icon) — clears all filters of the current part.</li>
+<li><b>Clear time</b> (clock icon) — removes every stored reading time at once (asks to confirm).</li>
+<li><b>Guide</b> (question-mark icon) — opens this app guide.</li>
+</ul></li>
+<li>In বাংলা the labels read <b>রিসেট</b>, <b>সময় মুছুন</b>, <b>গাইড</b>. The full name also shows on hover/long-press.</li>
 </ul>
 <h3>Reading questions (Written)</h3>
 <ul>
 <li><b>Show / hide answer</b> starts the reading timer for that question; hiding stops it. Questions without an answer yet show a “not written yet” note.</li>
 <li>You can keep several answers open. Marking one as <b>Read / Revision / Star</b> closes only that one and stops its timer.</li>
-<li>Each card shows question number, chapter, level (Easy/Medium/Hard), tag chips and reading time.</li>
+<li>Each card shows question number, chapter, level (Easy/Medium/Hard), tag chips, reading time and (if read before) the last read time with a <b>Last Read:</b> label.</li>
 <li>All running timers stop automatically when you switch tabs, leave the app or close the page.</li>
+</ul>
+<h3>📤 Share an answer (image / PDF)</h3>
+<ul>
+<li>Every Written question that has an answer gets a <b>📤 Share</b> button under its card. MCQ cards have the same button.</li>
+<li>It opens a window with a preview of the generated image and two buttons: <b>image</b> and <b>PDF</b>.</li>
+<li>The image and PDF always carry the heading <b>Turing IT Job Solution</b> at the very top, then the <b>chapter name</b>, the <b>question title</b> and the <b>answer</b>, and at the bottom the <b>time of sharing</b> (date and time).</li>
+<li>For an MCQ the answer area shows the four options (the correct one marked green with a tick), the correct letter and the explanation.</li>
+<li>Where the device supports sharing, the buttons read <b>📤 Share image / 📤 Share PDF</b> and open the share sheet (WhatsApp, Messenger, etc.). Otherwise (e.g. on a computer) they read <b>⬇ Save image / ⬇ Save PDF</b> and download the file.</li>
+<li>The PDF is one long page holding the picture, so its text cannot be selected or copied.</li>
+<li>Works offline; no internet needed. Fonts come from your device’s system fonts.</li>
 </ul>
 <h3>Star, Read &amp; Revision</h3>
 <ul>
@@ -2158,7 +2234,8 @@ const HELP = {
 <li>Time is shown per question (e.g. ⏱ 2m 10s). <b>60% above the average</b> counts as weak; under 70% of the average counts as fast. The card colour reflects this.</li>
 <li>Cap is <b>10 minutes</b> — the timer freezes, the card turns red and shows “10m (max)”.</li>
 <li>Use <b>↺</b> on a card to clear just that question’s time.</li>
-<li><b>🗑 Clear all reading times</b> in the sidebar removes every stored time (asks to confirm).</li>
+<li><b>Last Read:</b> — in the card’s meta line, the small <b>Last Read:</b> label sits left of the date and time you last read that question. It does not appear for questions not read yet.</li>
+<li>The sidebar <b>Clear time</b> (clock icon) button removes every stored time (asks to confirm).</li>
 </ul>
 <h3>Weak topic suggestions</h3>
 <ul>
@@ -2172,7 +2249,7 @@ const HELP = {
 <li>MCQ has three too: <b>Chapter</b>, <b>Level</b>, <b>Status</b> (done / pending / starred).</li>
 <li>What you pick in Previous Year never mixes with Custom Made; switching tabs restores that tab’s own choices.</li>
 <li>The sidebar search looks through questions, tags and answers. Type <b>#tag</b> to search tags only; tapping a tag on a card also filters.</li>
-<li><b>↺ Reset all filters</b> clears the current part’s filters.</li>
+<li>The sidebar <b>Reset</b> (filter icon) button clears all filters of the current part.</li>
 </ul>
 <h3>Progress bars</h3>
 <ul>
@@ -2202,6 +2279,8 @@ const HELP = {
 <li>Tap an option to answer; right/wrong is shown. <b>Show answer &amp; explanation</b> / <b>Hide answer</b> toggles the explanation. You can star questions too.</li>
 <li>Filters: chapter, level, status. Tap <b>More MCQ</b> to load more.</li>
 <li>MCQ has its own progress bar and accuracy rate on top.</li>
+<li>If an MCQ has no explanation yet, opening the answer shows “No explanation added yet.” Line breaks in an explanation are kept.</li>
+<li>When logged in as admin, every MCQ card gets an <b>✎ Edit / explanation</b> button.</li>
 </ul>
 <h3>🎨 Theme, 🌐 Language, 🔤 Font, 🔢 Size</h3>
 <ul>
@@ -2214,11 +2293,12 @@ const HELP = {
 </ul>
 <h3>Admin features</h3>
 <ul>
-<li>Use <b>Admin login</b> in the sidebar; <b>Logout</b> to leave.</li>
+<li>Use <b>Admin login</b> in the sidebar; <b>Logout</b> to leave. The admin panel offers add-new and update-old options for both <b>✍️ Written</b> and <b>📝 MCQ</b>.</li>
 <li><b>Add new question &amp; answer</b> — pick <b>Previous Year / Custom Made</b> first, then chapter, question, answer (HTML allowed), level and tags. The part opens after adding.</li>
 <li><b>Update old answers</b> — pick <b>Previous Year / Custom Made</b>, then chapter and question, write the answer; <b>Save</b> or <b>Save &amp; next ▶</b>. A “only unanswered” filter exists.</li>
-<li><b>MCQ add / update</b> — pick the part, then “➕ New MCQ” or an existing one; fill chapter, question, four options, correct answer, level, explanation and save.</li>
-<li>Each Written card gets <b>✎ Edit</b> and <b>Delete</b>.</li>
+<li><b>📝 MCQ — add new / update old</b> — pick the part, then “➕ Add new MCQ” or an existing one; fill chapter, question, four options, correct answer, level, explanation and save.</li>
+<li>Each Written card gets <b>✎ Edit</b> and <b>Delete</b>. Each MCQ card gets <b>✎ Edit / explanation</b>, which changes the question, four options, correct answer, level and explanation in place.</li>
+<li><b>📝 MCQ — explanation add / update</b> — pick the part and chapter, read the question with its correct answer and write the explanation; optionally tick “only MCQs without explanation”; press <b>Save</b> or <b>Save &amp; next MCQ ▶</b> (✓ = has explanation, ○ = none). As admin, the <b>✎ Edit / explanation</b> button on an MCQ card edits the question, options and explanation in place.</li>
 <li><b>JSON export / import</b> (questions and MCQs), <b>Change passcode</b>, <b>Clear local changes</b>.</li>
 <li>Admin changes are saved only on this device/browser. To publish for everyone, replace the server’s questions.json with the exported file.</li>
 </ul>
@@ -2340,6 +2420,92 @@ function amSave(){var q=$('amQ').value.trim(),o=['amA','amB','amC','amD'].map(fu
  putMcq(item);MCQL[item.id]=item;saveMcqLocal();fillMcqCh();amList();
  if(cur){$('amSel').value=item.id;amLoad()}else{$('amSel').value='';amLoad()}
  $('amMsg').textContent=cur?'আপডেট হয়েছে ✓':'যোগ হয়েছে ✓ ('+(item.src==='py'?'Previous Year':'Custom Made')+')';syncSub();if(mcqMode)renderMcq()}
+
+
+/* ===== Share answer as image / PDF ===== */
+var SH_CSS='.shcard{box-sizing:border-box;width:760px;background:#fff;color:#0f172a;font-family:system-ui,-apple-system,"Segoe UI","Nirmala UI","Kohinoor Bangla","Bangla Sangam MN",Roboto,"Noto Sans Bengali",sans-serif;border:1px solid #e2e8f0;padding-bottom:12px}'+
+'.shcard .sh-h{background:#1d4ed8;color:#fff;padding:22px 28px;font-size:30px;font-weight:800;letter-spacing:.3px;line-height:1.3}'+
+'.shcard .sh-b{padding:22px 28px 6px}'+
+'.shcard .sh-ch{font-size:15px;font-weight:700;color:#1d4ed8;background:#eff6ff;display:inline-block;padding:5px 14px;border-radius:999px;margin:0 0 16px;line-height:1.5}'+
+'.shcard .sh-l{font-size:15px;font-weight:800;letter-spacing:.06em;color:#475569;text-transform:uppercase;margin:8px 0 6px}'+
+'.shcard .sh-q{font-size:22px;font-weight:700;line-height:1.55;margin:0 0 18px;overflow-wrap:anywhere}'+
+'.shcard .sh-a{font-size:17px;line-height:1.8;border-left:4px solid #16a34a;padding:6px 0 6px 16px;background:#f0fdf4;overflow-wrap:anywhere}'+
+'.shcard .sh-a.pl{white-space:pre-line}'+
+'.shcard .sh-a table{border-collapse:collapse;max-width:100%;margin:8px 0}.shcard .sh-a th,.shcard .sh-a td{border:1px solid #cbd5e1;padding:6px 10px;text-align:left}'+
+'.shcard .sh-a code,.shcard .sh-a pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:#e2e8f0;padding:1px 6px;border-radius:5px}'+
+'.shcard .sh-a pre{padding:10px 12px;white-space:pre-wrap}'+
+'.shcard .sh-a img{max-width:100%}.shcard .sh-a ul,.shcard .sh-a ol{margin:6px 0;padding-left:24px}.shcard .sh-a p{margin:6px 0}'+
+'.shcard .sh-o{border:1.5px solid #cbd5e1;border-radius:10px;padding:8px 14px;margin:7px 0;font-size:17px;line-height:1.5}'+
+'.shcard .sh-o.ok{border-color:#16a34a;background:#f0fdf4;font-weight:700;color:#14532d}'+
+'.shcard .sh-f{margin:16px 28px 0;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:15px;color:#475569;line-height:1.5}';
+function shTime(){var d=new Date(),M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],h=d.getHours(),ap=h>=12?'PM':'AM';h=h%12||12;
+ return d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear()+', '+h+':'+String(d.getMinutes()).padStart(2,'0')+' '+ap}
+function shData(kind,id){var en=LANG==='en',L=en?{ch:'Chapter ',q:'Question',a:'Answer',ex:'Explanation',when:'Shared on'}:{ch:'অধ্যায় ',q:'প্রশ্ন',a:'উত্তর',ex:'ব্যাখ্যা',when:'শেয়ারের সময়'},x,body='';
+ if(kind==='w'){x=DB.find(function(i){return i.id===id});if(!x||!x.a)return null;
+  body='<div class="sh-l">'+L.q+'</div><div class="sh-q">'+esc(x.q)+'</div><div class="sh-l">'+L.a+'</div><div class="sh-a">'+clean(x.a)+'</div>'}
+ else{x=MCQ_DB.find(function(i){return i.id===id});if(!x)return null;
+  body='<div class="sh-l">'+L.q+'</div><div class="sh-q">'+esc(x.q)+'</div>'+x.opts.map(function(o,i){return '<div class="sh-o'+(i===x.ans?' ok':'')+'">'+'ABCD'[i]+'. '+esc(o)+(i===x.ans?' ✓':'')+'</div>'}).join('')+
+   '<div class="sh-l" style="margin-top:14px">'+L.a+': '+'ABCD'[x.ans]+'</div>'+(x.exp?'<div class="sh-l">'+L.ex+'</div><div class="sh-a pl">'+esc(x.exp)+'</div>':'')}
+ var chLine=L.ch+x.ch+(x.chapter?': '+x.chapter:'');
+ return {id:id,title:x.q,html:'<div class="shcard" xmlns="http://www.w3.org/1999/xhtml"><style>'+SH_CSS+'</style><div class="sh-h">Turing IT Job Solution</div><div class="sh-b"><div class="sh-ch">'+esc(chLine)+'</div>'+body+'</div><div class="sh-f">'+L.when+': '+shTime()+'</div></div>'}}
+function shRender(html){return new Promise(function(res,rej){
+ var host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;width:760px';host.innerHTML=html;document.body.appendChild(host);
+ var card=host.querySelector('.shcard'),W=760,H=Math.ceil(card.getBoundingClientRect().height)+16,xml=new XMLSerializer().serializeToString(card);host.remove();
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject x="0" y="0" width="'+W+'" height="'+H+'">'+xml+'</foreignObject></svg>',img=new Image();
+ img.onload=function(){try{var sc=Math.min(2,Math.sqrt(12e6/(W*H))),cv=document.createElement('canvas');cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);
+  var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.scale(sc,sc);cx.drawImage(img,0,0,W,H);
+  cv.toBlob(function(b){b?res({blob:b,url:URL.createObjectURL(b),cv:cv,W:W,H:H}):rej(new Error('blob'))},'image/png')}catch(e){rej(e)}};
+ img.onerror=function(){rej(new Error('img'))};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+function shPdf(r){var j=atob(r.cv.toDataURL('image/jpeg',0.92).split(',')[1]),u=new Uint8Array(j.length);for(var i=0;i<j.length;i++)u[i]=j.charCodeAt(i);
+ var w=r.W*0.75,h=r.H*0.75,k=Math.min(1,14400/Math.max(w,h));w*=k;h*=k;var enc=new TextEncoder(),parts=[],off=[],len=0;
+ function add(x){var b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length}
+ add('%PDF-1.4\n');off[1]=len;add('1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n');
+ off[2]=len;add('2 0 obj\n<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n');
+ off[3]=len;add('3 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+w.toFixed(2)+' '+h.toFixed(2)+']/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>\nendobj\n');
+ off[4]=len;add('4 0 obj\n<</Type/XObject/Subtype/Image/Width '+r.cv.width+'/Height '+r.cv.height+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+u.length+'>>\nstream\n');add(u);add('\nendstream\nendobj\n');
+ var c='q '+w.toFixed(2)+' 0 0 '+h.toFixed(2)+' 0 0 cm /Im0 Do Q';off[5]=len;add('5 0 obj\n<</Length '+c.length+'>>\nstream\n'+c+'\nendstream\nendobj\n');
+ var xr=len,x='xref\n0 6\n0000000000 65535 f \n';for(var n=1;n<=5;n++)x+=String(off[n]).padStart(10,'0')+' 00000 n \n';
+ add(x+'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
+function shFile(blob,name,type){return new File([blob],name,{type:type})}
+function shCan(type,ext){try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File([new Blob(['x'])],'a.'+ext,{type:type})]}))}catch(e){return false}}
+function shDeliver(blob,name,type,title){var f=shFile(blob,name,type);
+ if(shCan(type,name.split('.').pop())){navigator.share({files:[f],title:'Turing IT Job Solution',text:title}).catch(function(){});return}
+ var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+function shareOpen(kind,id){var d=shData(kind,id);if(!d)return;var old=document.getElementById('shmod');if(old)old.remove();
+ var en=LANG==='en',w=document.createElement('div');w.className='shmod';w.id='shmod';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+ var imgOk=shCan('image/png','png'),pdfOk=shCan('application/pdf','pdf');
+ w.innerHTML='<div class="box"><div class="hd"><span>'+(en?'Share answer':'উত্তর শেয়ার করুন')+'</span><button type="button" class="o" id="shx" aria-label="close">✕</button></div>'+
+  '<div class="pv" id="shpv"><div class="pvm">'+(en?'Preparing the image…':'ছবি তৈরি হচ্ছে…')+'</div></div>'+
+  '<div class="bar"><button type="button" id="shimg" disabled>'+(imgOk?(en?'📤 Share image':'📤 ছবি শেয়ার'):(en?'⬇ Save image':'⬇ ছবি সেভ'))+'</button>'+
+  '<button type="button" id="shpdf" disabled>'+(pdfOk?(en?'📤 Share PDF':'📤 PDF শেয়ার'):(en?'⬇ Save PDF':'⬇ PDF সেভ'))+'</button></div></div>';
+ var cur=null;function close(){if(cur)URL.revokeObjectURL(cur.url);w.remove();document.removeEventListener('keydown',kd)}function kd(e){if(e.key==='Escape')close()}
+ w.onclick=function(e){if(e.target===w)close()};document.addEventListener('keydown',kd);document.body.appendChild(w);$('shx').onclick=close;
+ var nm='turing-it-'+String(id).replace(/[^\w-]+/g,'_');
+ shRender(d.html).then(function(r){cur=r;var pv=$('shpv');if(!pv)return;pv.innerHTML='';var im=new Image();im.alt='';im.src=r.url;pv.appendChild(im);
+  $('shimg').disabled=false;$('shpdf').disabled=false;
+  $('shimg').onclick=function(){shDeliver(r.blob,nm+'.png','image/png',d.title)};
+  $('shpdf').onclick=function(){shDeliver(shPdf(r),nm+'.pdf','application/pdf',d.title)}
+ }).catch(function(){var pv=$('shpv');if(pv)pv.innerHTML='<div class="pvm">'+(en?'Could not create the image on this browser.':'এই ব্রাউজারে ছবি তৈরি করা যায়নি।')+'</div>'})}
+/* ---- MCQ explanation add / update (admin) ---- */
+function mxLab(x){return (x.exp?'✓ ':'○ ')+x.ch+'. '+(x.q.length>70?x.q.slice(0,70)+'…':x.q)}
+function mxChFill(){var s=$('mxch');if(!s)return;var c=s.value;s.innerHTML='<option value="0">সব অধ্যায়</option>'+mcqChaps().map(function(a){return '<option value="'+a[0]+'">'+a[0]+'. '+esc(a[1]||'')+'</option>'}).join('');if(c)s.value=c}
+function mxList(){var v=+$('mxch').value,e=$('mxemp').checked,t=$('mxsrc').value,prev=$('mxq').value,
+ items=MCQ_DB.filter(function(x){return partM(x)===t&&(!v||x.ch===v)&&(!e||!x.exp)});
+ $('mxq').innerHTML=items.map(function(x){return '<option value="'+esc(x.id)+'">'+esc(mxLab(x))+'</option>'}).join('');
+ if(items.some(function(x){return x.id===prev}))$('mxq').value=prev;
+ $('mxcount').textContent=items.length+'টি MCQ (✓ = ব্যাখ্যা আছে, ○ = নেই)';mxLoad()}
+function mxLoad(){var x=MCQ_DB.find(function(i){return i.id===$('mxq').value});$('mxmsg').textContent='';
+ $('mxqt').innerHTML=x?'<div style="font-weight:600">'+esc(x.q)+'</div>'+x.opts.map(function(o,i){return '<div class="mxo'+(i===x.ans?' ok':'')+'">'+'ABCD'[i]+'. '+esc(o)+(i===x.ans?' ✓':'')+'</div>'}).join(''):'<div class="meta">কোনো MCQ পাওয়া যায়নি</div>';
+ $('mxa').value=x?(x.exp||''):'';$('mxa').disabled=!x}
+function mxSave(next){var sel=$('mxq'),x=MCQ_DB.find(function(i){return i.id===sel.value});if(!x)return;
+ x.exp=$('mxa').value.trim();MCQL[x.id]=x;saveMcqLocal();if(mcqMode)renderMcq();
+ var o=sel.options[sel.selectedIndex];if(o)o.textContent=mxLab(x);
+ try{if($('amSel')&&$('amSel').value===x.id)amLoad()}catch(e){}
+ if(next&&sel.selectedIndex<sel.options.length-1){sel.selectedIndex++;mxLoad();$('mxmsg').textContent='আগের ব্যাখ্যা সেভ হয়েছে ✓'}
+ else $('mxmsg').textContent='সেভ হয়েছে ✓'}
+$('mxch')&&($('mxch').onchange=mxList);$('mxemp')&&($('mxemp').onchange=mxList);$('mxsrc')&&($('mxsrc').onchange=mxList);$('mxq')&&($('mxq').onchange=mxLoad);
+$('mxsave')&&($('mxsave').onclick=function(){mxSave(false)});$('mxnext')&&($('mxnext').onclick=function(){mxSave(true)});
+$('mxdet')&&($('mxdet').ontoggle=function(){if($('mxdet').open){mxChFill();if(typeof MPART!=='undefined')$('mxsrc').value=MPART;mxList()}});
 /* ---- wiring ---- */
 ['ch','df','st'].forEach(function(i){var e=$(i);if(e){e.addEventListener('change',function(){savePF('w')});e.addEventListener('input',function(){savePF('w')})}});
 ['mcqCh','mcqDiff','mcqSt'].forEach(function(i){var e=$(i);if(e)e.addEventListener('change',function(){savePF('m')})});
@@ -2384,6 +2550,17 @@ $('mcqList')&&($('mcqList').onclick=function(e){
   if(a==='mcqshow') mcqShow(id, null);
   else if(a==='mcqhide') mcqHide(id);
   else if(a==='mcqpick') mcqShow(id, b.dataset.i);
+  else if(a==='mcqshare') shareOpen('m',id);
+  else if(a==='mcqedit'){ if(!admin)return; mcqEdit=id; renderMcq(); }
+  else if(a==='mcqcancel'){ mcqEdit=null; renderMcq(); }
+  else if(a==='mcqsave'){
+    const x=MCQ_DB.find(i=>i.id===id); if(!x||!admin)return;
+    const q=$('meq').value.trim(), o=[0,1,2,3].map(i=>$('meo'+i).value.trim());
+    if(!q||o.some(v=>!v)){alert('প্রশ্ন ও চারটি অপশনই লিখুন');return}
+    const item=Object.assign({},x,{q:q,opts:o,ans:+$('mea').value,d:+$('med').value,exp:$('mee').value.trim()});
+    putMcq(item); MCQL[item.id]=item; saveMcqLocal(); mcqEdit=null; renderMcq();
+    try{ if($('amSel')&&$('amSel').value===item.id)amLoad() }catch(err){}
+  }
   else if(a==='mcqstar'){
     if(mcqStar[id]) delete mcqStar[id]; else mcqStar[id]=1;
     saveMcqStar();
